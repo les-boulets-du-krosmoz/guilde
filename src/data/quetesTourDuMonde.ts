@@ -70,7 +70,7 @@ export const TOUR_DU_MONDE: Dofus = {
     boss("tdm-founoroshi", "Founoroshi", 120, "Fabrique de foux d'artifice [14,-32]"),
     boss("tdm-chene-mou", "Chêne Mou", 120, "Clairière du Chêne Mou [-14,-13]"),
     boss("tdm-minotot", "Minotot", 120, "Donjon du Minotot [-37,-11] (à confirmer)"),
-    boss("tdm-bworker", "Bworker", 120, "Grotte du Bworker [-15,14]"),
+    boss("tdm-bworker", "Bworker", 180, "Grotte du Bworker [-15,14]"),
   ]),
 };
 

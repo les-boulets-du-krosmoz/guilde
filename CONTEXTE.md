@@ -92,15 +92,26 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   en avertissement). Les fiches niveau 200 restent en brouillon, doutes en avertissement.
 - Guides liés aux Dofus écrits le 20 novembre, en brouillon : Bworker, Ougah, Roi Nidas, Roi Imagami (Mémoire
   d'Orukam), Reine Amirukam (Souvenir d'Imagiro). Sources : sorts et textes 3.7, guides de 2015 à 2020, vérifiés par
-  les pages détaillées. Ouverts : soin de Spore Hanchambre sur retrait PA/PM (sur un coup : vérifié par un joueur), Boubourse (retour chez nous quand on la tue : vérifié ; le reste date de 2017), niveau du Bworker (un joueur dit 120, les données 3.7 disent 180 à tous les grades ; Tour du Monde laissé à 120 en attendant), entrée de l'Ougah (un joueur pense à une entrée plus proche, à voir en jeu),
-  premier seuil Lotus (80 ou 75 %), délai du double en Lotus (2 ou 4 tours), effet exact du glyphe à la mort de
-  l'invoqué sur les monstres. Corrigé par un joueur le 20 novembre : les deux donjons marchent pareil ; le glyphe ne
-  tue pas l'équipe restée dehors (le texte « Cauchemar » était donc une variante) ; l'invoqué frappe 3,5 à 5 k, 4 fois
-  par tour à 4, une fois par monstre (données : 4 250 fixes, 4 lancers par tour au grade 1, 1 par cible) ; Lotus et
-  invoqué vont ensemble (sa mort fait sortir le boss du Lotus, la fin du Lotus le tue) ; monstres à environ 18 000 PV
-  (données : 5 500 + 225 % de vitalité dans la salle du boss), doubles à environ 5 000. Textes « Aberration » et
-  « Cauchemar du Bworker » : variantes, pas le donjon normal, laissés de côté. Nouveaux groupes de la liste : Landes de Sidimote, Wukin et Wukang ; Enutrosor rejoint les
-  Dimensions divines.
+  les pages détaillées. Vérifié par un joueur (20 et 23 novembre) : les deux donjons de Pandala marchent pareil ;
+  l'invoqué frappe 3,5 à 5 k, 4 fois par tour à 4, une fois par monstre (données : 4 250 fixes) ; sa mort fait sortir
+  le boss du Lotus, la fin du Lotus le tue ; le glyphe ne tue pas l'équipe ; Extinction (l'invoqué se tue) valide la
+  Régence ; monstres à environ 18 000 PV, doubles à environ 5 000 ; Bworker niveau 180 (Tour du Monde corrigé) ;
+  Boubourse peu dangereuse, elle soigne peu et rejoint l'équipe une fois tuée ; Ougah soigné quand on le frappe dès le
+  2e tour, à désenvoûter ou attendre la fin de l'effet.
+  Couleurs (Wukin = encre, Wukang = papier) : le Roi Imagami et ses monstres sont de papier, il invoque la Reine
+  d'encre et ses monstres invoquent des doubles d'encre ; l'inverse chez la Reine (race 232 papier, 233 encre ;
+  Extinction du Wukin = sort de la Reine, Régence d'encre = tuer la Reine). Corrigé le 23 novembre (les fiches avaient
+  les couleurs inversées).
+  Seuils 75/50/25 %, glyphe carré de 3/2/1 cases autour du boss qui tue les monstres de l'autre couleur restés dedans
+  à la fin du Lotus, double à tuer avant le 4e tour du Lotus du monstre : d'après la page détaillée à jour (juin 2026),
+  pas encore vérifiés en jeu. Les sorts « Rêve de … » (un par boss, ex. 6 PM et dommages doublés chez Imagami et
+  Amirukam) sont les effets des Songes infinis : pas le donjon normal, retirés des fiches. Même chose pour « Aberration »
+  et « Cauchemar du Bworker ».
+  Ouverts : soin de Spore Hanchambre sur retrait PA/PM (données : oui), bouclier de la Boubourse et son retour chez les
+  monstres (2017), entrée de l'Ougah (Tour du Monde dit [-18,28], guides [-9,29]).
+  Tour du Monde : les niveaux sont ceux des quêtes, souvent sous celui du donjon (Minotot 120 pour un donjon 160) ;
+  seul le Bworker est passé au niveau du donjon.
+  Nouveaux groupes de la liste : Landes de Sidimote, Wukin et Wukang ; Enutrosor rejoint les Dimensions divines.
 - Prochains guides de boss : secondaires (Père Ver, Koumiho, Supervizœuf, Kralamoure, Papa Nowel, Kao).
 - Combats tactiques : inventaire dans docs/combats-tactiques.md (245 combats classés d'après les données du jeu :
   10 confirmés dont 2 avec fiche, 124 à vérifier, 111 écartés). Les données ne marquent pas les combats tactiques :

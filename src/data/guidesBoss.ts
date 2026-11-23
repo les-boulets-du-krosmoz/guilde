@@ -1177,7 +1177,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
     ],
     delock: ["L'Ougah n'est pas invulnérable : pas de délock."],
     strategie: [
-      "Désenvoûtez-le dès qu'il a lancé Spore Hanchambre, avant de le frapper ou de lui retirer des PA ou des PM.",
+      "Dès qu'il a lancé Spore Hanchambre, désenvoûtez-le ou attendez la fin de l'effet avant de le frapper ou de lui retirer des PA ou des PM.",
       "Prévoyez de quoi vous désenvoûter : le combat empile les poisons.",
     ],
     succes: [
@@ -1195,8 +1195,8 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Une seule salle : 5 vagues de monstres, une tous les 5 tours. Si vous videz une vague avant, la suivante arrive aussitôt.",
     ],
     mecaniques: [
-      "Au premier tour, le Roi Nidas invoque la Boubourse. De votre côté, elle donne du bouclier à l'équipe ; chez les monstres, elle n'a plus d'effet.",
-      "Elle change de camp selon qui la tue : tuée par un de vos personnages alors qu'elle est chez les monstres, elle revient chez vous ; tuée par un monstre, elle passe chez eux. Elle tue les invocations à son contact au début de son tour.",
+      "Au premier tour, le Roi Nidas invoque la Boubourse. Elle n'est pas dangereuse : elle soigne peu, voire pas du tout. Une fois tuée, elle rejoint votre équipe.",
+      "Dans votre équipe, elle donne du bouclier. Si un monstre la tue, elle repasse chez eux. Elle tue les invocations à son contact au début de son tour.",
       "Mon précieux, à partir du 3e tour puis tous les 2 tours : le Roi échange sa place avec la Boubourse, jusqu'à 10 cases.",
       "Attrape-Mutin vous attire de 6 cases ; Confusion raccourcit de 2 tours la durée de vos effets.",
       "Lévitrof{os} : il marque un personnage avec Reflets placides. Si ce personnage n'est pas le premier à le frapper, il meurt au tour suivant du Lévitrof.",
@@ -1205,7 +1205,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
     ],
     delock: ["Le Roi Nidas n'est pas invulnérable : pas de délock."],
     strategie: [
-      "Gardez la Boubourse de votre côté ; si elle passe chez les monstres, tuez-la avec un personnage pour la récupérer.",
+      "Une fois la Boubourse dans votre équipe, tenez-la loin des monstres.",
       "Si vous ne visez pas le succès Premier, tuez le Lévitrof tôt.",
     ],
     succes: [
@@ -1213,7 +1213,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Statue : prenez un personnage qui replace les autres, et de la portée pour gérer le Lévitrof.",
       "Trio : profitez des boucliers de la Boubourse.",
     ],
-    avertissements: ["Mon précieux d'après les données du jeu. Boubourse : son retour dans votre camp quand vous la tuez est vérifié ; le reste (bouclier, passage chez les monstres, invocations tuées) date d'avant Dofus 3 : à confirmer en jeu."],
+    avertissements: ["Mon précieux d'après les données du jeu. Boubourse : peu dangereuse, et dans votre équipe une fois tuée, c'est vérifié ; son bouclier, son retour chez les monstres et les invocations qu'elle tue datent d'avant Dofus 3 : à confirmer en jeu."],
   },
   {
     slug: "roi-imagami", donjon: "Mémoire d'Orukam", niveau: 200, zone: "Wukin et Wukang", position: "[-3,-1]", dpln: `${DPLN}memoire-d-orukam.html`, statut: "brouillon",
@@ -1223,12 +1223,12 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Combat à vagues. Pour le lancer, parlez à la Reine Amirukam au fond de la salle d'accueil.",
     ],
     mecaniques: [
-      "À trois seuils de PV, le Roi Imagami passe en Lotus : invulnérable et enraciné pendant 5 tours, il regagne de la vie à chaque tour jusqu'à revenir au maximum.",
-      "À chaque Lotus, il invoque la Reine Amirukam, de papier, dans votre camp, près du personnage le plus proche de lui. Ce joueur la contrôle jusqu'à la fin du Lotus : en sortant, le Roi la tue.",
+      "À 75 %, 50 % et 25 % de ses PV, le Roi Imagami passe en Lotus : invulnérable et enraciné pendant 5 tours, il regagne de la vie à chaque tour jusqu'à revenir au maximum.",
+      "À chaque Lotus, il invoque la Reine Amirukam, d'encre, dans votre camp, près du personnage le plus proche de lui. Ce joueur la contrôle jusqu'à la fin du Lotus : en sortant, le Roi la tue.",
       "La Reine frappe très fort : 3 500 à 5 000 dommages par coup, de 2 à 11 cases, 4 coups par tour au plus dans un combat à 4 et un seul par monstre.",
       "Quand il passe en Lotus, il donne du bouclier à ses monstres et à la Reine.",
-      "Un monstre frappé à distance gagne 6 PM et deux fois plus de dommages pendant un tour (une fois par tour) : frappez les monstres au corps à corps.",
-      "Monstres : environ 18 000 PV chacun. Sous 10 % de PV, un monstre passe en Lotus, devient invulnérable et invoque son double de papier, d'environ 5 000 PV. Tuez ce double vite, sinon le monstre se relève.",
+      "À chaque Lotus, un glyphe carré entoure le Roi : 3 cases au premier seuil, 2 au deuxième, 1 au troisième. Quand il en sort, les monstres d'encre restés dedans meurent. Votre équipe ne risque rien.",
+      "Monstres : environ 18 000 PV chacun. Sous 10 % de PV, un monstre passe en Lotus pendant 4 tours, devient invulnérable et invoque son double d'encre, d'environ 5 000 PV. Tuez ce double avant le 4e tour, sinon le monstre se relève.",
     ],
     delock: ["Il est invulnérable pendant ses Lotus. Pour l'en sortir plus tôt, la Reine doit mourir : faites-lui lancer Extinction du Wukin, qui la tue, quand votre équipe est prête à frapper le Roi. Si les monstres la tuent, il sort aussi du Lotus : protégez-la jusque-là."],
     strategie: ["Rendez le Roi insoignable pendant ses Lotus : il regagnera moins de vie."],
@@ -1238,8 +1238,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Mains propres : la Reine est une invocation, laissez-la achever les monstres.",
     ],
     avertissements: [
-      "Premier seuil : 80 % ou 75 % de ses PV selon les versions ; les deux autres, 50 % et 25 %. Délai pour tuer le double d'un monstre en Lotus : de 2 à 4 tours selon les versions. À confirmer en jeu.",
-      "À la mort de la Reine, un glyphe apparaît ; votre équipe ne risque rien en restant dehors. Avant Dofus 3, il tuait les monstres d'encre restés dedans : à vérifier.",
+      "Seuils du Lotus, délai pour tuer le double d'un monstre et effet du glyphe sur les monstres : pas encore vérifiés en jeu.",
     ],
   },
   {
@@ -1250,13 +1249,13 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Combat à vagues. Pour le lancer, parlez à la Reine Amirukam au fond de la salle d'accueil.",
     ],
     mecaniques: [
-      "À trois seuils de PV, la Reine Amirukam passe en Lotus : invulnérable et enracinée pendant 5 tours, elle regagne de la vie à chaque tour jusqu'à revenir au maximum.",
-      "À chaque Lotus, elle invoque le Roi Imagami, d'encre, dans votre camp, près du personnage le plus proche d'elle. Ce joueur le contrôle jusqu'à la fin du Lotus : en sortant, la Reine le tue.",
+      "À 75 %, 50 % et 25 % de ses PV, la Reine Amirukam passe en Lotus : invulnérable et enracinée pendant 5 tours, elle regagne de la vie à chaque tour jusqu'à revenir au maximum.",
+      "À chaque Lotus, elle invoque le Roi Imagami, de papier, dans votre camp, près du personnage le plus proche d'elle. Ce joueur le contrôle jusqu'à la fin du Lotus : en sortant, la Reine le tue.",
       "Le Roi frappe très fort : 3 500 à 5 000 dommages par coup, de 1 à 4 cases, 4 coups par tour au plus dans un combat à 4 et un seul par monstre.",
       "Quand elle passe en Lotus, elle donne du bouclier à ses monstres et au Roi.",
-      "Un monstre frappé au corps à corps gagne 6 PM et deux fois plus de dommages pendant un tour (une fois par tour) : frappez les monstres à distance.",
+      "À chaque Lotus, un glyphe carré entoure la Reine : 3 cases au premier seuil, 2 au deuxième, 1 au troisième. Quand elle en sort, les monstres de papier restés dedans meurent. Votre équipe ne risque rien.",
       "Toner Deubraiste : un poison Eau qui augmente aussi les dommages que vous subissez, cumulable.",
-      "Monstres : environ 18 000 PV chacun. Sous 10 % de PV, un monstre passe en Lotus, devient invulnérable et invoque son double d'encre, d'environ 5 000 PV. Tuez ce double vite, sinon le monstre se relève.",
+      "Monstres : environ 18 000 PV chacun. Sous 10 % de PV, un monstre passe en Lotus pendant 4 tours, devient invulnérable et invoque son double de papier, d'environ 5 000 PV. Tuez ce double avant le 4e tour, sinon le monstre se relève.",
     ],
     delock: ["Elle est invulnérable pendant ses Lotus. Pour l'en sortir plus tôt, le Roi doit mourir : faites-lui lancer Extinction du Wukang, qui le tue, quand votre équipe est prête à frapper la Reine. Si les monstres le tuent, elle sort aussi du Lotus : protégez-le jusque-là."],
     strategie: ["Rendez la Reine insoignable pendant ses Lotus : elle regagnera moins de vie."],
@@ -1266,8 +1265,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Prudent : les monstres en Lotus ne bougent plus, ne finissez pas votre tour à leur contact.",
     ],
     avertissements: [
-      "Premier seuil : 80 % ou 75 % de ses PV selon les versions ; les deux autres, 50 % et 25 %. Délai pour tuer le double d'un monstre en Lotus : de 2 à 4 tours selon les versions. À confirmer en jeu.",
-      "À la mort du Roi, un glyphe apparaît ; votre équipe ne risque rien en restant dehors. Avant Dofus 3, il tuait les monstres de papier restés dedans : à vérifier.",
+      "Seuils du Lotus, délai pour tuer le double d'un monstre et effet du glyphe sur les monstres : pas encore vérifiés en jeu.",
     ],
   },
 ];
