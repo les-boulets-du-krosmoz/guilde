@@ -185,9 +185,24 @@ input, select {
 .quete > input { width: 22px; height: 22px; margin-top: 3px; flex-shrink: 0; accent-color: var(--vert); padding: 0; }
 .quete--faite { background: var(--fond-nav); opacity: 0.85; }
 .quete--actuelle { background: var(--carte-haute); border: 2px solid var(--or); opacity: 1; }
-.quete__corps { display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+/* flex-basis 0 et min-width 0 : le corps reste toujours à côté de la case, même avec un long titre (sinon il passe dessous). */
+.quete__corps { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
 .quete__titre { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .quete__titre label, .quete__nom { font-size: 17px; font-weight: 600; }
+/* Séries de boss : titre sur une ligne, le nom se coupe (…) plutôt que de faire grandir la carte. */
+.quete__titre--ligne { flex-wrap: nowrap; }
+.quete__titre--ligne > * { flex-shrink: 0; }
+.quete__titre--ligne > .quete__nom { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quete__niv { white-space: nowrap; }
+/* Mobile : le niveau passe sous le nom, pour laisser la ligne au nom ; toutes les cartes gardent la même hauteur. */
+@media (max-width: 640px) {
+  .quete__titre--ligne { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; }
+  .quete__titre--ligne > * { grid-column: 2; justify-self: start; }
+  .quete__titre--ligne > .icone-donjon { grid-column: 1; grid-row: 1 / span 2; }
+  .quete__titre--ligne > .quete__nom { grid-row: 1; justify-self: stretch; }
+  .quete__titre--ligne > .quete__niv { grid-row: 2; font-size: 13px; }
+  .quete__titre--ligne > .quete__deplier { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+}
 .etiquettes { display: flex; gap: 8px; flex-wrap: wrap; }
 .etiquette { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; }
 .etiquette--solo { background: var(--orange-fond); color: var(--or-clair); }
@@ -201,6 +216,7 @@ input, select {
 .prerequis--info .prerequis__icone { color: var(--discret); }
 .meme-stade { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 220px; }
 .meme-stade .pastilles { justify-content: flex-end; gap: 10px; }
+@media (max-width: 640px) { .meme-stade { flex-basis: 100%; max-width: none; align-items: flex-start; padding-left: 38px; } .meme-stade .pastilles { justify-content: flex-start; } }
 
 /* ---------- Progression ---------- */
 .legende { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--texte-2); }

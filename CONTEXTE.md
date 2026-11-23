@@ -109,8 +109,10 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   et « Cauchemar du Bworker ».
   Ouverts : soin de Spore Hanchambre sur retrait PA/PM (données : oui), bouclier de la Boubourse et son retour chez les
   monstres (2017), entrée de l'Ougah (Tour du Monde dit [-18,28], guides [-9,29]).
-  Tour du Monde : les niveaux sont ceux des quêtes, souvent sous celui du donjon (Minotot 120 pour un donjon 160) ;
-  seul le Bworker est passé au niveau du donjon.
+  Tour du Monde : les niveaux saisis sont ceux des quêtes (les 27 correspondent aux quêtes liées du jeu). Décidé le
+  23 novembre : le titre affiche le niveau du donjon (donjonDuBoss, champ niveauQuete gardé), la carte dépliée montre
+  déjà la quête et son niveau dans « Quêtes liées ». Séries de boss sur mobile : niveau sous le nom, cartes de même
+  hauteur (85 px) ; seuls les Blops et les Gelées Royales sont coupés (…), nom complet au survol.
   Nouveaux groupes de la liste : Landes de Sidimote, Wukin et Wukang ; Enutrosor rejoint les Dimensions divines.
 - Prochains guides de boss : secondaires (Père Ver, Koumiho, Supervizœuf, Kralamoure, Papa Nowel, Kao).
 - Combats tactiques : inventaire dans docs/combats-tactiques.md (245 combats classés d'après les données du jeu :

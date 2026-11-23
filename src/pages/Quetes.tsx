@@ -485,12 +485,12 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 aria-label={`${fait ? "Décocher" : "Terminer"} : ${q.nom}`}
               />
               <div className="quete__corps">
-                <div className="quete__titre">
+                <div className={`quete__titre ${dofus.unite === "boss" ? "quete__titre--ligne" : ""}`}>
                   {dofus.unite === "boss" && (() => {
                     const dj = donjonDuBoss(q.nom);
                     return dj ? <IconeDonjon fichier={dj.icone} taille={30} titre={dj.boss} /> : null;
                   })()}
-                  <span className="quete__nom">{q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. {q.nom}</span>
+                  <span className="quete__nom" title={q.nom}>{q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. {q.nom}</span>
                   {q.theme && <span className="etiquette etiquette--theme" title="Succès du jeu qui regroupe cette quête">{q.theme}</span>}
                   {q.aide && <span className="etiquette etiquette--aide" title="Pourquoi l'aide d'un membre est utile">🤝 {q.aide.join(" · ")}</span>}
                   {(categorie.id === "frigost" || dofus.id === "glaces") && astuceDe(OPTIMISATION_GLACES, q.nom) && (
@@ -502,7 +502,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                       <span role="tooltip" className="etat__bulle">Étape indépendante : les étapes suivantes n'en dépendent pas, donc les cocher ne la coche pas. Coche-la quand tu l'as faite.</span>
                     </span>
                   )}
-                  <span className="discret">niv. {q.niveauConseille}</span>
+                  <span className="discret quete__niv" title={q.niveauQuete !== undefined ? "Niveau du donjon" : "Niveau conseillé"}>niv. {q.niveauConseille}</span>
                   {actuelle && <span className="badge badge--or">Étape actuelle</span>}
                   {q.facultative && <span className="badge">Facultative</span>}
                   {aidesEtape.length > 0 && (

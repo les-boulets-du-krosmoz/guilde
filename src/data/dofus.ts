@@ -47,6 +47,8 @@ export type Quete = {
   theme?: string;
   /** Numéro affiché à la place de la position (alignement : le niveau d'alignement de la quête). */
   numero?: number;
+  /** Niveau de la quête du jeu, quand le titre affiche celui du donjon (Tour du monde). La carte dépliée le montre déjà dans « Quêtes liées ». */
+  niveauQuete?: number;
 };
 
 export type Dofus = {
@@ -79,7 +81,7 @@ export type Dofus = {
 
 // ---------- Aides à la saisie ----------
 
-export type Options = { prerequis?: Prerequis[]; contenu?: Contenu[]; ressources?: Ressource[]; facultative?: boolean };
+export type Options = { prerequis?: Prerequis[]; contenu?: Contenu[]; ressources?: Ressource[]; facultative?: boolean; niveauQuete?: number };
 
 /** Une quête ; `apres` = quêtes du site à terminer avant (branches parallèles possibles). */
 export function q(dofus: string, id: string, nom: string, niv: number, apres: string[], o: Options = {}): Quete {
@@ -89,6 +91,7 @@ export function q(dofus: string, id: string, nom: string, niv: number, apres: st
     contenu: o.contenu ?? [],
     ressources: o.ressources,
     facultative: o.facultative,
+    niveauQuete: o.niveauQuete,
   };
 }
 export const groupe = (...adversaires: string[]): Contenu => ({ type: "combat", adversaires, groupe: true });
