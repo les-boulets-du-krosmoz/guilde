@@ -101,7 +101,7 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   Couleurs (Wukin = encre, Wukang = papier) : le Roi Imagami et ses monstres sont de papier, il invoque la Reine
   d'encre et ses monstres invoquent des doubles d'encre ; l'inverse chez la Reine (race 232 papier, 233 encre ;
   Extinction du Wukin = sort de la Reine, Régence d'encre = tuer la Reine). Corrigé le 23 novembre (les fiches avaient
-  les couleurs inversées).
+  les couleurs inversées), confirmé par un joueur.
   Seuils 75/50/25 %, glyphe carré de 3/2/1 cases autour du boss qui tue les monstres de l'autre couleur restés dedans
   à la fin du Lotus, double à tuer avant le 4e tour du Lotus du monstre : d'après la page détaillée à jour (juin 2026),
   pas encore vérifiés en jeu. Les sorts « Rêve de … » (un par boss, ex. 6 PM et dommages doublés chez Imagami et
