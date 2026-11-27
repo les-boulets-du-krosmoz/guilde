@@ -8,7 +8,10 @@ export type Prerequis =
   | { type: "niveau"; niveau: number; verifie: boolean }
   // personnel: true => le membre doit avoir le niveau lui-même, aucun lien vers la page métier
   | { type: "metier"; metier: string | "au_choix"; niveau: number; personnel: boolean; verifie: boolean }
-  | { type: "succes"; nom: string; verifie: boolean }
+  // tactique : combat tactique de la dernière quête de ce succès, avec sa fiche (bouton « Strat », rattachée à l'étape qui
+  // porte ce prérequis) ; queteTactique : le nom de cette quête, qui n'est pas suivie sur le site.
+  | { type: "succes"; nom: string; tactique?: string; queteTactique?: string; verifie: boolean }
+  | { type: "objet"; nom: string; verifie: boolean } // objet à posséder (ex. un Dofus)
   | { type: "texte"; description: string; verifie: boolean };
 
 /** Ce que la quête fait faire : ce qui intéresse la guilde. groupe absent = non précisé par la source. */
@@ -661,6 +664,8 @@ export const DOFUS: Dofus[] = [
   { id: "dorigami", nom: "Dorigami", succes: "Le gardien de l'immaculé", couleur: "#e8e4dc", accent: "#c9c1ae", quetes: QUETES_JEU.dorigami, avertissement: AVERT_JEU },
   { id: "cawotte", nom: "Cawotte", succes: "Poil de Cawotte", couleur: "#e07b2e", quetes: QUETES_JEU.cawotte, avertissement: AVERT_JEU },
   { id: "argente", nom: "Argenté", succes: "D'Incarnam à Astrub", couleur: "#b8c0c8", quetes: QUETES_JEU.argente, avertissement: AVERT_JEU },
+  // Aucun succès du jeu ne regroupe ces quêtes : « Le silence est d'Aure » donne le Dofus (liste dans le script d'import).
+  { id: "argente-scintillant", nom: "Argenté Scintillant", succes: "", couleur: "#dfe6ee", quetes: QUETES_JEU["argente-scintillant"] ?? [], avertissement: AVERT_JEU },
   { id: "vulbis", nom: "Vulbis", succes: "Rêves de dragons", couleur: "#9b3d4a", accent: "#d97a86", quetes: QUETES_JEU.vulbis, avertissement: AVERT_JEU },
   { id: "tachete", nom: "Tacheté", succes: "Un rêve en clair-obscur", couleur: "#c9a77a", quetes: QUETES_JEU.tachete, avertissement: AVERT_JEU },
   { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko, avertissement: AVERT_JEU },

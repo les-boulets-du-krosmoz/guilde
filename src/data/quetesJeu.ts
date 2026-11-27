@@ -5192,6 +5192,173 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ]
   }
  ],
+ "argente-scintillant": [
+  {
+   "id": "asc-2048",
+   "nom": "Dans la gueule du Dragon",
+   "dofus": "argente-scintillant",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 190,
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Quatre sur six",
+     "tactique": "Malédiction de Crâ",
+     "queteTactique": "Le destin de Kalisthe",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "En route pour l'aventure",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Un citoyen modèle",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Mais où sont les Dofus ?",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Vert émeraude",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Pourpre profond",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Bleu turquoise",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Ocre d'ambre",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "La fin de l'éternité",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Blanc ivoire",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Noir d'ébène",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Émeraude",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Pourpre",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Turquoise",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ocre",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ivoire",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ébène",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se placer devant la statue en brandissant les Dofus Ivoire et Ébène",
+    "Se concentrer sur les six lumières émises par la statue",
+    "Parler aux Nordes dans le sanctuaire du Destin du Monde",
+    "Parler à Aerafal pour recevoir son souffle",
+    "Parler à Ignemikhal pour recevoir son souffle",
+    "Parler à Aguabrial pour recevoir son souffle",
+    "Parler à Terrakourial pour recevoir son souffle",
+    "Parler à Grougalorasalar pour recevoir son souffle",
+    "Parler à Dardondakal pour recevoir son souffle",
+    "Retourner dans le sanctuaire du Destin du monde avec les six souffles des dragons",
+    "Allumer le Feu Primordial en maîtrisant les souffles des dragons",
+    "Demander aux Nordes ce qu'elles attendent de vous",
+    "Prouver à Rathrosk que vous êtes assez fort pour vous affranchir du destin",
+    "Parler de nouveau à Rathrosk",
+    "Avertir Mériana des conséquences de la quête des Dofus",
+    "Chercher Mériana dans les marécages",
+    "Vaincre les Kèrdes avec l'aide de Mériana"
+   ]
+  },
+  {
+   "id": "dql-2051",
+   "nom": "Le silence est d'Aure",
+   "dofus": "argente-scintillant",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "asc-2048",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "D'Incarnam à Astrub",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Argenté",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Discuter des phénix avec un aigle céleste",
+    "Lire le premier tome des Souvenirs d'entre les mondes",
+    "Discuter des phénix avec un hibou archiviste",
+    "Lire le second tome des Souvenirs d'entre les mondes",
+    "Trouver un document contant la légende d'une Enutrof et d'une phénix",
+    "Lire le document trouvé dans le temple enutrof",
+    "Parler à une sorcière que vous connaissez bien",
+    "Trouver Barda Yaga",
+    "Aider Barda Yaga à se débarrasser de la truche hystérique",
+    "Espionner les chasseurs d'étoiles",
+    "Entrer en Externam",
+    "Vaincre ou convaincre le chasseur d'étoiles",
+    "Se faire passer pour un fantôme auprès des chasseurs d'étoiles",
+    "Attirer l'oiseau de feu aux alentours de la statue du phénix d'Astrub",
+    "Vaincre les chasseurs d'étoiles avec l'aide de Chazatot et de l'oiseau de feu",
+    "Convaincre le dieu Enutrof de dissoudre la confrérie des chasseurs d'étoiles",
+    "Guider Aure jusqu'à Rathrosk",
+    "Assister aux retrouvailles entre Aure et Rathrosk",
+    "Observer la réaction de Rathrosk"
+   ]
+  }
+ ],
  "align-bonta": [
   {
    "id": "alb-55",

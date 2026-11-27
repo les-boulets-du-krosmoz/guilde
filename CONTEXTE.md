@@ -25,6 +25,23 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   (et par le site, qui n'envoie alors rien). Valable sur tous les appareils ; le passé compté ne se retire pas.
   Renommer un slug ou un adversaire coupe son historique (l'ancienne clé s'affiche brute dans la page).
 - Archive livrée en deux parties : le site (léger) et public/icones/objets (images d'équipements, à part).
+- Série sans succès du jeu qui la regroupe (Argenté Scintillant) : liste de quêtes dans LISTES
+  (scripts/generer-quetes-dofus.py). Leurs conditions « succès » et « objet » deviennent des prérequis. IDS_FIXES garde
+  l'identifiant déjà coché d'une quête suivie ailleurs (dql-2051, « Le silence est d'Aure », aussi dans les quêtes liées).
+- Combat tactique d'une quête non suivie, demandée en prérequis : prérequis « succes » avec `tactique` (TACTIQUES_SUCCES
+  dans le script), fiche rattachée à l'étape qui porte ce prérequis, `nomQuete` = la vraie quête (ex. Malédiction de Crâ,
+  « Le destin de Kalisthe », sur asc-2048).
+- Outil du combat Malédiction de Crâ : règles dans src/lib/cheminsCra.ts, lues dans les données 3.7 (monstre 4614,
+  sorts 7205, 7208/7210 échange, 7267 flèche, 7298/7308/7312 Œil). Carte fixe dans les données (= capture) ; en jeu, Air et
+  Eau sont bien identiques, Feu/Terre pas encore vérifiés : « Corriger la carte » reste en attendant un membre qui vérifie. Vocabulaire des joueurs : colonnes
+  A à H, lignes 1 à 12, ligne 0 perso, ligne 13 Œil. Échange : PO 2→+1 par lancer, 1 PV, viser un neutre n'échange rien
+  mais fait bouger l'Œil. Flèche : depuis la case devant le perso, éteint tous les élémentaires reliés (8 voisins) s'ils
+  touchent la ligne 12 ; +5 PV la 1re fois par élément (max 10) ; 0 PV = perdu. Œil : cycle de 8 échanges, ordre tiré
+  parmi 24 (2 tirages du jeu ont un doublon : l'Œil reste sur place une fois), colonnes A-D puis E-H dans le même ordre ;
+  l'outil le place d'office quand c'est sûr et signale un écart (lecture « états évalués au début du sort », à confirmer
+  en jeu). Plan : chemins sans case commune (tous les ordres d'éléments essayés, Dijkstra). Conseil : 10 par échange
+  restant en moins, Air/Eau d'abord, + réserve de la ligne 12 (POIDS réglés sur combats simulés : ~6/10 gagnés).
+  Relevé 1 retiré (B10 dans Feu et Air). Combat en cours dans localStorage « outil-chemins-cra-partie ».
 - Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :

@@ -24,7 +24,7 @@ import { ilYa } from "../lib/dates";
 import { EtatEnregistrement } from "../components/Enregistrement";
 import { enregistrer, marquerAJour } from "../lib/enregistrement";
 import { chargerAides, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
-import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis } from "../lib/quetes";
+import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis, regrouperPrerequis, serieQuiDonne, type Acquis, type EtatPrerequis } from "../lib/quetes";
 import { useSession } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type SuccesDonjon } from "../lib/types";
@@ -103,6 +103,28 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const [erreur, setErreur] = useState<string | null>(null);
   // Étapes repliées par défaut : seule l'étape en cours est dépliée.
   const [ouvertes, setOuvertes] = useState<Set<string>>(new Set());
+  // Séries du site demandées en prérequis (succès ou Dofus à avoir) et quêtes que le perso y a cochées :
+  // une série terminée vaut son succès et son Dofus, affichés en vert.
+  const seriesPrerequises = useMemo(() => {
+    const vues = new Set<Dofus>();
+    for (const q of dofus.quetes) for (const p of q.prerequis) {
+      if (p.type !== "succes" && p.type !== "objet") continue;
+      const s = serieQuiDonne(p.type, p.nom, DOFUS);
+      if (s && s.id !== dofus.id) vues.add(s);
+    }
+    return [...vues];
+  }, [dofus]);
+  const [faitesAilleurs, setFaitesAilleurs] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!persoId || !seriesPrerequises.length) { setFaitesAilleurs(new Set()); return; }
+    chargerQuetesFaites(persoId, seriesPrerequises.flatMap((s) => s.quetes.map((q) => q.id))).then(setFaitesAilleurs).catch(() => {});
+  }, [persoId, seriesPrerequises]);
+  const acquis: Acquis = (genre, nom) => {
+    const s = serieQuiDonne(genre, nom, DOFUS);
+    if (!s || s.id === dofus.id) return undefined;
+    const [faites, total] = avancement(s, faitesAilleurs);
+    return total > 0 && faites === total ? true : undefined;
+  };
 
   const charger = useCallback(async () => {
     try {
@@ -450,7 +472,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           const groupe = groupesLibres.get(i);
           const fait = faites.has(q.id);
           const actuelle = i === etape;
-          const prerequis = q.prerequis.map((p) => evaluerPrerequis(p, perso, metiers)).filter((x) => x !== null);
+          const prerequis = regrouperPrerequis(q.prerequis.map((p) => evaluerPrerequis(p, perso, metiers, acquis)).filter((x): x is EtatPrerequis => x !== null));
           const ouverte = ouvertes.has(q.id);
           const aidesEtape = aides.filter((a) => a.quete_id === q.id);
           const ici = positions.get(q.id) ?? [];
@@ -581,9 +603,25 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                       <li key={j} className={`prerequis--${p.etat}`}>
                         <span className="prerequis__icone" aria-hidden="true">{p.etat === "ok" ? "✓" : p.etat === "manque" ? "✗" : "•"}</span>
                         <span className="sr-only">{p.etat === "ok" ? "Rempli :" : p.etat === "manque" ? "Manquant :" : "Info :"}</span>
-                        <span>{p.texte}</span>
-                        {p.detail && <span className={p.detail === "à confirmer" ? "discret a-confirmer" : "discret"}>{p.detail}</span>}
-                        {p.lien && <Link to={p.lien}>Trouver quelqu'un dans la guilde</Link>}
+                        {/* Texte, précision, lien et étiquette dans un même bloc : un long texte passe à la ligne sous lui-même, pas sous l'icône. */}
+                        <span className="prerequis__corps">
+                          {/* En vert : ce que le perso a déjà. Une ligne regroupée (« Succès : A, B ») colore chaque élément. */}
+                          {p.elements && !p.tactique ? (
+                            <span className={p.etat === "ok" ? "vert" : undefined}>
+                              {p.texte} : {p.elements.map((e, k) => (
+                                <Fragment key={k}>{k > 0 && ", "}<span className={e.ok ? "vert" : undefined}>{e.texte}</span></Fragment>
+                              ))}
+                            </span>
+                          ) : (
+                            <span className={p.etat === "ok" ? "vert" : undefined}>{p.texte}</span>
+                          )}
+                          {p.detail && <span className={p.detail === "à confirmer" ? "discret a-confirmer" : "discret"}>{p.detail}</span>}
+                          {p.lien && <Link to={p.lien}>Trouver quelqu'un dans la guilde</Link>}
+                          {p.tactique && (
+                            <Etiquette contenu={{ type: "combat", adversaires: [p.tactique.adversaire], tactique: true }}
+                              quete={{ id: q.id, nom: p.tactique.quete }} />
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -812,7 +850,8 @@ function ListeCombatsTactiques() {
   const [ouverte, setOuverte] = useState<{ guide: GuideCombat; quete: string } | null>(null);
   const groupes: { titre: string; lignes: { guide: GuideCombat; quete: string }[] }[] = [];
   for (const c of CATEGORIES) for (const s of c.series) {
-    const lignes = s.quetes.flatMap((q) => COMBATS_TACTIQUES.filter((g) => g.quete === q.id && g.genre !== "astuce").map((guide) => ({ guide, quete: q.nom })));
+    // nomQuete : combat d'une quête non suivie, rattaché à l'étape qui la demande en prérequis (on affiche la vraie quête).
+    const lignes = s.quetes.flatMap((q) => COMBATS_TACTIQUES.filter((g) => g.quete === q.id && g.genre !== "astuce").map((guide) => ({ guide, quete: guide.nomQuete ?? q.nom })));
     if (lignes.length) groupes.push({ titre: titreSerie(c, s), lignes });
   }
   const horsSuivi = COMBATS_TACTIQUES.filter((g) => !g.quete).map((guide) => ({ guide, quete: guide.nomQuete ?? "" }));

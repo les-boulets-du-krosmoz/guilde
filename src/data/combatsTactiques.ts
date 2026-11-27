@@ -16,7 +16,7 @@ export type GuideCombat = {
   /** « astuce » : combat ordinaire (étiquette inchangée) qui a seulement des astuces ; absent = combat tactique. */
   genre?: "astuce";
   /** Outil interactif affiché sous la fiche. */
-  outil?: "memoire";
+  outil?: "memoire" | "chemins-cra";
 };
 
 export const COMBATS_TACTIQUES: GuideCombat[] = [
@@ -191,6 +191,30 @@ export const COMBATS_TACTIQUES: GuideCombat[] = [
   {
     quete: "dk-8", adversaire: "Maître Pandore", statut: "brouillon", genre: "astuce",
     astuces: ["Ignorez ses invocations : Ikunochi s'en charge. Concentrez-vous sur Maître Pandore."],
+  },
+  {
+    // Dernière quête de « Quatre sur six », non suivie sur le site : la fiche s'ouvre depuis ce prérequis de
+    // « Dans la gueule du Dragon » (Dofus Argenté Scintillant).
+    quete: "asc-2048", nomQuete: "Le destin de Kalisthe", adversaire: "Malédiction de Crâ", statut: "brouillon", outil: "chemins-cra",
+    objectif: [
+      "Relier votre côté du terrain à la ligne rouge d'en face par un chemin d'élémentaires du même élément, en ligne ou en diagonale.",
+      "Le faire pour les quatre éléments (Eau, Feu, Terre, Air), dans l'ordre que vous voulez : le combat est gagné quand les quatre sont validés.",
+    ],
+    mecaniques: [
+      "L'adversaire est la malédiction de Kalisthe, sous la forme d'un Œil Démoniaque.",
+      "Sort d'échange : l'élémentaire visé et celui en face de l'Œil échangent leur place. 2 PO au départ, +1 PO à chaque utilisation. Chaque utilisation coûte 1 PV, sur 10 ; à 0 PV, le combat est perdu.",
+      "L'Œil ne bouge qu'après un échange : on peut passer son tour sans risque.",
+      "En 4 échanges, l'Œil passe une fois devant chacune des colonnes A à D, dans un ordre tiré au sort, puis devant E à H dans le même ordre. Nouveau tirage tous les 8 échanges (à confirmer).",
+      "Sort de tir : la flèche part de la case devant vous. Si les élémentaires du même élément reliés à cette case touchent la ligne rouge, l'élément est validé et tous ces élémentaires deviennent neutres.",
+      "Chaque élément validé rend 5 PV, sans dépasser 10.",
+    ],
+    astuces: [
+      "Un échange compte des deux côtés : la case visée prend l'élémentaire en face de l'Œil, et la ligne 12 récupère celui de la case visée. C'est la réserve des prochains passages de l'Œil.",
+      "Faites l'Air et l'Eau en premier, puis gardez-les en réserve : validez une ligne seulement à 5 PV ou moins, quand il faut rester en vie. Les 5 PV de soin servent alors en entier.",
+      "Feu et Terre se complètent : la ligne Feu se fait surtout en remplaçant des Terre, la ligne Terre en remplaçant des Feu. Poser un Terre sur la ligne Terre envoie un Feu en ligne 12, prêt pour la ligne Feu, et inversement. Même chose pour l'Air et l'Eau en A1 et H1.",
+      "Pour faire bouger l'Œil sans rien changer, visez un élémentaire neutre ou du même élément que celui en face de l'Œil (1 PV).",
+    ],
+    avertissements: ["Le déplacement de l'Œil reste à confirmer en jeu."],
   },
   {
     // Quête qui n'est suivie nulle part sur le site : la fiche n'apparaît que dans l'onglet Combats tactiques.

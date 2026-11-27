@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { GuideCombat } from "../data/combatsTactiques";
 import { cibleStrat, compterVisite } from "../lib/visites";
+import { OutilCheminsCra } from "./OutilCheminsCra";
 import { OutilMemoire } from "./OutilMemoire";
 
 /** Strat d'un combat tactique de quête, avec la même présentation que les guides de boss. */
@@ -29,6 +30,7 @@ export function FicheCombat({ guide, quete }: { guide: GuideCombat; quete: strin
       {section("Mécaniques", guide.mecaniques)}
       {section("Astuces", guide.astuces)}
       {guide.outil === "memoire" && <OutilMemoire />}
+      {guide.outil === "chemins-cra" && <OutilCheminsCra />}
     </div>
   );
 }

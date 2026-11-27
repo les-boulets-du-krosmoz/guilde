@@ -211,6 +211,9 @@ input, select {
 .prerequis { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .prerequis li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .prerequis__icone { font-weight: 700; width: 12px; }
+.prerequis__corps { flex: 1 1 0; min-width: 0; }
+.prerequis__corps > * + * { margin-left: 10px; }
+.prerequis__corps .etiquette { vertical-align: baseline; }
 .prerequis--ok .prerequis__icone { color: var(--vert-clair); }
 .prerequis--manque .prerequis__icone { color: var(--orange); }
 .prerequis--info .prerequis__icone { color: var(--discret); }
@@ -1617,3 +1620,57 @@ a.jauge__nom:hover { color: var(--or); }
   background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 .notification-echec .lien-bouton { flex-shrink: 0; }
+
+/* Combat « Malédiction de Crâ » : terrain d'élémentaires et chemins (src/components/OutilCheminsCra.tsx). */
+.cra .outil-memoire__carte svg { min-width: 520px; }
+.cra .outil-memoire__palette { align-items: center; }
+.cra__case polygon { stroke: rgba(0, 0, 0, 0.45); stroke-width: 1; }
+.cra__case--feu polygon { fill: rgba(228, 104, 63, 0.55); }
+.cra__case--eau polygon { fill: rgba(79, 163, 224, 0.55); }
+.cra__case--terre polygon { fill: rgba(150, 102, 56, 0.7); }
+.cra__case--air polygon { fill: rgba(150, 214, 200, 0.45); }
+.cra__case text { font-size: 10px; font-weight: 700; text-anchor: middle; fill: rgba(255, 255, 255, 0.85); pointer-events: none; }
+.cra__case--cliquable { cursor: pointer; }
+.cra__case--cliquable:hover polygon { stroke: #fff; stroke-width: 1.6; }
+.cra__cadenas { pointer-events: none; }
+.cra__cadenas path { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.3; }
+.cra__cadenas rect { fill: rgba(255, 255, 255, 0.85); }
+.cra__trace { pointer-events: none; }
+.cra__trace polyline { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
+.cra__trace circle { stroke: #fff; stroke-width: 1.5; }
+.cra__trace--perso polyline { stroke-dasharray: 7 5; }
+.cra__trace--feu polyline { stroke: #ff5a36; } .cra__trace--feu circle { fill: #ff5a36; }
+.cra__trace--eau polyline { stroke: #2f9bff; } .cra__trace--eau circle { fill: #2f9bff; }
+.cra__trace--terre polyline { stroke: #d39a5c; } .cra__trace--terre circle { fill: #d39a5c; }
+.cra__trace--air polyline { stroke: #9be86a; } .cra__trace--air circle { fill: #9be86a; }
+.cra__pastille { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.cra__pastille--feu { background: #ff5a36; } .cra__pastille--eau { background: #2f9bff; }
+.cra__pastille--terre { background: #d39a5c; } .cra__pastille--air { background: #9be86a; }
+.cra__repere { font-size: 10px; fill: var(--texte-2); text-anchor: middle; }
+.cra__export { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.cra__export pre { margin: 0; flex: 1 1 260px; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); font-size: 13px; white-space: pre-wrap; }
+.cra__rail polygon { fill: rgba(255, 255, 255, 0.03); stroke: rgba(232, 201, 160, 0.35); stroke-width: 1; stroke-dasharray: 3 2; cursor: pointer; }
+.cra__rail:hover polygon { fill: rgba(255, 255, 255, 0.1); }
+.cra__rail--attente polygon { stroke: var(--or-clair); stroke-width: 1.4; }
+.cra__rail--ici polygon { fill: rgba(232, 201, 160, 0.18); stroke-dasharray: none; }
+.cra__rail text { font-size: 8px; font-weight: 700; text-anchor: middle; fill: var(--texte); pointer-events: none; }
+.cra__oeil { pointer-events: none; }
+.cra__oeil path { fill: #f3efe4; stroke: #2a1d10; stroke-width: 1.2; }
+.cra__oeil circle { fill: #8a2a1a; }
+.cra__case--hors-portee { opacity: 0.35; }
+.cra__case--face polygon { stroke: #fff; stroke-width: 2.4; }
+.cra__case--alignee polygon { stroke: var(--or-clair); stroke-width: 1.6; }
+.cra__utile { fill: none; stroke: #fff; stroke-width: 2.2; stroke-dasharray: 4 3; pointer-events: none; }
+.cra__element { display: inline-flex; align-items: center; gap: 6px; }
+.cra__element .lien-bouton { font-size: 13px; }
+.cra__combat { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.25); }
+.cra__combat p { flex: 1 1 320px; margin: 0; font-size: 14px; }
+.cra__combat-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cra__case--neutre polygon { fill: rgba(140, 140, 140, 0.35); }
+.cra__case--neutre text { fill: rgba(255, 255, 255, 0.5); }
+.cra__sans-perte { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.6; stroke-dasharray: 2 3; pointer-events: none; }
+.cra__conseils { flex: 1 1 320px; }
+.cra__conseils ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.cra__conseils li + li { margin-top: 2px; }
+.cra__rail--suivant polygon { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.4; stroke-dasharray: 2 2; }
+.cra__utile--premier { stroke-width: 3.4; stroke-dasharray: none; }
