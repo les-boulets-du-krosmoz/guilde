@@ -6,6 +6,7 @@ import { useSession } from "./lib/session";
 import { FournisseurStatuts } from "./lib/statuts";
 import { reglerComptage, useComptageDesPages } from "./lib/visites";
 import { Chargement, Connexion, NonMembre } from "./pages/Acces";
+import { NotificationEnregistrement } from "./components/Enregistrement";
 
 // Chaque page est un morceau à part, téléchargé seulement quand on l'ouvre (puis gardé par le navigateur).
 const Donjons = lazy(() => import("./pages/Donjons").then((m) => ({ default: m.Donjons })));
@@ -37,6 +38,7 @@ export function App() {
     <FournisseurStatuts actif>
       <ComptageDesPages />
       <Nav />
+      <NotificationEnregistrement />
       <Suspense fallback={<Chargement />}>
       <Routes>
         <Route path="/" element={<TableauDeBord />} />

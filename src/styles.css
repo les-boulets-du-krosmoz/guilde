@@ -1465,6 +1465,22 @@ a.jauge__nom:hover { color: var(--or); }
 .fiche-boss__alerte { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 160, 80, 0.5); background: rgba(255, 140, 60, 0.1); color: var(--orange); font-size: 14px; }
 .fiche-boss__alerte p { margin: 0; }
 
+/* Mémo des guides de boss : l'essentiel avant le combat, toujours visible ; le reste est replié dans « Détails ». */
+.memo { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--trait-fort); border-radius: 12px; background: var(--carte-haute); }
+.memo__bloc { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; row-gap: 2px; }
+.memo__icone { grid-row: 1 / span 2; display: flex; justify-content: center; padding-top: 1px; }
+.memo__icone .tete-de-mort { margin-left: 0; vertical-align: 0; }
+.memo__bloc h3 { margin: 0; font-size: 15px; color: var(--or-clair); }
+.memo__bloc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
+.memo__bloc li.memo__sous { margin-left: 18px; list-style-type: circle; }
+.icone-memo { display: block; flex-shrink: 0; }
+.icone-memo--savoir path, .icone-memo--savoir circle { fill: var(--rouge); }
+.fiche-boss__invu { display: inline-flex; align-items: center; margin-right: 6px; }
+.icone-memo__bouclier { fill: var(--vert); }
+.icone-memo__barre { stroke: var(--rouge); }
+.icone-memo--conseil > path:first-child { fill: var(--or); }
+.fiche-boss__details-corps { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+
 .etiquette--strat { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
 .etiquette--strat:hover { filter: brightness(1.15); }
 .etiquette--strat:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -1574,6 +1590,11 @@ a.jauge__nom:hover { color: var(--or); }
   .guides-boss__carte img { width: 48px; height: 48px; }
   .guides-boss__carte .etiquette { font-size: 11px; white-space: nowrap; }
   .fiche-boss { padding: 18px 16px; }
+  /* mémo : l'icône reste devant le titre, la liste prend toute la largeur */
+  .memo { padding: 12px 12px; }
+  .memo__bloc { grid-template-columns: 22px 1fr; column-gap: 8px; }
+  .memo__icone { grid-row: auto; }
+  .memo__bloc ul { grid-column: 1 / -1; padding-left: 18px; }
   /* les caractéristiques passent sous le portrait, sur toute la largeur : deux lignes au lieu de quatre */
   .fiche-boss__tete { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; padding-right: 0; }
   .fiche-boss__tete > div { display: contents; }
@@ -1583,3 +1604,16 @@ a.jauge__nom:hover { color: var(--or); }
   .fiche-boss__stats { grid-column: 1 / -1; margin-top: 6px; gap: 6px 12px; }
   .fiche-boss__res { gap: 9px !important; }
 }
+
+/* Enregistrement des cases (succès, quêtes) : indicateur à côté des tableaux et notification d'échec. */
+.enregistrement { font-size: 0.85rem; white-space: nowrap; }
+.enregistrement--ok { color: var(--vert); }
+.enregistrement--encours { color: var(--discret); }
+.enregistrement--echec { color: var(--rouge); font-weight: 600; }
+.notification-echec {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; max-width: min(420px, calc(100vw - 32px));
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border: 1px solid var(--rouge); border-radius: 8px;
+  background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.notification-echec .lien-bouton { flex-shrink: 0; }

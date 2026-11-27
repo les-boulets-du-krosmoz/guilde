@@ -19,6 +19,7 @@ import { BoutonDefi } from "./BoutonDefi";
 import { ChoixPersonnage } from "./ChoixPersonnage";
 import { QuetesLiees, quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
 import { chargerQuetesFaites, marquerQuete } from "../lib/donnees";
+import { enregistrer } from "../lib/enregistrement";
 import { IconeDonjon, imageDonjon } from "./IconeDonjon";
 
 type Props = {
@@ -54,9 +55,11 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
     const ids = TOUS_IDS_LIEES;
     chargerQuetesFaites(vu.id, ids).then(setLiees).catch(() => setLiees(new Set()));
   }, [vu.id]);
-  async function basculerLiee(queteId: string, faite: boolean) {
+  function basculerLiee(queteId: string, faite: boolean) {
     setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return n; });
-    try { await marquerQuete(vu.id, queteId, faite); } catch { setLiees((l) => { const n = new Set(l); if (faite) n.delete(queteId); else n.add(queteId); return n; }); }
+    const pid = vu.id;
+    enregistrer(`quete|${pid}|${queteId}`, () => marquerQuete(pid, queteId, faite),
+      () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
   }
   const [recherche, setRecherche] = useState("");
   const [mode, setMode] = useState<"moi" | "guilde">("moi");

@@ -16,6 +16,11 @@ export const ETATS: Etat[] = [
   { nom: "Pesanteur", motif: "pesanteur", definition: "Empêche les téléportations et les échanges de place." },
   { nom: "Inébranlable", motif: "inébranlables?", definition: "Ne peut être ni poussé ni attiré, mais peut être échangé de place." },
   { nom: "Indéplaçable", motif: "indéplaçables?", definition: "Ne peut pas être déplacé du tout." },
+  // « de lourds dommages » n'est pas l'état.
+  { nom: "Traître", motif: "traîtres?|traitres?", definition: "Annule le renvoi de dégâts de Servitude pour 1 coup." },
+  { nom: "Ripochet", motif: "ripochet", definition: "Si la Déchireuse se téléporte sur la cible, elle perd son invulnérabilité." },
+  { nom: "Surgelé", motif: "surgelée?s?", definition: "Sang froid vole de la vie aux personnes dans cet état." },
+  { nom: "Lourd", motif: "lourde?s?(?!\\s+(?:dommages|dégâts|coups))", definition: "Ne peut pas être porté." },
   { nom: "Enraciné", motif: "enracinée?s?", definition: "Ne peut pas être déplacé ni taclé, et ne tacle personne." },
   { nom: "Intaclable", motif: "intaclables?", definition: "Ne peut pas être taclé." },
   { nom: "Intacleur", motif: "intacleurs?", definition: "Ne peut tacler personne." },

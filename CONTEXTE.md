@@ -25,9 +25,15 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   (et par le site, qui n'envoie alors rien). Valable sur tous les appareils ; le passé compté ne se retire pas.
   Renommer un slug ou un adversaire coupe son historique (l'ancienne clé s'affiche brute dans la page).
 - Archive livrée en deux parties : le site (léger) et public/icones/objets (images d'équipements, à part).
+- Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
+  par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
+  (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :
+  notification en bas d'écran, puis rechargement de l'état réel une fois les envois finis. Indicateur
+  <EtatEnregistrement /> à côté des tableaux (à jour depuis, en cours, échec). Ne plus mettre une erreur
+  d'enregistrement dans l'état `erreur` d'une page : elle remplace toute la page.
 
 ## Déploiement
-- Version en préparation : 1.7.0 (changelog « À publier » à jour). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter.
+- Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter.
 - Fonctions Supabase : metamob, brocante-interet (noms exacts, sans extension), annoncer-sortie, synchro-membres, verifier-guilde.
 - Secrets : METAMOB_API_KEY, DISCORD_WEBHOOK_BROCANTE (facultatif), SUPABASE_DB_URL et SAUVEGARDE_PHRASE (GitHub, sauvegarde).
 
@@ -83,6 +89,24 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   Corrigé par un joueur : 131, 133, 225, 238, 253, 266, 280, 293 et 321 sont du sol ; 222 et 377 sont hors de la salle.
   Couleurs reprises du jeu : damier #9a5a38 / #bc7856 (selon la parité de i + j), blocs #5e3018, trous blancs, neige.
   Les données du jeu ne contiennent pas les plans. Champ outil: "viseur-harebourg" dans la fiche.
+- Mémo des guides de boss (23 novembre) : en haut de la fiche (src/components/MemoCombat.tsx), quatre blocs : tue (tête de
+  mort), vulnerable (bouclier vert barré de rouge), aSavoir (« ! » rouge épais) et conseil (ampoule). Dès qu'une fiche a un mémo,
+  le reste passe dans « Détails », replié ; les fiches sans mémo ne changent pas. Que des faits courts, avec les abréviations
+  des joueurs (OS, CAC, PO, LdV, PA, PM, dmg, res ; « OS » pour toute mort d'un perso ou d'un allié) ; ni négation ni consigne (« À savoir » plutôt que « À ne pas faire » ou
+  « À faire ») ; jamais un conseil qu'on peut déduire des mécaniques ou des résistances affichées (Musha : sa faiblesse est
+  tirée au hasard, « venez en eau » serait faux) ; la réflexion vient du joueur. Pas de « {os} » dans « Ce qui tue » (le site
+  le retire de lui-même). « Rendre vulnérable » = la strat de délock, seulement pour un boss invulnérable (même seulement à
+  distance : « Vulnérable au CAC uniquement ») ou dont les résistances à 100 % et plus empêchent de le blesser (Kralamour géant,
+  Kimbo, Comte Razof). invulnerable: true = invulnérable au début du combat, même partiellement : bouclier vert à gauche des PV
+  (pas pour les résistances, déjà affichées ; à remplir en passant chaque fiche au mémo). Le conseil ne s'affiche que sur une
+  fiche relue. Icônes sans rond, couleurs par les variables du site
+  (adaptées par les modes daltoniens). « (à confirmer) » colore la ligne en orange.
+  Les 50 fiches sont au mémo. Ombre, Dantinéa et Comte Razof d'après un joueur qui les a faits et les données 3.7 (encore
+  « brouillon » en attendant sa validation) ; les 47 autres réorganisées sans fait nouveau : délock repris dans « Rendre
+  vulnérable », stratégie retirée (sauf quelques conseils courts sur les fiches relues), avertissements remplacés par
+  « (à confirmer) » quand ils portaient sur une seule ligne. À relire par un officier. Ouverts : Razof perd 20 % de résistances par invocation d'après les données, mais −35 % Air au
+  tour 2 avec 6 invocations correspond à 7 (une invocation de plus comptée ?) ; Poulpée −6 de portée en ligne de vue en fin de
+  tour d'après le joueur, son attaque Tourbillonement en retire 5 d'après les données. Prochaine étape : aligner les avis.
 - Statut des guides de boss : « relu » (validé par un joueur qui a fait le boss, étiquette « ✓ Guide relu », plus de
   bandeau « à relire »), « brouillon », « a-rediger ». Relus le 18 novembre : Royalmouth (tuent d'un coup : celui qui lui
   inflige des dommages de poussée et celui qui en subit contre lui ; seul le Boufmouth légendaire pousse, d'après les

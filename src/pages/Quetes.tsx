@@ -21,6 +21,8 @@ import { IconeDonjon, imageDonjon } from "../components/IconeDonjon";
 import { aDesQuetes, CATEGORIES, type Categorie } from "../data/series";
 import { clicSurCarte } from "../lib/clicCarte";
 import { ilYa } from "../lib/dates";
+import { EtatEnregistrement } from "../components/Enregistrement";
+import { enregistrer, marquerAJour } from "../lib/enregistrement";
 import { chargerAides, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
 import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis } from "../lib/quetes";
 import { useSession } from "../lib/session";
@@ -89,15 +91,16 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (!persoId) return;
     chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then(setLiees).catch(() => {});
   }, [persoId]);
-  async function basculerLiee(queteId: string, faite: boolean) {
+  function basculerLiee(queteId: string, faite: boolean) {
     if (!persoId) return;
     setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return n; });
-    try { await marquerQuete(persoId, queteId, faite); } catch { /* l'état est rechargé à la prochaine visite */ }
+    const pid = persoId;
+    enregistrer(`quete|${pid}|${queteId}`, () => marquerQuete(pid, queteId, faite),
+      () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
   }
   // Succès de donjon visés ou faits par toute la guilde.
   const [succes, setSucces] = useState<SuccesDonjon[]>([]);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [enCours, setEnCours] = useState(false);
   // Étapes repliées par défaut : seule l'étape en cours est dépliée.
   const [ouvertes, setOuvertes] = useState<Set<string>>(new Set());
 
@@ -136,6 +139,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         parEtape.get(q.id)!.push({ perso: x, dispo: estDispo(guilde.membres.get(x.membre_id) as Membre | undefined, x.id) });
       }
       setPositions(parEtape);
+      marquerAJour();
     } catch (e) {
       setErreur((e as Error).message);
     }
@@ -162,8 +166,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [perso?.id, dofus.id]);
 
-  if (ancienLienSucces) return <Navigate to="/donjons?onglet=succes" replace />;
-  if (erreur) return <main className="page"><p className="erreur" role="alert">{erreur}</p></main>;
   // Étapes consécutives qu'on peut faire dans n'importe quel ordre : aucune ne dépend d'une autre du groupe.
   const groupesLibres = useMemo(() => {
     const res = new Map<number, { debut: boolean; de: number; a: number }>();
@@ -180,6 +182,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     fermer();
     return res;
   }, [dofus]);
+
+  if (ancienLienSucces) return <Navigate to="/donjons?onglet=succes" replace />;
+  if (erreur) return <main className="page"><p className="erreur" role="alert">{erreur}</p></main>;
 
   if (!perso) return <Chargement />;
 
@@ -198,37 +203,33 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     }
   }
 
+  /** Affiche tout de suite le nouvel état des succès, avant la réponse du serveur. */
+  function afficherSucces(pid: string, ids: string[], fait: boolean) {
+    const maj_le = new Date().toISOString();
+    setSucces((liste) => {
+      const sans = liste.filter((x) => !(x.personnage_id === pid && ids.includes(x.succes_id)));
+      return fait ? [...sans, ...ids.map((succes_id) => ({ personnage_id: pid, succes_id, statut: "fait" as const, maj_le }))] : sans;
+    });
+  }
+
+  /** Échec : on recharge ce qui est vraiment enregistré. */
+  const rechargerSucces = async () => setSucces(await chargerSucces());
+
   /** Clic sur un succès : à faire ↔ fait. Un succès pas encore fait est un succès qu'on souhaite faire. */
-  async function basculerSucces(succesId: string, personnageId?: string) {
+  function basculerSucces(succesId: string, personnageId?: string) {
     if (!perso) return;
     const pid = personnageId ?? perso.id;
-    const fait = succes.some((x) => x.personnage_id === pid && x.succes_id === succesId && x.statut === "fait");
-    const suivant = fait ? null : "fait";
-    try {
-      await definirSucces(pid, succesId, suivant);
-      setSucces((liste) => {
-        const sans = liste.filter((x) => !(x.personnage_id === pid && x.succes_id === succesId));
-        return suivant ? [...sans, { personnage_id: pid, succes_id: succesId, statut: suivant, maj_le: new Date().toISOString() }] : sans;
-      });
-    } catch (e) {
-      setErreur((e as Error).message);
-    }
+    const fait = !succes.some((x) => x.personnage_id === pid && x.succes_id === succesId && x.statut === "fait");
+    afficherSucces(pid, [succesId], fait);
+    enregistrer(`succes|${pid}|${succesId}`, () => definirSucces(pid, succesId, fait ? "fait" : null), rechargerSucces);
   }
 
   /** « Tout cocher » sur un donjon, ou toutes les victoires affichées. */
-  async function succesPlusieurs(ids: string[], fait: boolean, personnageId?: string) {
+  function succesPlusieurs(ids: string[], fait: boolean, personnageId?: string) {
     if (!perso) return;
     const pid = personnageId ?? perso.id;
-    try {
-      await definirSuccesPlusieurs(pid, ids, fait);
-      const maj_le = new Date().toISOString();
-      setSucces((liste) => {
-        const sans = liste.filter((x) => !(x.personnage_id === pid && ids.includes(x.succes_id)));
-        return fait ? [...sans, ...ids.map((succes_id) => ({ personnage_id: pid, succes_id, statut: "fait" as const, maj_le }))] : sans;
-      });
-    } catch (e) {
-      setErreur((e as Error).message);
-    }
+    afficherSucces(pid, ids, fait);
+    enregistrer(`succes|${pid}|${ids.join(",")}`, () => definirSuccesPlusieurs(pid, ids, fait), rechargerSucces, "file");
   }
 
   async function retirerMonAide(queteId: string) {
@@ -241,31 +242,25 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     }
   }
 
-  async function basculer(queteId: string) {
-    if (!modifiable || enCours) return;
+  /** Coche ou décoche une quête, avec ses étapes précédentes ou suivantes (affichage immédiat, envois dans l'ordre). */
+  function basculer(queteId: string) {
+    if (!modifiable) return;
     const suivant = faites.has(queteId) ? decocher(faites, queteId) : cocher(faites, queteId);
     const ajouts = [...suivant].filter((q) => !faites.has(q));
     const retraits = [...faites].filter((q) => !suivant.has(q));
-    const avant = faites;
-    setFaites(suivant); // affichage immédiat
-    setEnCours(true);
-
-    const erreurs: string[] = [];
-    if (ajouts.length) {
-      const { error } = await supabase
-        .from("quetes_terminees")
-        .upsert(ajouts.map((q) => ({ personnage_id: persoId, quete_id: q })));
-      if (error) erreurs.push(error.message);
-    }
-    if (retraits.length) {
-      const { error } = await supabase.from("quetes_terminees").delete().eq("personnage_id", persoId).in("quete_id", retraits);
-      if (error) erreurs.push(error.message);
-    }
-    if (erreurs.length) {
-      setFaites(avant);
-      setErreur("La progression n'a pas été enregistrée : " + erreurs.join(" ; "));
-    }
-    setEnCours(false);
+    setFaites(suivant);
+    const pid = persoId;
+    const prefixe = prefixeDofus(dofus.quetes.map((q) => q.id));
+    enregistrer(`quetes|${pid}`, async () => {
+      if (ajouts.length) {
+        const { error } = await supabase.from("quetes_terminees").upsert(ajouts.map((q) => ({ personnage_id: pid, quete_id: q })));
+        if (error) throw error;
+      }
+      if (retraits.length) {
+        const { error } = await supabase.from("quetes_terminees").delete().eq("personnage_id", pid).in("quete_id", retraits);
+        if (error) throw error;
+      }
+    }, async () => setFaites((await chargerQuetes(prefixe)).get(pid) ?? new Set()), "file");
   }
 
   const basculerOuverture = (id: string) =>
@@ -311,6 +306,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           </div>
           <div className="progression-globale">
             <span><strong className="vert">{reussis}</strong> / {TOTAL_SUCCES} réussis</span>
+            <EtatEnregistrement />
             <div className="barre barre--large" aria-hidden="true"><div style={{ width: `${(reussis / TOTAL_SUCCES) * 100}%` }} /></div>
           </div>
         </div>
@@ -373,6 +369,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
         <div className="progression-globale">
           <span><strong className="vert">{terminees}</strong> / {total} terminées</span>
+          <EtatEnregistrement />
           <div className="barre barre--large" aria-hidden="true"><div style={{ width: `${(terminees / total) * 100}%` }} /></div>
         </div>
       </div>
@@ -480,7 +477,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 type="checkbox"
                 id={q.id}
                 checked={fait}
-                disabled={!modifiable || enCours}
+                disabled={!modifiable}
                 onChange={() => basculer(q.id)}
                 aria-label={`${fait ? "Décocher" : "Terminer"} : ${q.nom}`}
               />

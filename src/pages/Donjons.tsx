@@ -5,6 +5,7 @@ import { STATS_BOSS } from "../data/bossStats";
 import { GUIDES_BOSS, nomDuGuide, type GuideBoss } from "../data/guidesBoss";
 import { SuiviQuetesDonjons } from "../components/SuiviQuetesDonjons";
 import { TexteGuide } from "../components/TeteDeMort";
+import { IconeInvulnerable, MemoCombat, aUnMemo } from "../components/MemoCombat";
 import { cibleBoss, compterVisite } from "../lib/visites";
 import { Quetes } from "./Quetes";
 
@@ -153,6 +154,24 @@ export function FicheBoss({ guide }: { guide: GuideBoss }) {
   const section = (titre: string, lignes?: string[]) => lignes?.length ? (
     <section className="fiche-boss__section"><h3>{titre}</h3><ul>{lignes.map((l, k) => <li key={k}><TexteGuide texte={l} /></li>)}</ul></section>
   ) : null;
+  // Avec un mémo, tout ce qui suit passe dans « Détails », replié ; sans mémo, la fiche reste comme avant.
+  const memo = aUnMemo(guide);
+  const aDesDetails = Boolean(guide.mecaniques?.length || guide.encart || guide.outil || guide.delock?.length || guide.strategie?.length || guide.succes?.length);
+  const details = (
+    <>
+      {section("Mécaniques", guide.mecaniques)}
+      {guide.encart && <Encart encart={guide.encart} />}
+      {guide.outil === "viseur-harebourg" && (
+        <details className="fiche-boss__section fiche-boss__repli">
+          <summary><h3>Viseur : où cliquer pour toucher</h3></summary>
+          <Suspense fallback={<p className="discret">Chargement du viseur…</p>}><ViseurHarebourg /></Suspense>
+        </details>
+      )}
+      {section("Rendre vulnérable (délock)", guide.delock)}
+      {section("Comment s'y prendre", guide.strategie)}
+      {section("Pour les succès", guide.succes)}
+    </>
+  );
   return (
     <div className="fiche-boss">
       <div className="fiche-boss__tete">
@@ -164,7 +183,7 @@ export function FicheBoss({ guide }: { guide: GuideBoss }) {
             <ul className="fiche-boss__stats" aria-label={guide.nom ? `Caractéristiques de ${s.nom}` : "Caractéristiques"}>
               {guide.nom && <li className="fiche-boss__stats-nom">{s.nom}</li>}
               <li title="Niveau du boss">Niv. <strong>{s.niveau}</strong></li>
-              <li title="Points de vie en groupe de 4 personnages (plus à 8)"><IconeStat id={ICONE_STAT.pv} nom="Points de vie" /><strong>{s.pv.toLocaleString("fr-FR")}</strong><span className="discret-taille">à 4</span></li>
+              <li title="Points de vie en groupe de 4 personnages (plus à 8)">{guide.invulnerable && <span className="fiche-boss__invu" title="Invulnérable au début du combat"><IconeInvulnerable /><span className="sr-only">Invulnérable au début du combat.</span></span>}<IconeStat id={ICONE_STAT.pv} nom="Points de vie" /><strong>{s.pv.toLocaleString("fr-FR")}</strong><span className="discret-taille">à 4</span></li>
               <li><IconeStat id={ICONE_STAT.pa} nom="PA" /><strong>{s.pa}</strong></li>
               <li><IconeStat id={ICONE_STAT.pm} nom="PM" /><strong>{s.pm}</strong></li>
               <li className="fiche-boss__res">
@@ -179,23 +198,21 @@ export function FicheBoss({ guide }: { guide: GuideBoss }) {
       {guide.avertissements?.length ? (
         <div className="fiche-boss__alerte" role="note">{guide.avertissements.map((x, k) => <p key={k}>⚠ {x}</p>)}</div>
       ) : null}
+      {memo && <MemoCombat memo={guide} relu={guide.statut === "relu"} />}
       {guide.acces?.length ? (
         <details className="fiche-boss__section fiche-boss__repli">
           <summary><h3>Accès</h3></summary>
           <ul>{guide.acces.map((l, k) => <li key={k}><TexteGuide texte={l} /></li>)}</ul>
         </details>
       ) : null}
-      {section("Mécaniques", guide.mecaniques)}
-      {guide.encart && <Encart encart={guide.encart} />}
-      {guide.outil === "viseur-harebourg" && (
-        <details className="fiche-boss__section fiche-boss__repli">
-          <summary><h3>Viseur : où cliquer pour toucher</h3></summary>
-          <Suspense fallback={<p className="discret">Chargement du viseur…</p>}><ViseurHarebourg /></Suspense>
-        </details>
-      )}
-      {section("Rendre vulnérable (délock)", guide.delock)}
-      {section("Comment s'y prendre", guide.strategie)}
-      {section("Pour les succès", guide.succes)}
+      {memo ? (
+        aDesDetails && (
+          <details className="fiche-boss__section fiche-boss__repli fiche-boss__details">
+            <summary><h3>Détails</h3></summary>
+            <div className="fiche-boss__details-corps">{details}</div>
+          </details>
+        )
+      ) : details}
       <div className="fiche-boss__pied">
         <a href={guide.dpln} target="_blank" rel="noreferrer">Guide détaillé sur Dofus pour les Noobs ↗</a>
         <Link to="/groupes" className="bouton bouton--petit">Monter un groupe</Link>

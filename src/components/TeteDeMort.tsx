@@ -1,3 +1,7 @@
+import { Link } from "react-router-dom";
+import { decouperEtats } from "../data/etats";
+import { Etat } from "./Etat";
+
 /** Marque à écrire juste après le nom d'un monstre, dans les textes des guides de boss : il peut tuer d'un coup. */
 export const MARQUE_OS = "{os}";
 
@@ -18,9 +22,38 @@ export function TeteDeMort({ taille = "1em", titre = "Peut tuer d'un coup" }: { 
   );
 }
 
-/** Texte d'un guide où chaque marque « {os} » devient une tête de mort. */
-export function TexteGuide({ texte }: { texte: string }) {
-  const morceaux = texte.split(MARQUE_OS);
-  if (morceaux.length === 1) return <>{texte}</>;
-  return <>{morceaux.flatMap((m, i) => (i === 0 ? [m] : [<TeteDeMort key={i} />, m]))}</>;
+// États sans infobulle dans les guides : la Folie de la Larve de Koutoulou n'a pas les mêmes paliers que celle des avis.
+const SANS_INFOBULLE = new Set(["Folie"]);
+
+/** Morceau de texte où chaque état de combat reconnu reçoit son infobulle, comme dans les fiches des avis. */
+function avecEtats(texte: string, cle: string) {
+  return decouperEtats(texte).map((m, j) =>
+    typeof m === "string" ? m : SANS_INFOBULLE.has(m.etat.nom) ? m.texte : <Etat key={`${cle}-${j}`} texte={m.texte} definition={m.etat.definition} />,
+  );
+}
+
+// Lien vers une autre fiche de boss, écrit « {fiche:slug|Nom affiché} » dans le texte.
+const LIEN_FICHE = /\{fiche:([a-z0-9-]+)\|([^}]+)\}/g;
+
+/** Morceau de texte : liens vers d'autres fiches, puis infobulles des états dans le reste. */
+function avecLiens(texte: string, cle: string) {
+  const out: (string | JSX.Element)[] = [];
+  let dernier = 0, n = 0;
+  for (const m of texte.matchAll(LIEN_FICHE)) {
+    out.push(...avecEtats(texte.slice(dernier, m.index), `${cle}-${n}`));
+    out.push(<Link key={`${cle}-lien-${n++}`} to={`/donjons?onglet=guides&boss=${m[1]}`}>{m[2]}</Link>);
+    dernier = (m.index ?? 0) + m[0].length;
+  }
+  out.push(...avecEtats(texte.slice(dernier), `${cle}-${n}`));
+  return out;
+}
+
+/** Texte d'un guide : « {os} » devient une tête de mort, « {fiche:slug|Nom} » un lien vers cette fiche, les états ont leur infobulle,
+ *  une ligne « (à confirmer) » change de couleur. */
+export function TexteGuide({ texte: brut }: { texte: string }) {
+  // Espace insécable avant « : ; ! ? % » et à l'intérieur des guillemets, pour qu'un « : » ne commence jamais une ligne.
+  const texte = brut.replace(/ ([:;!?%»])/g, " $1").replace(/« /g, "« ");
+  const contenu = texte.split(MARQUE_OS).flatMap((m, i) => (i === 0 ? avecLiens(m, "0") : [<TeteDeMort key={`os-${i}`} />, ...avecLiens(m, `${i}`)]));
+  if (!texte.includes("(à confirmer)")) return <>{contenu}</>;
+  return <span className="a-confirmer" title="Information à vérifier en jeu">{contenu}</span>;
 }

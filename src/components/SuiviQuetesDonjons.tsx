@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { QUETES_DONJONS } from "../data/quetesDonjons";
 import { ouEstLaQuete } from "../data/series";
+import { EtatEnregistrement } from "./Enregistrement";
+import { enregistrer, marquerAJour } from "../lib/enregistrement";
 import { chargerEnCoursGuilde, chargerGuilde, chargerQuetesFaites, chargerTerminesParmi, marquerEnCours, marquerQuete } from "../lib/donnees";
 import { useSession } from "../lib/session";
 import { estDispo, type Membre, type Personnage } from "../lib/types";
@@ -27,17 +29,18 @@ export function SuiviQuetesDonjons() {
   const [annuaire, setAnnuaire] = useState<{ persos: Map<string, Personnage>; membres: Map<string, Membre> } | null>(null);
   const [erreur, setErreur] = useState("");
 
+  // Positionnements, sans ceux des membres qui ont fini la quête entre-temps (cochée depuis la page Quêtes, par exemple).
+  const chargerPositions = () => chargerEnCoursGuilde(TOUS_IDS_LIEES).then(async (m) => {
+    const finis = await chargerTerminesParmi([...m.keys()], [...new Set([...m.values()].flat())]).catch(() => new Set<string>());
+    setEnCours(new Map([...m].map(([q, ps]) => [q, ps.filter((p) => !finis.has(`${p}|${q}`))])));
+  });
   useEffect(() => {
     chargerGuilde().then((g) => setAnnuaire({ persos: new Map(g.personnages.map((x) => [x.id, x])), membres: g.membres as Map<string, Membre> })).catch(() => {});
-    // Positionnements, sans ceux des membres qui ont fini la quête entre-temps (cochée depuis la page Quêtes, par exemple).
-    chargerEnCoursGuilde(TOUS_IDS_LIEES).then(async (m) => {
-      const finis = await chargerTerminesParmi([...m.keys()], [...new Set([...m.values()].flat())]).catch(() => new Set<string>());
-      setEnCours(new Map([...m].map(([q, ps]) => [q, ps.filter((p) => !finis.has(`${p}|${q}`))])));
-    }).catch(() => setErreur("Impossible de charger les positionnements."));
+    chargerPositions().catch(() => setErreur("Impossible de charger les positionnements."));
   }, []);
   useEffect(() => {
     if (!persoId) return;
-    chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then(setFaites).catch(() => setErreur("Impossible de charger vos quêtes."));
+    chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then((f) => { setFaites(f); marquerAJour(); }).catch(() => setErreur("Impossible de charger vos quêtes."));
   }, [persoId]);
 
   const q = sansAccents(recherche.trim());
@@ -53,15 +56,20 @@ export function SuiviQuetesDonjons() {
   });
 
   // Un seul bouton par quête : à faire → en cours (orange, visible par la guilde) → faite (vert) → à faire.
-  async function avancer(id: string) {
+  // Affichage immédiat ; la requête envoie l'état complet de la quête, le dernier clic gagne.
+  function avancer(id: string) {
     const faite = faites.has(id), enCoursMoi = positionne(id);
-    const avant = { faites, enCours };
-    const fixerFaite = (oui: boolean) => setFaites((f) => { const n = new Set(f); if (oui) n.add(id); else n.delete(id); return n; });
-    try {
-      if (faite) { fixerFaite(false); await marquerQuete(persoId, id, false); }
-      else if (enCoursMoi) { fixerFaite(true); fixerEnCours(id, false); await marquerQuete(persoId, id, true); await marquerEnCours(persoId, id, false); }
-      else { fixerEnCours(id, true); await marquerEnCours(persoId, id, true); }
-    } catch { setFaites(avant.faites); setEnCours(avant.enCours); setErreur("La modification n'a pas été enregistrée."); }
+    const apres = faite ? "afaire" : enCoursMoi ? "faite" : "encours";
+    setFaites((f) => { const n = new Set(f); if (apres === "faite") n.add(id); else n.delete(id); return n; });
+    fixerEnCours(id, apres === "encours");
+    const pid = persoId;
+    enregistrer(`quete|${pid}|${id}`, async () => {
+      await marquerQuete(pid, id, apres === "faite");
+      await marquerEnCours(pid, id, apres === "encours");
+    }, async () => {
+      setFaites(await chargerQuetesFaites(pid, TOUS_IDS_LIEES));
+      await chargerPositions();
+    });
   }
 
   if (!persoId) return <main className="page"><p className="vide">Crée d'abord un personnage dans Mon compte.</p></main>;
@@ -81,6 +89,7 @@ export function SuiviQuetesDonjons() {
           <button key={c ?? "toutes"} type="button" className={`onglet${categorie === c ? " onglet--actif" : ""}`} aria-pressed={categorie === c} onClick={() => setCategorie(c)}>{c ?? "Toutes"}</button>
         ))}
       </div>
+      <EtatEnregistrement />
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
       {donjons.length === 0 && <p className="vide">Aucune quête ne correspond.</p>}
       <ul className="index-liees">
