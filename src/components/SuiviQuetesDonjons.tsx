@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { QUETES_DONJONS } from "../data/quetesDonjons";
+import { QUETES_DONJONS, type QueteLieeDonjon } from "../data/quetesDonjons";
+import { DONJONS_SUCCES, TRANCHES, trancheDe, type Tranche } from "../data/succesDonjons";
+import { GUIDES_BOSS } from "../data/guidesBoss";
+import { IconeDonjon } from "./IconeDonjon";
 import { ouEstLaQuete } from "../data/series";
 import { EtatEnregistrement } from "./Enregistrement";
 import { enregistrer, marquerAJour } from "../lib/enregistrement";
@@ -15,7 +18,20 @@ import { quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
 const sansAccents = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const HORS_SERIE = "Autres quêtes";
 const categorieDe = (id: string) => ouEstLaQuete(id)?.categorie.nom ?? HORS_SERIE;
-const DONJONS = Object.keys(QUETES_DONJONS).sort((a, b) => a.localeCompare(b)).map((nom) => ({ nom, quetes: quetesLiees(nom) }));
+/** Ce qui identifie un donjon, comme dans l'onglet Succès : icône, niveau et boss (la fiche de boss à défaut). */
+function identite(nom: string, quetes: QueteLieeDonjon[]): { icone: string; niveau: number; boss: string } {
+  const lignes = DONJONS_SUCCES.filter((d) => d.nom === nom);
+  if (lignes.length) {
+    return { icone: lignes[0].icone ? `/icones/donjons/${lignes[0].icone}` : "", niveau: Math.min(...lignes.map((d) => d.niveau)), boss: lignes.map((d) => d.boss).join(", ") };
+  }
+  const guide = GUIDES_BOSS.find((g) => g.donjon === nom);
+  if (guide) return { icone: `/icones/boss/${guide.slug}.webp`, niveau: guide.niveau, boss: guide.nom ?? "" };
+  return { icone: "", niveau: Math.min(...quetes.map((q) => q.niveau)), boss: "" };
+}
+// Rangés comme l'onglet Succès : par niveau du donjon, puis par nom.
+const DONJONS = Object.keys(QUETES_DONJONS)
+  .map((nom) => { const quetes = quetesLiees(nom); return { nom, quetes, ...identite(nom, quetes) }; })
+  .sort((a, b) => a.niveau - b.niveau || a.nom.localeCompare(b.nom));
 const CATEGORIES_PRESENTES = [...new Set(DONJONS.flatMap((d) => d.quetes.map((q) => categorieDe(q.id))))]
   .sort((a, b) => (a === HORS_SERIE ? 1 : b === HORS_SERIE ? -1 : a.localeCompare(b)));
 
@@ -24,6 +40,7 @@ export function SuiviQuetesDonjons() {
   const [persoId, setPersoId] = useState(() => (mesPersos.find((p) => p.est_principal) ?? mesPersos[0])?.id ?? "");
   const [recherche, setRecherche] = useState("");
   const [categorie, setCategorie] = useState<string | null>(null);
+  const [tranche, setTranche] = useState<Tranche>(TRANCHES[0]);
   const [faites, setFaites] = useState<Set<string>>(new Set());
   const [enCours, setEnCours] = useState<Map<string, string[]>>(new Map());
   const [annuaire, setAnnuaire] = useState<{ persos: Map<string, Personnage>; membres: Map<string, Membre> } | null>(null);
@@ -44,9 +61,14 @@ export function SuiviQuetesDonjons() {
   }, [persoId]);
 
   const q = sansAccents(recherche.trim());
-  const donjons = useMemo(() => DONJONS
-    .map((d) => ({ ...d, quetes: d.quetes.filter((x) => (!categorie || categorieDe(x.id) === categorie) && (!q || sansAccents(x.nom).includes(q) || sansAccents(d.nom).includes(q))) }))
+  const filtres = useMemo(() => DONJONS
+    .map((d) => ({ ...d, quetes: d.quetes.filter((x) => (!categorie || categorieDe(x.id) === categorie) && (!q || sansAccents(x.nom).includes(q) || sansAccents(`${d.nom} ${d.boss}`).includes(q))) }))
     .filter((d) => d.quetes.length > 0), [q, categorie]);
+  // Comme l'onglet Succès : une tranche de niveau à la fois ; une recherche parcourt toutes les tranches.
+  // Une tranche vide pour la catégorie choisie est grisée ; si c'est celle affichée, on passe à la première non vide.
+  const parTranche = useMemo(() => new Map(TRANCHES.map((t) => [t, filtres.filter((d) => trancheDe(d.niveau) === t).length])), [filtres]);
+  const trancheVue = parTranche.get(tranche) ? tranche : TRANCHES.find((t) => parTranche.get(t)) ?? tranche;
+  const donjons = q ? filtres : filtres.filter((d) => trancheDe(d.niveau) === trancheVue);
 
   const positionne = (id: string) => (enCours.get(id) ?? []).includes(persoId);
   const fixerEnCours = (id: string, oui: boolean) => setEnCours((m) => {
@@ -82,11 +104,19 @@ export function SuiviQuetesDonjons() {
             {mesPersos.map((p) => <option key={p.id} value={p.id}>{p.nom} ({p.classe} {p.niveau})</option>)}
           </select>
         )}
-        <input type="search" className="donjons__recherche" placeholder="Rechercher une quête ou un donjon…" value={recherche} onChange={(e) => setRecherche(e.target.value)} aria-label="Rechercher" />
+        <input type="search" className="donjons__recherche" placeholder="Quête, donjon ou boss…" value={recherche} onChange={(e) => setRecherche(e.target.value)} aria-label="Rechercher" />
       </div>
       <div className="suivi-donjons__categories" role="group" aria-label="Catégorie">
         {[null, ...CATEGORIES_PRESENTES].map((c) => (
           <button key={c ?? "toutes"} type="button" className={`onglet${categorie === c ? " onglet--actif" : ""}`} aria-pressed={categorie === c} onClick={() => setCategorie(c)}>{c ?? "Toutes"}</button>
+        ))}
+      </div>
+      <div className="onglets" role="group" aria-label="Tranche de niveau">
+        {TRANCHES.map((t) => (
+          <button key={t} type="button" className={`onglet ${!q && t === trancheVue ? "onglet--actif" : ""}`} aria-pressed={!q && t === trancheVue}
+            disabled={!parTranche.get(t)} onClick={() => { setTranche(t); setRecherche(""); }}>
+            Niv. {t}<span className="discret-taille onglet__compte">({parTranche.get(t)})</span>
+          </button>
         ))}
       </div>
       <EtatEnregistrement />
@@ -99,9 +129,16 @@ export function SuiviQuetesDonjons() {
           return (
             <li key={d.nom} className="carte">
               <details open={!!q}>
-                <summary>
-                  <strong>{d.nom}</strong> <span className="discret-taille">{nbFaites} / {d.quetes.length} faite{d.quetes.length > 1 ? "s" : ""}</span>
-                  {nbAttente > 0 && <span className="badge badge--aide" title="Membres positionnés sur une quête de ce donjon">⏳ {nbAttente}</span>}
+                <summary className="suivi-donjons__tete">
+                  {d.icone ? <img className="icone-donjon" src={d.icone} width={36} height={36} alt="" loading="lazy" /> : <IconeDonjon fichier="" taille={36} titre={d.nom} />}
+                  <span className="suivi-donjons__titre">
+                    <strong>{d.nom}</strong>
+                    <span className="discret-taille">niv. {d.niveau}{d.boss && ` · ${d.boss}`}{q ? ` · tranche ${trancheDe(d.niveau)}` : ""}</span>
+                  </span>
+                  <span className="suivi-donjons__compte">
+                    {nbAttente > 0 && <span className="badge badge--aide" title="Membres positionnés sur une quête de ce donjon">⏳ {nbAttente}</span>}
+                    <span className="discret-taille">{nbFaites} / {d.quetes.length} faite{d.quetes.length > 1 ? "s" : ""}</span>
+                  </span>
                 </summary>
                 <ul className="suivi-donjons__quetes">
                   {d.quetes.map((x) => {

@@ -381,6 +381,12 @@ input, select {
 @media (max-width: 640px) {
   .ligne-avis__recompense { min-width: 0; text-align: left; }
   .ligne-avis__detail, .ligne-avis__verrou { padding-left: 16px; }
+  /* La ligne passe sur deux rangs : case, image, nom et flèche en haut (la flèche reste au bout du nom),
+     protection, prérequis et récompense dessous. */
+  .ligne-avis__tete > * { order: 2; }
+  .ligne-avis__tete > input, .ligne-avis__tete > .image-avis, .ligne-avis__tete > .ligne-avis__nom { order: 0; }
+  .ligne-avis__tete > .ligne-avis__deplier { order: 1; }
+  .ligne-avis__nom { flex: 1 1 calc(100% - 22px - 32px - 44px - 3 * 14px); min-width: 0; }
 }
 
 /* ---------- Jauges du profil (avis, archimonstres) ---------- */
@@ -1542,6 +1548,15 @@ a.jauge__nom:hover { color: var(--or); }
 .outil-memoire__ilot--trop { border-color: #d9534f; color: #f0a19e; }
 .outil-memoire__ilots .bouton { margin-left: auto; }
 .outil-memoire .case--vide polygon { fill: rgba(0, 0, 0, 0.45); stroke: rgba(232, 201, 160, 0.12); }
+/* En-tête d'un donjon : flèche, icône, nom et boss (le texte passe à la ligne sans pousser le reste), compteur à droite. */
+.index-liees summary.suivi-donjons__tete { display: flex; align-items: center; gap: 10px 12px; list-style: none; }
+.suivi-donjons__tete::-webkit-details-marker { display: none; }
+.suivi-donjons__tete::before { content: ""; flex-shrink: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform 0.15s; }
+details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
+.suivi-donjons__titre { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.suivi-donjons__titre strong { font-size: 16px; }
+.onglet__compte { margin-left: 5px; }
+.suivi-donjons__compte { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; text-align: right; }
 .suivi-donjons__filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .suivi-donjons__filtres select { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--trait-fort); background: var(--carte-haute); color: var(--texte); font: inherit; }
 .suivi-donjons__categories { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }

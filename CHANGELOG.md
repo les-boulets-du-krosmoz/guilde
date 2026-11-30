@@ -6,6 +6,9 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 
 ## À publier
 
+- Donjons, onglet Quêtes liées : chaque donjon a son icône, son niveau et son boss, et les donjons sont rangés par tranche de niveau comme dans l'onglet Succès (une tranche vide pour la catégorie choisie est grisée). La recherche parcourt toutes les tranches et trouve aussi un boss.
+- Annuaire sur téléphone : un métier ou un ordre s'ouvre dans une fenêtre, au lieu d'apparaître tout en bas de la page.
+- Avis de recherche, affichage en liste sur mobile : la flèche pour déplier reste sur la ligne du nom, et un nom long ne passe plus seul sous la case.
 - Succès : Guerre, Servitude, Misère et Corruption n'apparaissent plus une deuxième fois sous « Tempête de l'Eliocalypse ». Le total des succès est juste (696), et les quêtes affichent le bon donjon pour ces boss.
 - Statistiques : le site compte les pages, les guides de boss et les strats qu'on ouvre, sans savoir qui les ouvre (un simple nombre par jour), pour voir ce qui sert et ce qu'il faut améliorer. Les officiers voient les chiffres dans le menu de leur compte, et peuvent ne pas compter leurs propres visites.
 - Quêtes : nouvel onglet « Quêtes journalières », avec les quêtes qu'on peut refaire chaque jour ou chaque semaine, filtrables par nom, zone et délai, avec le PNJ qui les donne, ce qu'il faut apporter et le temps avant la remise à zéro. L'Almanax de l'accueil indique aussi quand il change.

@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fenetre } from "../components/Fenetre";
+import { ECRAN_ETROIT, useMedia } from "../lib/ecran";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { IconeMetier } from "../components/IconeMetier";
 import { ordreDepuisSlug, PanneauOrdre, SectionOrdres, usePersosParOrdre } from "./Ordres";
@@ -21,6 +23,12 @@ export function Metiers() {
   const [guilde, setGuilde] = useState<DonneesGuilde | null>(null);
   const [metiers, setMetiers] = useState<MetierMembre[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
+  // Écran étroit : la grille passe sur une colonne et le panneau tomberait sous toutes les cartes, hors de vue.
+  // On l'ouvre alors dans une fenêtre ; sur grand écran, il reste à côté de la grille.
+  const etroit = useMedia(ECRAN_ETROIT);
+  // Fermetures stables : la fenêtre ne se réinitialise pas (focus) à chaque rendu.
+  const fermerMetier = useCallback(() => naviguer(`/metiers${min ? `?min=${min}` : ""}`), [naviguer, min]);
+  const fermerOrdre = useCallback(() => naviguer("/ordres"), [naviguer]);
 
   useEffect(() => {
     Promise.all([chargerGuilde(), chargerMetiers()])
@@ -57,6 +65,7 @@ export function Metiers() {
   const paliers = PALIERS.includes(min) ? PALIERS : [...PALIERS, min].sort((a, b) => a - b);
   const suffixe = min ? `?min=${min}` : "";
 
+  const panneauOrdre = ordre ? <PanneauOrdre guilde={guilde} ordre={ordre} membres={parOrdre.get(ordre.nom) ?? []} rang={rang} /> : null;
   // Panneau du métier choisi : rendu dans la grille, à la place de la dernière colonne (même largeur qu'une carte).
   const panneauMetier = metier ? (
         <aside className="carte panneau">
@@ -107,7 +116,7 @@ export function Metiers() {
       <section>
         <h2 className="annuaire__titre-categorie">Métiers</h2>
         <p className="discret">Pour mettre à jour tes propres niveaux : <Link to="/mes-metiers">Mes métiers</Link>.</p>
-        <div className={`annuaire__zone ${metier ? "annuaire__zone--ouverte" : ""}`}>
+        <div className={`annuaire__zone ${metier && !etroit ? "annuaire__zone--ouverte" : ""}`}>
         <ul className="grille-metiers">
           {METIERS.map((nom) => {
             const liste = parMetier.get(nom) ?? [];
@@ -133,7 +142,7 @@ export function Metiers() {
           })}
         </ul>
         {/* Le panneau commence à la hauteur des cartes et ne dépasse pas la hauteur de leur grille (il défile à l'intérieur) */}
-        {metier && <div className="annuaire__cellule"><div className="annuaire__cadre">{panneauMetier}</div></div>}
+        {metier && !etroit && <div className="annuaire__cellule"><div className="annuaire__cadre">{panneauMetier}</div></div>}
         </div>
       </section>
 
@@ -142,8 +151,10 @@ export function Metiers() {
       {/* Catégorie Ordres : même principe, le panneau de l'ordre choisi reste à côté des ordres */}
       <div className="annuaire__bloc">
         <SectionOrdres parOrdre={parOrdre} actif={ordre}
-          panneau={ordre ? <PanneauOrdre guilde={guilde} ordre={ordre} membres={parOrdre.get(ordre.nom) ?? []} rang={rang} /> : null} />
+          panneau={ordre && !etroit ? panneauOrdre : null} />
       </div>
+      {etroit && metier && <Fenetre titre={metier} onFermer={fermerMetier}>{panneauMetier}</Fenetre>}
+      {etroit && ordre && <Fenetre titre={`Ordre ${ordre.nom}`} onFermer={fermerOrdre}>{panneauOrdre}</Fenetre>}
     </main>
   );
 }
