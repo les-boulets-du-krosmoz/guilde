@@ -1,6 +1,6 @@
 import { ordreParNom } from "../data/ordres";
 import { ouEstLaQuete } from "../data/series";
-import { cleDonjon, DONJONS_SUCCES, SUCCES_PAR_ID } from "../data/succesDonjons";
+import { cleDonjon, donjonDuBoss, DONJONS_SUCCES, SUCCES_PAR_ID } from "../data/succesDonjons";
 import type { Annonce, MetierMembre, OrdreRequis, Personnage } from "./types";
 
 export const PLACES_DONJON = 8;
@@ -17,7 +17,12 @@ export const placesDe = (a: Pick<Annonce, "type" | "places">): number | null => 
 /** Le succès « Duo » limite le groupe à 2 personnes. */
 export const PLACES_DUO = 2;
 
-export const donjonDeCle = (cle: string | null) => (cle ? DONJONS_SUCCES.find((d) => cleDonjon(d) === cle) : undefined);
+/**
+ * Donjon d'une annonce (clé « nom|boss »). Une clé qui ne correspond plus à aucune ligne, comme les anciennes lignes
+ * « Tempête de l'Eliocalypse|Guerre » retirées car en double, retombe sur le donjon du boss.
+ */
+export const donjonDeCle = (cle: string | null) =>
+  cle ? DONJONS_SUCCES.find((d) => cleDonjon(d) === cle) ?? donjonDuBoss(cle.split("|")[1] ?? "") : undefined;
 
 /** Raison pour laquelle un personnage ne peut pas s'inscrire (niveau, alignement, ordre), ou null s'il peut. */
 export function raisonRefus(a: Annonce, p: Personnage): string | null {

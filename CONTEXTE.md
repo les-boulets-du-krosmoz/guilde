@@ -42,6 +42,10 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   en jeu). Plan : chemins sans case commune (tous les ordres d'éléments essayés, Dijkstra). Conseil : 10 par échange
   restant en moins, Air/Eau d'abord, + réserve de la ligne 12 (POIDS réglés sur combats simulés : ~6/10 gagnés).
   Relevé 1 retiré (B10 dans Feu et Air). Combat en cours dans localStorage « outil-chemins-cra-partie ».
+- Succès de donjon (scripts/generer-succes-donjons.py) : un succès listé par plusieurs donjons ne reste que dans celui
+  qui en liste le moins (la Tempête de l'Eliocalypse reprenait les 20 succès des quatre Cavaliers, d'où lignes en double,
+  total faux et donjonDuBoss qui renvoyait la Tempête). Anciennes clés d'annonce « Tempête…|boss » : donjonDeCle retombe
+  sur le donjon du boss.
 - Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :

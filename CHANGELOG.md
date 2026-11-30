@@ -6,6 +6,7 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 
 ## À publier
 
+- Succès : Guerre, Servitude, Misère et Corruption n'apparaissent plus une deuxième fois sous « Tempête de l'Eliocalypse ». Le total des succès est juste (696), et les quêtes affichent le bon donjon pour ces boss.
 - Statistiques : le site compte les pages, les guides de boss et les strats qu'on ouvre, sans savoir qui les ouvre (un simple nombre par jour), pour voir ce qui sert et ce qu'il faut améliorer. Les officiers voient les chiffres dans le menu de leur compte, et peuvent ne pas compter leurs propres visites.
 - Quêtes : nouvel onglet « Quêtes journalières », avec les quêtes qu'on peut refaire chaque jour ou chaque semaine, filtrables par nom, zone et délai, avec le PNJ qui les donne, ce qu'il faut apporter et le temps avant la remise à zéro. L'Almanax de l'accueil indique aussi quand il change.
 - Donjons, onglet Quêtes : recherche par nom et filtre par catégorie. Chaque quête a une case : un clic la passe en cours (orange, la guilde voit qu'on cherche du monde), un second la valide (vert, cochée aussi dans la page Quêtes). Chaque quête affiche les membres en attente.
