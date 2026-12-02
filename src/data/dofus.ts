@@ -16,7 +16,8 @@ export type Prerequis =
 
 /** Ce que la quête fait faire : ce qui intéresse la guilde. groupe absent = non précisé par la source. */
 export type Contenu =
-  | { type: "combat"; adversaires: string[]; groupe?: boolean; tactique?: boolean }
+  // origine : le monstre vit dans une zone (groupe possible) ou n'apparaît que pour la quête (souvent solo, à confirmer).
+  | { type: "combat"; adversaires: string[]; groupe?: boolean; tactique?: boolean; origine?: "zone" | "quete" }
   | { type: "donjon"; nom: string }
   | { type: "drop_quete"; objet: string; quantite: number; monstre: string; zone: string };
 

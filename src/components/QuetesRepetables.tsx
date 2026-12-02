@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { QUETES_REPETABLES } from "../data/quetesRepetables";
+import { gainsQuete } from "../lib/recompenses";
 import { Rebours } from "./Rebours";
 
 // Onglet « Quêtes journalières » de la page Quêtes : les quêtes que le jeu permet de refaire chaque jour ou chaque semaine.
@@ -7,8 +8,10 @@ import { Rebours } from "./Rebours";
 const sansAccents = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const ZONES = [...new Set(QUETES_REPETABLES.map((q) => q.zone))].sort((a, b) => a.localeCompare(b));
 const DELAI = { jour: "Tous les jours", semaine: "Toutes les semaines" } as const;
+const nombre = (n: number) => n.toLocaleString("fr-FR");
 
-export function QuetesRepetables() {
+/** niveau : celui du perso choisi, pour calculer l'XP et les kamas gagnés. */
+export function QuetesRepetables({ niveau, nomPerso }: { niveau: number; nomPerso: string }) {
   const [recherche, setRecherche] = useState("");
   const [zone, setZone] = useState<string | null>(null);
   const [periode, setPeriode] = useState<"jour" | "semaine" | null>(null);
@@ -30,6 +33,10 @@ export function QuetesRepetables() {
       <p className="repetables__remise">
         Remise à zéro dans <strong><Rebours periode="jour" /></strong> pour les quotidiennes, <strong><Rebours periode="semaine" /></strong> pour les hebdomadaires
         <span className="a-confirmer"> (minuit chaque jour, et le lundi à minuit : à confirmer)</span>
+      </p>
+      <p className="discret">
+        XP et kamas gagnés par {nomPerso} (niv. {niveau}), sans bonus d'XP, calculés avec la formule du jeu
+        <span className="a-confirmer"> (à confirmer en jeu)</span>.
       </p>
       <div className="suivi-donjons__filtres">
         <input type="search" className="donjons__recherche" placeholder="Rechercher une quête…" value={recherche} onChange={(e) => setRecherche(e.target.value)} aria-label="Rechercher une quête" />
@@ -60,6 +67,15 @@ export function QuetesRepetables() {
                 {x.donjon && <span className="discret-taille">Dans un donjon</span>}
                 {(x.pnj || x.position) && <span className="repetables__pnj">{x.pnj}{x.pnj && x.position ? ", " : ""}{x.position}</span>}
                 {x.ressources && <span className="repetables__ressources">À apporter : {x.ressources.map((r) => `${r.quantite} × ${r.nom}`).join(", ")}</span>}
+                {(() => {
+                  const g = gainsQuete(x.gains, niveau);
+                  if (!g.xp && !g.kamas && !g.objets.length) return null;
+                  return (
+                    <span className="repetables__gains">
+                      Gagné : {[g.xp && `${nombre(g.xp)} XP`, g.kamas && `${nombre(g.kamas)} kamas`, ...g.objets.map(([nom, n]) => `${nombre(n)} × ${nom}`)].filter(Boolean).join(" · ")}
+                    </span>
+                  );
+                })()}
               </li>
             ))}
           </ul>

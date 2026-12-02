@@ -6,6 +6,11 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 
 ## À publier
 
+- Quêtes : la carte de chaque étape dit en un coup d'œil ce qui attend : 🏰 le donjon (le boss est dans le détail), ⚔ solo, en groupe, en groupe possible (monstres d'une zone) ou combat de quête (souvent solo, à confirmer), 🔨 objet à fabriquer soi-même, 📦 objet à apporter (un membre peut le fabriquer). Le déroulé de la quête à déplier est retiré.
+- Alignement : la page ouvre la série du camp du perso. La série de l'autre camp est réservée : on ne peut plus y cocher d'étape, seulement décocher celles déjà cochées. Un perso sans alignement compte comme neutre : les deux camps lui sont fermés.
+- Quêtes sur téléphone : la flèche pour déplier une étape reste sur la ligne du nom.
+- Quêtes journalières : XP, kamas et objets gagnés, calculés au niveau du perso (formule du jeu, à confirmer en jeu).
+- Quêtes liées des donjons : une quête réservée à l'autre camp est barrée et ne compte plus dans le total, ni dans les quêtes faites (onglet Succès et onglet Quêtes liées).
 - Donjons, onglet Quêtes liées : chaque donjon a son icône, son niveau et son boss, et les donjons sont rangés par tranche de niveau comme dans l'onglet Succès (une tranche vide pour la catégorie choisie est grisée). La recherche parcourt toutes les tranches et trouve aussi un boss.
 - Annuaire sur téléphone : un métier ou un ordre s'ouvre dans une fenêtre, au lieu d'apparaître tout en bas de la page.
 - Avis de recherche, affichage en liste sur mobile : la flèche pour déplier reste sur la ligne du nom, et un nom long ne passe plus seul sous la case.

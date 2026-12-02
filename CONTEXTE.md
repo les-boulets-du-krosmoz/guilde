@@ -46,6 +46,14 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   qui en liste le moins (la Tempête de l'Eliocalypse reprenait les 20 succès des quatre Cavaliers, d'où lignes en double,
   total faux et donjonDuBoss qui renvoyait la Tempête). Anciennes clés d'annonce « Tempête…|boss » : donjonDeCle retombe
   sur le donjon du boss.
+- Gains des quêtes journalières (src/lib/recompenses.ts) : formule du client de Dofus 2 (RoleplayManager :
+  XP = niv × (100 + 2 niv)² / 20 × durée × ratio, mélange 30/70 au-dessus du niveau optimal plafonné à 1,5 × ;
+  kamas = (niv² + 20 niv − 20) × ratio × durée), appliquée aux champs de Dofus 3 : à confirmer en jeu. Une récompense
+  par tranche de niveau : seule celle du perso compte. Quêtes liées : compterLiees() exclut les quêtes d'un autre camp.
+- Indicateurs des étapes (Quetes.tsx, indicateurs/genreCombat) : combats générés marqués origine « zone » (le monstre a
+  des sous-zones dans les données) ou « quete » (il n'apparaît que pour la quête) ; solo/groupe sûrs seulement pour les
+  séries écrites à la main. « fabrication » = objectif « Fabriquer » (son propre métier) ; « objet à crafter (X) » =
+  objet à rapporter, craftable par X. Alignement : série du camp par défaut, autre camp en lecture seule sauf décocher.
 - Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :

@@ -52,7 +52,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Berserkoffre Affectueux"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -200,7 +201,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Marie Ride"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -308,7 +310,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Dévoreur de livres"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -466,7 +469,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Péki Garou"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -667,7 +671,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "4 × Wabbit Squelette agressif"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -892,7 +897,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Caporale Mynerve"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -916,25 +922,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tofu Chimérique"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Pissenlit Miroitant"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Rose Vaporeuse"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Tournesol Nébuleux"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -958,19 +968,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "2 × Petit Gloot"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Plikplok"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Grand Splatch"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -994,25 +1007,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Boufton Pâlichon"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Boufton Orageux"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Bouftou Nuageux"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Bouftor Éthéré"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -1036,19 +1053,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "2 × Ronronchon"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Tigrimas"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Chakrobat"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -1072,7 +1092,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Kruella Freuz"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -1096,31 +1117,36 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Chafer Débutant"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Furtif"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Éclaireur"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Piquier"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Percy Klop"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -1525,7 +1551,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rat Soiffé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -1593,7 +1620,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Nowa"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -1847,25 +1875,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Blanc"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Bleu"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Orange"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Vert"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -1916,25 +1948,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "4 × Boufton Blanc"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "4 × Boufton Noir"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Bouftou"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chef de Guerre Bouftou"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -2234,7 +2270,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Créature d'Otomaï"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -2293,7 +2330,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rose Artempeth"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2355,7 +2393,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "5 × Milimulou"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -2405,25 +2444,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Gargrouille en colère"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Garglyphe en colère"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "La Ouassingue en colère"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Selim Llenneb"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -2462,7 +2505,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Klaüs Konbah"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2719,13 +2763,15 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Sumowa"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Shinobi novice"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2904,7 +2950,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Grokoko"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -2959,7 +3006,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "L'Égorgeur"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3216,7 +3264,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Esprit rebelle"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -3369,7 +3418,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Boufmouth dressé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3544,7 +3594,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Gloursaya énervé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3988,7 +4039,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Gardien du Destin"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4024,25 +4076,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "S.L.O.P."
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Tueur Tromatique Frigorifié"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Epouvantail de Frostiz Transgénisé"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Djaulien Perdu"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4112,19 +4168,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Habitant de Frigost"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Ouvrière du Comte"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "S. Bill Sberg"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4413,7 +4472,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Dopeul Maléfique"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4900,25 +4960,29 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Dardalaine"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Néfileuse"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Gargantûl"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Saltik"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "donjon",
@@ -4986,7 +5050,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "La Comploteuse"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -5382,7 +5447,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tarche"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -5506,7 +5572,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Torche"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -5569,7 +5636,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Corbac égaré"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -5662,7 +5730,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Sanglier agressif"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -6005,19 +6074,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Larve marécageuse"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Larve céréalière"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Larve fongique"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -6536,7 +6608,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "8 × Membre de Commando Brâkmarien"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -6627,7 +6700,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "8 × Garde de la Prison"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -7682,7 +7756,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Poursuivant brâkmarien"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -7717,7 +7792,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Iop en cape brâkmarienne"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -7983,7 +8059,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Comtoise"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -8059,7 +8136,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Caisse Mystérieuse"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -8185,7 +8263,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rob Mirbelec"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8332,7 +8411,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tombe"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8380,7 +8460,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rammola"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8420,7 +8501,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Qu'Tan"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -8745,7 +8827,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Individu Encapuchonné"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8786,7 +8869,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Lacame Arilla"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9143,7 +9227,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9330,7 +9415,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9384,13 +9470,15 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Renégat bontarien"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chef des renégats bontariens"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9494,7 +9582,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9529,7 +9618,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Mak Gahan"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -9653,7 +9743,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Mak Gahan équipé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -9716,7 +9807,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Écureuil bagarreur"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -9813,7 +9905,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Croc Gland Enragé"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -10152,19 +10245,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Ver à soif vert"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Vert à soif orange"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Vert à soif bleu"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -10211,13 +10307,15 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Champion de la taverne du Bworkball"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Videur de la taverne de Djaul"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "donjon",
@@ -10662,7 +10760,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "8 × Membre de Commando Bontarien"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -10750,7 +10849,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "8 × Garde de la Prison"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -10984,7 +11084,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Sabine"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11071,7 +11172,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Jissey Pandamme"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -11110,7 +11212,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Nana moche qui rit"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -11145,7 +11248,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Gardien du puits"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "ressources": [
@@ -11369,7 +11473,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Brute épaisse bontarienne"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11444,7 +11549,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Nara"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11883,7 +11989,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Sadida en cape bontarienne"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -11982,13 +12089,15 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tequelest"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Esprit de Lave"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -12050,7 +12159,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Charme Sombre Ensorcelé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12090,13 +12200,15 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Garde de la forge"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Esprit de Lumière"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -12358,7 +12470,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Abominable Sept des mers"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12399,7 +12512,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rob Mirbelec"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12585,7 +12699,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tombe"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12633,7 +12748,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Rammola"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12673,7 +12789,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Qu'Tan"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -12998,7 +13115,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Individu Encapuchonné"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13039,7 +13157,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Lacame Arilla"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13318,7 +13437,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Tacticien de Bonta"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13468,7 +13588,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13658,7 +13779,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13853,7 +13975,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Captain Chafer"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -14385,7 +14508,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "8 × Rat Bougri délavé"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -14461,7 +14585,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Kanimodo"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -14741,7 +14866,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Kordis"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15259,7 +15385,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "La Créature"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -15356,7 +15483,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Craqueleur de Glace"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -15401,7 +15529,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Dolores Kimo"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15429,7 +15558,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "2 × Créature de gaz"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -15459,7 +15589,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Pougnette enragée"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -15489,7 +15620,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Ondine démoniaque"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -15560,7 +15692,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Biofiente"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15590,7 +15723,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "3 × Ravisseur Kanimate"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15643,7 +15777,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Frimaraudeur"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15692,7 +15827,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Stalak errant"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15728,7 +15864,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Emma Sculai"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15763,7 +15900,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Messager Grippé"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "aide": [
@@ -15793,97 +15931,113 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "5 × Harrogant"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Grodruche"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Empaillé"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Cuirboule"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Ventrublion"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Stalak"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Karkanik"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Verglasseur"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Nessil"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Krakal"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Dodox"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Drosérâle"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Kanimate"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mansordide"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mécanofoux"
-     ]
+     ],
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mérulor"
-     ]
+     ],
+     "origine": "zone"
     }
    ],
    "aide": [
@@ -16363,19 +16517,22 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Aventurière démasquée"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Aventurier pris sur le fait"
-     ]
+     ],
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Aventurier repéré"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -16475,7 +16632,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "type": "combat",
      "adversaires": [
       "Ratse"
-     ]
+     ],
+     "origine": "quete"
     }
    ],
    "deroule": [

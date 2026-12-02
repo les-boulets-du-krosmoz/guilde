@@ -202,6 +202,12 @@ input, select {
   .quete__titre--ligne > .quete__nom { grid-row: 1; justify-self: stretch; }
   .quete__titre--ligne > .quete__niv { grid-row: 2; font-size: 13px; }
   .quete__titre--ligne > .quete__deplier { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+  /* Autres cartes : nom et flèche sur la première ligne, indicateurs, niveau et badges dessous. Le ::after sert de
+     retour à la ligne entre les deux (il passe juste après la flèche). */
+  .quete__titre:not(.quete__titre--ligne) > * { order: 2; }
+  .quete__titre:not(.quete__titre--ligne) > .quete__nom { order: 0; flex: 1 1 0; min-width: 0; }
+  .quete__titre:not(.quete__titre--ligne) > .quete__deplier { order: 1; }
+  .quete__titre:not(.quete__titre--ligne)::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -8px; }
 }
 .etiquettes { display: flex; gap: 8px; flex-wrap: wrap; }
 .etiquette { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; }
@@ -738,9 +744,6 @@ a.jauge__nom:hover { color: var(--or); }
 .carte--statut-indispo { border-color: var(--rouge); }
 
 /* Déroulé d'une quête (objectifs du jeu) */
-.quete__deroule { margin: 8px 0; }
-.quete__deroule summary { cursor: pointer; color: var(--texte-2); font-size: 14px; }
-.quete__deroule ol { margin: 6px 0 0; padding-left: 22px; font-size: 14px; color: var(--texte-2); }
 .quete__deroule li { margin: 2px 0; }
 
 /* Étapes indépendantes : pas cochées automatiquement par les étapes suivantes */
@@ -1556,6 +1559,8 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 .suivi-donjons__titre { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
 .suivi-donjons__titre strong { font-size: 16px; }
 .onglet__compte { margin-left: 5px; }
+.suivi-donjons__quete--impossible { opacity: 0.55; }
+.suivi-donjons__quete--impossible .quetes-liees__croix { margin-right: 8px; }
 .suivi-donjons__compte { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; text-align: right; }
 .suivi-donjons__filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .suivi-donjons__filtres select { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--trait-fort); background: var(--carte-haute); color: var(--texte); font: inherit; }
@@ -1585,6 +1590,7 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 .etat-quete:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 2px; }
 .repetables__remise { margin: 0; font-size: 14px; color: var(--texte-2); }
 .repetables__pnj, .repetables__ressources { flex-basis: 100%; font-size: 13px; color: var(--texte-2); }
+.repetables__gains { flex-basis: 100%; font-size: 13px; color: var(--or-clair); }
 
 /* ---------- Statistiques (officiers) ---------- */
 .stats__periodes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }

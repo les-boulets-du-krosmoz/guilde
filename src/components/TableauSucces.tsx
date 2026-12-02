@@ -17,7 +17,7 @@ const SITE_DPLN = "https://www.dofuspourlesnoobs.com/";
 import { estDispo, type Membre, type Personnage, type SuccesDonjon } from "../lib/types";
 import { BoutonDefi } from "./BoutonDefi";
 import { ChoixPersonnage } from "./ChoixPersonnage";
-import { QuetesLiees, quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
+import { compterLiees, QuetesLiees, quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
 import { chargerQuetesFaites, marquerQuete } from "../lib/donnees";
 import { enregistrer } from "../lib/enregistrement";
 import { IconeDonjon, imageDonjon } from "./IconeDonjon";
@@ -170,12 +170,12 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
                   // Quêtes liées : sur la première ligne du donjon seulement (un donjon à plusieurs boss a plusieurs lignes).
                   const liste = quetesLiees(d.nom);
                   if (!liste.length || lignes.find((x) => x.nom === d.nom) !== d) return null;
-                  const nb = liste.filter((x) => liees.has(x.id)).length;
+                  const { faites: nb, total } = compterLiees(liste, liees, vu?.alignement);
                   const ouvert = deplies.has(d.nom);
                   return (
-                    <button type="button" className={`lien-bouton tableau-succes__liees ${nb === liste.length ? "vert" : ""}`} aria-expanded={ouvert}
+                    <button type="button" className={`lien-bouton tableau-succes__liees ${nb === total ? "vert" : ""}`} aria-expanded={ouvert}
                       onClick={() => setDeplies((s) => { const n = new Set(s); if (ouvert) n.delete(d.nom); else n.add(d.nom); return n; })}>
-                      {ouvert ? "▾" : "▸"} Quêtes liées {nb}/{liste.length}
+                      {ouvert ? "▾" : "▸"} Quêtes liées {total ? `${nb}/${total}` : "(autre camp)"}
                     </button>
                   );
                 })()}

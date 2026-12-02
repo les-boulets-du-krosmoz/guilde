@@ -250,7 +250,11 @@ for dofus_id, pref, aid in DOFUS + [(d, p, None) for d, (p, _) in LISTES.items()
                         dj_cite = donjon_de_quete(quetes[m]) if p.get("dungeonOnly") else None
                         if mid in boss_donjon: c = {"type": "donjon", "nom": f"{boss_donjon[mid]} ({nom})"}
                         elif dj_cite: c = {"type": "donjon", "nom": f"{T(donjons[dj_cite]['nameId'])} ({nom})"}
-                        else: c = {"type": "combat", "adversaires": [f"{n} × {nom}" if n > 1 else nom]}  # seul ou en groupe : les données du jeu ne le disent pas
+                        else:
+                            # Seul ou en groupe : les données du jeu ne le disent pas. On sait seulement si le monstre vit dans
+                            # une zone (groupe normal, faisable à plusieurs) ou n'apparaît que pour la quête (souvent un combat seul).
+                            c = {"type": "combat", "adversaires": [f"{n} × {nom}" if n > 1 else nom],
+                                 "origine": "zone" if monstres[mid].get("subareas", {}).get("Array") else "quete"}
                         if c not in contenu: contenu.append(c)
                     elif t == 3 and not objet_de_quete(p["parameter1"]):
                         note = f"à rapporter à {T(pnj[p['parameter0']]['nameId'])}" if p["parameter0"] in pnj else None

@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { TexteEtats } from "../components/Etat";
 import { NomAvecPastille, Pastille } from "../components/Pastille";
-import { DOFUS, type Contenu, type Dofus } from "../data/dofus";
+import { DOFUS, type Contenu, type Dofus, type Prerequis, type Quete } from "../data/dofus";
 import { FicheCombat } from "../components/FicheCombat";
 import { QuetesRepetables } from "../components/QuetesRepetables";
 import { COMBATS_TACTIQUES, guideCombat, type GuideCombat } from "../data/combatsTactiques";
@@ -54,7 +54,7 @@ export function Quetes({ categorieImposee }: { categorieImposee?: string } = {})
 }
 
 function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorieImposee?: string }) {
-  const { membre: moi } = useSession();
+  const { membre: moi, mesPersos } = useSession();
   const [params, setParams] = useSearchParams();
   const categorie = (categorieImposee ? CATEGORIES.find((c) => c.id === categorieImposee) : undefined)
     ?? CATEGORIES.find((c) => c.id === params.get("cat") && c.id !== "succes" && aDesQuetes(c)) ?? CATEGORIES[0];
@@ -63,7 +63,11 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   // La catégorie « Succès » n'a pas de série : on garde une série par défaut pour le chargement des données.
   const estSucces = categorie.id === "succes";
   const disponibles = (estSucces ? CATEGORIES[0] : categorie).series.filter((d) => d.quetes.length > 0);
-  const dofus = disponibles.find((d) => d.id === params.get("dofus")) ?? disponibles[0];
+  // Alignement : sans série choisie, on ouvre celle du camp de son perso (Bonta s'affichait toujours en premier,
+  // et des membres de Brâkmar cochaient des quêtes de Bonta sans le voir).
+  const campConnu = mesPersos.find((p) => p.id === persoId)?.alignement;
+  const serieDuCamp = categorie.id === "alignement" ? disponibles.find((d) => d.id === (campConnu === "Brâkmar" ? "align-brakmar" : "align-bonta")) : undefined;
+  const dofus = disponibles.find((d) => d.id === params.get("dofus")) ?? serieDuCamp ?? disponibles[0];
   const setDofus = (d: Dofus) => setParams({ cat: categorie.id, dofus: d.id }, { replace: true });
   const setCategorie = (c: Categorie) => setParams({ cat: c.id }, { replace: true });
   const vueTactiques = !categorieImposee && params.get("cat") === "tactiques";
@@ -211,6 +215,10 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (!perso) return <Chargement />;
 
   const modifiable = perso.membre_id === moi?.id;
+  // Série d'alignement d'un autre camp (ou de n'importe quel camp pour un neutre) : rien à cocher, on peut seulement décocher.
+  const campSerie = dofus.id.startsWith("align-") ? dofus.groupe : undefined;
+  // Sans alignement, le perso est neutre : aucune série de camp ne lui est ouverte.
+  const autreCamp = !!campSerie && campSerie !== (perso.alignement || "Neutre");
   const etape = etapeActuelle(dofus, faites);
   const [terminees, total] = avancement(dofus, faites);
 
@@ -266,7 +274,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
   /** Coche ou décoche une quête, avec ses étapes précédentes ou suivantes (affichage immédiat, envois dans l'ordre). */
   function basculer(queteId: string) {
-    if (!modifiable) return;
+    if (!modifiable || (autreCamp && !faites.has(queteId))) return;
     const suivant = faites.has(queteId) ? decocher(faites, queteId) : cocher(faites, queteId);
     const ajouts = [...suivant].filter((q) => !faites.has(q));
     const retraits = [...faites].filter((q) => !suivant.has(q));
@@ -322,7 +330,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <main className="page">
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {perso.nom} ({perso.classe} {perso.niveau})</Link>
+            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             <h1>{modifiable ? "Donjons" : `Donjons de ${perso.nom}`}</h1>
             <p className="discret">Une ligne par boss, une case par succès, d'après les données du jeu.</p>
           </div>
@@ -352,12 +360,12 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <main className="page">
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {perso.nom} ({perso.classe} {perso.niveau})</Link>
+            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             <h1>Quêtes journalières</h1>
           </div>
         </div>
         <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
-        <QuetesRepetables />
+        <QuetesRepetables niveau={perso.niveau} nomPerso={perso.nom} />
       </main>
     );
   }
@@ -366,7 +374,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <main className="page">
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {perso.nom} ({perso.classe} {perso.niveau})</Link>
+            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             <h1>Combats tactiques</h1>
             <p className="discret">Les strats des combats tactiques des quêtes, par Dofus.</p>
           </div>
@@ -381,8 +389,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     <main className="page">
       <div className="entete">
         <div>
-          <Link to={`/perso/${perso.id}`}>Retour à {perso.nom} ({perso.classe} {perso.niveau})</Link>
-          <h1>{modifiable ? titreSerie(categorie, dofus) : `${titreSerie(categorie, dofus)} de ${perso.nom}`}</h1>
+          <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
+          <h1>{modifiable || !perso.nom ? titreSerie(categorie, dofus) : `${titreSerie(categorie, dofus)} de ${perso.nom}`}</h1>
           <p className="discret">
             {dofus.succes && <>Succès « {dofus.succes} », </>}{total} {dofus.unite ?? "quêtes"}
             {dofus.quetes.length > total ? ` (+ ${dofus.quetes.length - total} facultative${dofus.quetes.length - total > 1 ? "s" : ""})` : ""}
@@ -465,6 +473,12 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         </p>
       )}
 
+      {autreCamp && (
+        <p className="encart encart--avertissement" role="note">
+          Série réservée aux {campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : {perso.nom || "ce personnage"}{(perso.alignement || "Neutre") === "Neutre" ? ", neutre," : ""} ne peut pas la faire.
+          Les étapes déjà cochées peuvent seulement être décochées.
+        </p>
+      )}
       <ol className="liste-quetes">
         {dofus.quetes.map((q, i) => {
           // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est).
@@ -478,7 +492,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           const ici = positions.get(q.id) ?? [];
           const jAide = aidesEtape.some((a) => a.personnage_id === perso.id);
           const donjon = donjonDeLEtape(q.id);
-          const aDuDetail = q.contenu.length > 0 || prerequis.length > 0 || (q.deroule ?? []).length > 0 || ici.length > 0 || aidesEtape.length > 0 || modifiable;
+          const aDuDetail = q.contenu.length > 0 || prerequis.length > 0 || (q.deroule ?? []).length === 1 || ici.length > 0 || aidesEtape.length > 0 || modifiable;
           // Étape indépendante : aucune étape suivante n'en dépend, donc cocher une étape plus loin ne la coche pas.
           const independante = i < dofus.quetes.length - 1 && !dofus.quetes.slice(i + 1).some((s) => ancetres(s.id).has(q.id));
           const manque = prerequis.some((p) => p.etat === "manque");
@@ -499,7 +513,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 type="checkbox"
                 id={q.id}
                 checked={fait}
-                disabled={!modifiable}
+                disabled={!modifiable || (autreCamp && !fait)}
                 onChange={() => basculer(q.id)}
                 aria-label={`${fait ? "Décocher" : "Terminer"} : ${q.nom}`}
               />
@@ -511,7 +525,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                   })()}
                   <span className="quete__nom" title={q.nom}>{q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. {q.nom}</span>
                   {q.theme && <span className="etiquette etiquette--theme" title="Succès du jeu qui regroupe cette quête">{q.theme}</span>}
-                  {q.aide && <span className="etiquette etiquette--aide" title="Pourquoi l'aide d'un membre est utile">🤝 {q.aide.join(" · ")}</span>}
+                  {indicateurs(q).map((x) => <span key={x.texte} className={`etiquette ${x.classe}`} title={x.bulle}>{x.texte}</span>)}
                   {(categorie.id === "frigost" || dofus.id === "glaces") && astuceDe(OPTIMISATION_GLACES, q.nom) && (
                     <span className="quete__astuce" title="Astuce du parcours optimisé du Dofus des Glaces">💡 {astuceDe(OPTIMISATION_GLACES, q.nom)}</span>
                   )}
@@ -546,14 +560,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 <div className="etiquettes">
                   {q.contenu.map((c, j) => <Etiquette key={j} contenu={c} quete={q} />)}
                 </div>
-                {/* Objectifs écrits du jeu : une ligne s'il n'y en a qu'un, sinon le déroulé complet à déplier. */}
+                {/* Objectif écrit du jeu, seulement quand il n'y en a qu'un (le déroulé complet a été retiré). */}
                 {(q.deroule ?? []).length === 1 && <p className="quete__objectif discret-taille">Objectif : {q.deroule![0]}</p>}
-                {(q.deroule ?? []).length > 1 && (
-                  <details className="quete__deroule">
-                    <summary>Déroulé de la quête ({q.deroule!.length} étapes)</summary>
-                    <ol>{q.deroule!.map((d, k) => <li key={k}>{d}</li>)}</ol>
-                  </details>
-                )}
                 {donjon && (() => {
                   const dj = donjonDuBoss(q.nom);
                   if (!dj) return null;
@@ -816,14 +824,57 @@ export function OngletsSeries({ series, actif, onChoix, libelle }: { series: Dof
 }
 
 /** Étiquette d'un contenu de quête. Avec `quete`, un combat tactique qui a une fiche devient un bouton « Strat ». */
+/** « Nom (Classe 200) », sans « undefined » si la fiche est incomplète. */
+const nomEtClasse = (p: Personnage) => {
+  const detail = [p.classe, p.niveau].filter((x) => x !== undefined && x !== null && x !== "").join(" ");
+  return `${p.nom || "la fiche"}${detail ? ` (${detail})` : ""}`;
+};
+
+/** Genre d'un combat : sur la carte (court) et dans le détail. */
+function genreCombat(c: Extract<Contenu, { type: "combat" }>, tactique = false): { court: string; detail: string; classe: string; precision?: string } {
+  if (tactique || c.tactique) return { court: "⚔ Tactique solo", detail: "Tactique solo", classe: "etiquette--solo" };
+  if (c.groupe === false) return { court: "⚔ Solo", detail: "Combat solo", classe: "etiquette--solo" };
+  if (c.groupe === true) return { court: "⚔ En groupe", detail: "Combat de groupe", classe: "etiquette--groupe" };
+  if (c.origine === "zone") return { court: "⚔ En groupe possible", detail: "En groupe possible", classe: "etiquette--groupe" };
+  if (c.origine === "quete") return { court: "⚔ Combat de quête", detail: "Combat de quête", classe: "etiquette--neutre", precision: "souvent solo, à confirmer" };
+  return { court: "⚔ Combat", detail: "Combat", classe: "etiquette--neutre" };
+}
+
+/**
+ * Petits indicateurs sur la carte d'une étape : donjon (son nom, le boss est dans le détail), genre de combat, objet à
+ * fabriquer soi-même ou à apporter. « Fabrication » : la quête demande de fabriquer l'objet avec son propre métier.
+ * « Objet à crafter » : il faut apporter un objet, que n'importe qui peut fabriquer (un membre, ou l'hôtel des ventes).
+ */
+function indicateurs(q: Quete): { texte: string; classe: string; bulle?: string }[] {
+  const sortie: { texte: string; classe: string; bulle?: string }[] = [];
+  const ajouter = (x: { texte: string; classe: string; bulle?: string }) => { if (!sortie.some((y) => y.texte === x.texte)) sortie.push(x); };
+  for (const c of q.contenu) {
+    if (c.type === "donjon") ajouter({ texte: `🏰 ${c.nom.replace(/\s*\([^)]*\)\s*$/, "")}`, classe: "etiquette--donjon", bulle: `Donjon : ${c.nom}` });
+    else if (c.type === "combat") {
+      const fiche = guideCombat(q.id, c.adversaires[0]);
+      const g = genreCombat(c, !!fiche && fiche.genre !== "astuce");
+      ajouter({ texte: g.court, classe: g.classe, bulle: `${c.adversaires.join(", ")}${g.precision ? ` : ${g.precision}` : ""}` });
+    } else if (c.type === "drop_quete") ajouter({ texte: "🎒 Objet à récupérer", classe: "etiquette--groupe", bulle: `${c.quantite} × ${c.objet}, sur ${c.monstre} (${c.zone})` });
+  }
+  if (q.aide?.includes("combat") && !q.contenu.some((c) => c.type === "combat" || c.type === "donjon")) ajouter({ texte: "⚔ Combat", classe: "etiquette--neutre" });
+  if (q.aide?.includes("fabrication")) {
+    const metiers = (q.prerequis ?? []).filter((p): p is Extract<Prerequis, { type: "metier" }> => p.type === "metier" && !!p.personnel).map((p) => `${p.metier} ${p.niveau}`);
+    ajouter({ texte: `🔨 À fabriquer soi-même${metiers.length ? ` (${metiers.join(", ")})` : ""}`, classe: "etiquette--solo", bulle: "La quête demande de fabriquer l'objet avec son propre métier : personne ne peut le faire à ta place." });
+  }
+  const aApporter = (q.aide ?? []).map((a) => /^objet à crafter \((.+)\)$/.exec(a)?.[1]).filter((m): m is string => !!m);
+  if (aApporter.length) ajouter({ texte: `📦 Objet à apporter (${aApporter.join(", ")})`, classe: "etiquette--theme", bulle: "Objet à rapporter, fabriqué par ce métier : un membre de la guilde peut le faire pour toi, ou tu l'achètes." });
+  return sortie;
+}
+
 export function Etiquette({ contenu: c, quete }: { contenu: Contenu; quete?: { id: string; nom: string } }) {
   const [strat, setStrat] = useState(false);
   switch (c.type) {
     case "combat": {
       const fiche = quete ? guideCombat(quete.id, c.adversaires[0]) : undefined;
       const tactiqueParFiche = !!fiche && fiche.genre !== "astuce";
-      const classe = `etiquette ${tactiqueParFiche ? "etiquette--solo" : c.groupe === undefined ? "etiquette--neutre" : c.groupe ? "etiquette--groupe" : "etiquette--solo"}`;
-      const libelle = `${tactiqueParFiche ? "Tactique solo" : c.groupe === undefined ? "Combat" : c.groupe ? "Combat de groupe" : c.tactique ? "Tactique solo" : "Combat solo"} : ${c.adversaires.join(", ")}`;
+      const genre = genreCombat(c, tactiqueParFiche);
+      const classe = `etiquette ${genre.classe}`;
+      const libelle = `${genre.detail} : ${c.adversaires.join(", ")}${genre.precision ? ` (${genre.precision})` : ""}`;
       if (!fiche || !quete) return <span className={classe}>{libelle}</span>;
       return (
         <>

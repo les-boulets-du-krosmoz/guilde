@@ -10,7 +10,7 @@ import { chargerEnCoursGuilde, chargerGuilde, chargerQuetesFaites, chargerTermin
 import { useSession } from "../lib/session";
 import { estDispo, type Membre, type Personnage } from "../lib/types";
 import { NomAvecPastille } from "./Pastille";
-import { quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
+import { quetesLiees, TOUS_IDS_LIEES, campDe, compterLiees, realisablePar } from "./QuetesLiees";
 
 // Onglet Quêtes de la page Donjons : les quêtes qui demandent d'agir dans un donjon, cochées comme partout ailleurs
 // (une quête qui est aussi une étape d'une série partage son identifiant, donc sa case), avec qui s'y est positionné.
@@ -60,6 +60,9 @@ export function SuiviQuetesDonjons() {
     chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then((f) => { setFaites(f); marquerAJour(); }).catch(() => setErreur("Impossible de charger vos quêtes."));
   }, [persoId]);
 
+  // Les quêtes d'un autre camp sont barrées et ne comptent pas (même règle que l'onglet Succès).
+  const alignement = mesPersos.find((p) => p.id === persoId)?.alignement;
+  const realisable = realisablePar(alignement);
   const q = sansAccents(recherche.trim());
   const filtres = useMemo(() => DONJONS
     .map((d) => ({ ...d, quetes: d.quetes.filter((x) => (!categorie || categorieDe(x.id) === categorie) && (!q || sansAccents(x.nom).includes(q) || sansAccents(`${d.nom} ${d.boss}`).includes(q))) }))
@@ -124,7 +127,7 @@ export function SuiviQuetesDonjons() {
       {donjons.length === 0 && <p className="vide">Aucune quête ne correspond.</p>}
       <ul className="index-liees">
         {donjons.map((d) => {
-          const nbFaites = d.quetes.filter((x) => faites.has(x.id)).length;
+          const { faites: nbFaites, total } = compterLiees(d.quetes, faites, alignement);
           const nbAttente = d.quetes.reduce((n, x) => n + (enCours.get(x.id)?.length ?? 0), 0);
           return (
             <li key={d.nom} className="carte">
@@ -137,11 +140,22 @@ export function SuiviQuetesDonjons() {
                   </span>
                   <span className="suivi-donjons__compte">
                     {nbAttente > 0 && <span className="badge badge--aide" title="Membres positionnés sur une quête de ce donjon">⏳ {nbAttente}</span>}
-                    <span className="discret-taille">{nbFaites} / {d.quetes.length} faite{d.quetes.length > 1 ? "s" : ""}</span>
+                    <span className="discret-taille">{total ? `${nbFaites} / ${total} faite${total > 1 ? "s" : ""}` : "autre camp"}</span>
                   </span>
                 </summary>
                 <ul className="suivi-donjons__quetes">
                   {d.quetes.map((x) => {
+                    if (!realisable(x.id)) {
+                      return (
+                        <li key={x.id} className="suivi-donjons__quete--impossible" title={`Réservée aux personnages de ${campDe(x.id)} : ce personnage ne peut pas la faire.`}>
+                          <span className="suivi-donjons__nom">
+                            <span className="quetes-liees__croix" aria-hidden="true">✗</span>
+                            <strong>{x.nom}</strong><span className="sr-only"> (non réalisable : réservée à {campDe(x.id)})</span>
+                          </span>
+                          <span className="discret-taille">niv. {x.niveau} · {categorieDe(x.id)} · réservée à {campDe(x.id)}</span>
+                        </li>
+                      );
+                    }
                     const faite = faites.has(x.id);
                     const etat = faite ? "faite" : positionne(x.id) ? "en-cours" : "a-faire";
                     const attente = (enCours.get(x.id) ?? []).map((id) => annuaire?.persos.get(id)).filter((p): p is Personnage => !!p);

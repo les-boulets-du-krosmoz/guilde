@@ -127,7 +127,7 @@ export function evaluerPrerequis(
       return { etat: "info", texte: `Quête « ${p.libelle ?? p.queteId.replace("externe:", "")} »`, detail: aConfirmer };
     case "niveau": {
       const ok = perso.niveau >= p.niveau;
-      return { etat: ok ? "ok" : "manque", texte: `Niveau ${p.niveau}`, detail: ok ? "" : `actuellement ${perso.niveau}` };
+      return { etat: ok ? "ok" : "manque", texte: `Niveau ${p.niveau}`, detail: ok ? "" : perso.niveau ? `actuellement ${perso.niveau}` : "niveau non renseigné" };
     }
     case "metier": {
       const candidats = p.metier === "au_choix" ? metiers : metiers.filter((m) => m.metier === p.metier);
