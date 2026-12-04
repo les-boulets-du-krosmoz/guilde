@@ -53,7 +53,16 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
 - Indicateurs des étapes (Quetes.tsx, indicateurs/genreCombat) : combats générés marqués origine « zone » (le monstre a
   des sous-zones dans les données) ou « quete » (il n'apparaît que pour la quête) ; solo/groupe sûrs seulement pour les
   séries écrites à la main. « fabrication » = objectif « Fabriquer » (son propre métier) ; « objet à crafter (X) » =
-  objet à rapporter, craftable par X. Alignement : série du camp par défaut, autre camp en lecture seule sauf décocher.
+  objet à rapporter, craftable par X. Alignement : série du camp par défaut, autre camp en lecture seule.
+- Alignement et ordres (src/lib/alignement.ts) : la fiche fait foi. Données du jeu : la quête n d'un camp demande
+  exactement un alignement n − 1 et la quête n − 1, donc niveau N ⇔ quêtes 1 à N ; l'apprentissage du rang r demande un
+  alignement ≥ 20 r et le rang r − 1. Ces quêtes se déduisent de la fiche au chargement (toutesLesQuetes,
+  chargerQuetesFaites, chargerTerminesParmi) ; leurs cases restent écrites en base pour la date de l'activité, mais ne
+  comptent plus. Les 5 quêtes annexes de Brâkmar (sans niveau requis) restent des cases. Cocher n → niveau n ; décocher
+  n → n − 1, rang plafonné à niveau / 20 (l'ordre reste) ; décocher le rang 1 retire l'ordre. Neutre qui coche → rejoint
+  le camp (confirmation). Changer de camp dans Mon compte → niveau 0, plus d'ordre (dans le jeu, repasser neutre fait
+  perdre toute la progression). Ordre sans rang = ordre choisi mais aucun apprentissage fait. Les séries d'ordre restent
+  dans les données (identifiants, Progression), mais plus en onglets dans la page Quêtes.
 - Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :
@@ -62,7 +71,7 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   d'enregistrement dans l'état `erreur` d'une page : elle remplace toute la page.
 
 ## Déploiement
-- Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter.
+- Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter, puis 028 (report des cases d'alignement sur la fiche) juste avant la mise en ligne du lien fiche ↔ quêtes et une fois juste après (elle ne fait que monter les fiches), et relire la liste des persos « ordre sans rang » qu'elle affiche.
 - Fonctions Supabase : metamob, brocante-interet (noms exacts, sans extension), annoncer-sortie, synchro-membres, verifier-guilde.
 - Secrets : METAMOB_API_KEY, DISCORD_WEBHOOK_BROCANTE (facultatif), SUPABASE_DB_URL et SAUVEGARDE_PHRASE (GitHub, sauvegarde).
 

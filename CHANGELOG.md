@@ -7,7 +7,11 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 ## À publier
 
 - Quêtes : la carte de chaque étape dit en un coup d'œil ce qui attend : 🏰 le donjon (le boss est dans le détail), ⚔ solo, en groupe, en groupe possible (monstres d'une zone) ou combat de quête (souvent solo, à confirmer), 🔨 objet à fabriquer soi-même, 📦 objet à apporter (un membre peut le fabriquer). Le déroulé de la quête à déplier est retiré.
-- Alignement : la page ouvre la série du camp du perso. La série de l'autre camp est réservée : on ne peut plus y cocher d'étape, seulement décocher celles déjà cochées. Un perso sans alignement compte comme neutre : les deux camps lui sont fermés.
+- Alignement : la page ouvre la série du camp du perso. La série de l'autre camp est réservée : on ne peut pas y cocher d'étape. Un perso sans alignement compte comme neutre.
+- Alignement : la fiche du perso et les quêtes sont liées. Le niveau d'alignement coche les quêtes de son camp jusqu'à ce niveau, et le rang coche les apprentissages de son ordre. Dans l'autre sens, cocher une quête monte le niveau de la fiche, et en décocher une le redescend (confirmation si le rang baisse). Pareil pour les quêtes d'alignement de l'onglet Quêtes liées des donjons.
+- Alignement : les apprentissages d'ordre sont dans la série du camp, juste après les quêtes 20, 40, 60, 80 et 100, et toujours affichés ; les onglets d'ordre disparaissent. Sans ordre, les trois premiers apprentissages sont proposés après la quête 20 : cocher celui de son ordre l'ajoute à la fiche. Un perso neutre qui coche une quête d'un camp rejoint ce camp (après confirmation). La ligne « Être Bontarien / Brâkmarien » est retirée des prérequis.
+- Mon compte : changer de camp remet l'alignement à 0 et retire l'ordre, comme dans le jeu (après confirmation). Changer d'ordre remet le rang à zéro. L'ordre peut rester « Pas encore choisi », et un rang demande le niveau d'alignement qui va avec (20 par rang).
+- Quêtes : seule l'étape en cours s'ouvre au chargement (la première s'ouvrait aussi).
 - Quêtes sur téléphone : la flèche pour déplier une étape reste sur la ligne du nom.
 - Quêtes journalières : XP, kamas et objets gagnés, calculés au niveau du perso (formule du jeu, à confirmer en jeu).
 - Quêtes liées des donjons : une quête réservée à l'autre camp est barrée et ne compte plus dans le total, ni dans les quêtes faites (onglet Succès et onglet Quêtes liées).

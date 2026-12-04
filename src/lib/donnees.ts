@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import type { AideEtape, Annonce, InvitationAnnonce, Membre, MetierMembre, ParticipantAnnonce, Personnage, QueteTerminee, SuccesDonjon } from "./types";
+import { avecFiche, PREFIXE_ALIGNEMENT, suitLaFiche, type Fiche } from "./alignement";
 
 export type DonneesGuilde = {
   membres: Map<string, Membre>;
@@ -19,11 +20,36 @@ export async function chargerGuilde(): Promise<DonneesGuilde> {
   };
 }
 
-/** Quêtes terminées, regroupées par personnage. `prefixe` limite à un Dofus (ex. "em-"). */
-/** Supabase renvoie 1 000 lignes au maximum par requête : on lit par pages pour ne rien perdre. */
+/** Camp, niveau d'alignement, ordre et rang des personnages (tous, ou un seul). */
+export async function chargerFiches(personnageId?: string): Promise<Map<string, Fiche>> {
+  let req = supabase.from("personnages").select("id, alignement, niveau_quete_alignement, ordre, rang_ordre");
+  if (personnageId) req = req.eq("id", personnageId);
+  const { data, error } = await req;
+  if (error) throw error;
+  return new Map(((data ?? []) as (Fiche & { id: string })[]).map((f) => [f.id, f]));
+}
+
+/** Enregistre le camp, le niveau d'alignement, l'ordre et le rang d'un personnage. */
+export async function enregistrerFiche(personnageId: string, f: Fiche): Promise<void> {
+  const { error } = await supabase.from("personnages").update({
+    alignement: f.alignement, niveau_quete_alignement: f.niveau_quete_alignement, ordre: f.ordre, rang_ordre: f.rang_ordre,
+  }).eq("id", personnageId);
+  if (error) throw error;
+}
+
+/** Le préfixe peut-il contenir des quêtes d'alignement ou d'ordre ? */
+const toucheAlignement = (prefixe?: string) => !prefixe || prefixe.startsWith(PREFIXE_ALIGNEMENT) || PREFIXE_ALIGNEMENT.startsWith(prefixe);
+
+/**
+ * Quêtes terminées. `prefixe` limite à une série (ex. "em-"). Les quêtes d'alignement et d'ordre suivent la fiche
+ * du personnage (voir lib/alignement) : leurs cases enregistrées gardent seulement leur date, les autres sont
+ * ajoutées sans date (termine_le vide).
+ * Supabase renvoie 1 000 lignes au maximum par requête : on lit par pages pour ne rien perdre.
+ */
 export async function toutesLesQuetes(prefixe?: string, personnageId?: string): Promise<(QueteTerminee & { termine_le: string })[]> {
   const PAGE = 1000;
   const lignes: (QueteTerminee & { termine_le: string })[] = [];
+  const fiches = toucheAlignement(prefixe) ? chargerFiches(personnageId) : Promise.resolve(new Map<string, Fiche>());
   for (let debut = 0; ; debut += PAGE) {
     let req = supabase.from("quetes_terminees").select("personnage_id, quete_id, termine_le").order("personnage_id").order("quete_id");
     if (prefixe) req = req.like("quete_id", `${prefixe}%`);
@@ -31,8 +57,17 @@ export async function toutesLesQuetes(prefixe?: string, personnageId?: string): 
     const { data, error } = await req.range(debut, debut + PAGE - 1);
     if (error) throw error;
     lignes.push(...(data as (QueteTerminee & { termine_le: string })[]));
-    if (!data || data.length < PAGE) return lignes;
+    if (!data || data.length < PAGE) break;
   }
+  const parFiche = await fiches;
+  if (!parFiche.size) return lignes;
+  const selonFiche = new Map([...parFiche].map(([id, f]) => [id, avecFiche(new Set(), f)]));
+  const gardees = lignes.filter((l) => !suitLaFiche(l.quete_id) || selonFiche.get(l.personnage_id)?.has(l.quete_id));
+  const presentes = new Set(gardees.map((l) => l.personnage_id + "|" + l.quete_id));
+  for (const [pid, ids] of selonFiche) for (const q of ids) {
+    if ((!prefixe || q.startsWith(prefixe)) && !presentes.has(pid + "|" + q)) gardees.push({ personnage_id: pid, quete_id: q, termine_le: "" });
+  }
+  return gardees;
 }
 
 /** Date de fin de chaque quête d'un personnage (sert aux badges). */
@@ -396,9 +431,15 @@ export async function supprimerLien(id: string): Promise<void> {
 /** Parmi ces quêtes, celles qu'un personnage a terminées. */
 export async function chargerQuetesFaites(personnageId: string, ids: string[]): Promise<Set<string>> {
   if (!ids.length) return new Set();
-  const { data, error } = await supabase.from("quetes_terminees").select("quete_id").eq("personnage_id", personnageId).in("quete_id", ids);
-  if (error) throw error;
-  return new Set((data ?? []).map((x: { quete_id: string }) => x.quete_id));
+  const [res, fiche] = await Promise.all([
+    supabase.from("quetes_terminees").select("quete_id").eq("personnage_id", personnageId).in("quete_id", ids),
+    ids.some(suitLaFiche) ? chargerFiches(personnageId).then((m) => m.get(personnageId)) : Promise.resolve(undefined),
+  ]);
+  if (res.error) throw res.error;
+  const faites = new Set((res.data ?? []).map((x: { quete_id: string }) => x.quete_id));
+  if (!ids.some(suitLaFiche)) return faites;
+  const voulues = new Set(ids);
+  return new Set([...avecFiche(faites, fiche)].filter((q) => voulues.has(q)));
 }
 
 /** Coche ou décoche une seule quête (sans toucher aux autres étapes). */
@@ -487,7 +528,17 @@ export async function chargerTerminesParmi(queteIds: string[], personnageIds: st
   if (!queteIds.length || !personnageIds.length) return new Set();
   const { data, error } = await supabase.from("quetes_terminees").select("personnage_id, quete_id").in("quete_id", queteIds).in("personnage_id", personnageIds);
   if (error) throw error;
-  return new Set(((data ?? []) as { personnage_id: string; quete_id: string }[]).map((r) => `${r.personnage_id}|${r.quete_id}`));
+  const lignes = (data ?? []) as { personnage_id: string; quete_id: string }[];
+  const deduites = queteIds.filter(suitLaFiche);
+  if (!deduites.length) return new Set(lignes.map((r) => `${r.personnage_id}|${r.quete_id}`));
+  // Quêtes d'alignement et d'ordre : la fiche de chaque personnage fait foi (voir lib/alignement).
+  const fiches = await chargerFiches();
+  const sortie = new Set(lignes.filter((r) => !suitLaFiche(r.quete_id)).map((r) => `${r.personnage_id}|${r.quete_id}`));
+  for (const pid of personnageIds) {
+    const faites = avecFiche(new Set(), fiches.get(pid));
+    for (const q of deduites) if (faites.has(q)) sortie.add(`${pid}|${q}`);
+  }
+  return sortie;
 }
 
 export async function marquerEnCours(personnageId: string, queteId: string, enCours: boolean): Promise<void> {

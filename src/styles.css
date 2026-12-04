@@ -275,6 +275,8 @@ input, select {
 .quete__detail { display: flex; flex-direction: column; gap: 10px; }
 .quete__titre { width: 100%; }
 .badge--alerte { background: var(--orange-fond); color: var(--orange); font-size: 12px; font-weight: 600; padding: 3px 10px; }
+/* Apprentissage d'ordre dans la série d'un camp. */
+.badge--ordre { background: var(--bleu-fond); color: var(--violet-libre); font-size: 12px; font-weight: 600; padding: 3px 10px; white-space: nowrap; }
 .serie { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 
 /* ---------- Badges des Dofus ---------- */

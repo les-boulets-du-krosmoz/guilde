@@ -53,6 +53,8 @@ export type Quete = {
   numero?: number;
   /** Niveau de la quête du jeu, quand le titre affiche celui du donjon (Tour du monde). La carte dépliée le montre déjà dans « Quêtes liées ». */
   niveauQuete?: number;
+  /** Apprentissage d'ordre affiché dans la série de son camp (après les quêtes 20, 40…). */
+  rangOrdre?: { ordre: string; rang: number };
 };
 
 export type Dofus = {

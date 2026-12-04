@@ -18,7 +18,9 @@ import { estDispo, type Membre, type Personnage, type SuccesDonjon } from "../li
 import { BoutonDefi } from "./BoutonDefi";
 import { ChoixPersonnage } from "./ChoixPersonnage";
 import { compterLiees, QuetesLiees, quetesLiees, TOUS_IDS_LIEES } from "./QuetesLiees";
-import { chargerQuetesFaites, marquerQuete } from "../lib/donnees";
+import { chargerQuetesFaites, enregistrerFiche, marquerQuete } from "../lib/donnees";
+import { avecFiche, demanderFiche, suitLaFiche, type Fiche } from "../lib/alignement";
+import { useSession } from "../lib/session";
 import { enregistrer } from "../lib/enregistrement";
 import { IconeDonjon, imageDonjon } from "./IconeDonjon";
 
@@ -55,11 +57,21 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
     const ids = TOUS_IDS_LIEES;
     chargerQuetesFaites(vu.id, ids).then(setLiees).catch(() => setLiees(new Set()));
   }, [vu.id]);
+  // Fiches modifiées en cochant une quête d'alignement (l'annuaire reçu n'est pas rechargé).
+  const { rafraichir } = useSession();
+  const [fiches, setFiches] = useState<Map<string, Fiche>>(new Map());
   function basculerLiee(queteId: string, faite: boolean) {
-    setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return n; });
     const pid = vu.id;
-    enregistrer(`quete|${pid}|${queteId}`, () => marquerQuete(pid, queteId, faite),
-      () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
+    const avant = fiches.get(pid) ?? vu;
+    const fiche = suitLaFiche(queteId) ? demanderFiche(avant, liees, queteId, !faite, vu.nom) : undefined;
+    if (fiche === false) return;
+    setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return fiche ? avecFiche(n, fiche) : n; });
+    if (fiche) setFiches((m) => new Map(m).set(pid, fiche));
+    enregistrer(`quete|${pid}|${queteId}`, async () => {
+      if (fiche) await enregistrerFiche(pid, fiche);
+      await marquerQuete(pid, queteId, faite);
+      if (fiche) void rafraichir();
+    }, () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
   }
   const [recherche, setRecherche] = useState("");
   const [mode, setMode] = useState<"moi" | "guilde">("moi");
@@ -181,7 +193,7 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
                 })()}
                 {deplies.has(d.nom) && lignes.find((x) => x.nom === d.nom) === d && (
                   <div className="tableau-succes__panneau">
-                    <QuetesLiees donjon={d.nom} faites={liees} modifiable={editable} onBasculer={basculerLiee} alignement={vu?.alignement}
+                    <QuetesLiees donjon={d.nom} faites={liees} modifiable={editable} onBasculer={basculerLiee} alignement={(fiches.get(vu.id) ?? vu).alignement}
                       boss={d.boss} bossVaincu={(() => { const v = d.succes.find((x) => x.libelle === "Vaincre"); return v ? mesFaits(v.id) : null; })()} />
                   </div>
                 )}

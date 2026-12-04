@@ -6,7 +6,8 @@ import { IconeDonjon } from "./IconeDonjon";
 import { ouEstLaQuete } from "../data/series";
 import { EtatEnregistrement } from "./Enregistrement";
 import { enregistrer, marquerAJour } from "../lib/enregistrement";
-import { chargerEnCoursGuilde, chargerGuilde, chargerQuetesFaites, chargerTerminesParmi, marquerEnCours, marquerQuete } from "../lib/donnees";
+import { chargerEnCoursGuilde, chargerGuilde, chargerQuetesFaites, chargerTerminesParmi, enregistrerFiche, marquerEnCours, marquerQuete } from "../lib/donnees";
+import { avecFiche, demanderFiche, suitLaFiche, type Fiche } from "../lib/alignement";
 import { useSession } from "../lib/session";
 import { estDispo, type Membre, type Personnage } from "../lib/types";
 import { NomAvecPastille } from "./Pastille";
@@ -36,7 +37,9 @@ const CATEGORIES_PRESENTES = [...new Set(DONJONS.flatMap((d) => d.quetes.map((q)
   .sort((a, b) => (a === HORS_SERIE ? 1 : b === HORS_SERIE ? -1 : a.localeCompare(b)));
 
 export function SuiviQuetesDonjons() {
-  const { mesPersos } = useSession();
+  const { mesPersos, rafraichir } = useSession();
+  // Fiche modifiée en cochant une quête d'alignement, en attendant que la session soit rechargée.
+  const [fiches, setFiches] = useState<Map<string, Fiche>>(new Map());
   const [persoId, setPersoId] = useState(() => (mesPersos.find((p) => p.est_principal) ?? mesPersos[0])?.id ?? "");
   const [recherche, setRecherche] = useState("");
   const [categorie, setCategorie] = useState<string | null>(null);
@@ -61,7 +64,7 @@ export function SuiviQuetesDonjons() {
   }, [persoId]);
 
   // Les quêtes d'un autre camp sont barrées et ne comptent pas (même règle que l'onglet Succès).
-  const alignement = mesPersos.find((p) => p.id === persoId)?.alignement;
+  const alignement = (fiches.get(persoId) ?? mesPersos.find((p) => p.id === persoId))?.alignement;
   const realisable = realisablePar(alignement);
   const q = sansAccents(recherche.trim());
   const filtres = useMemo(() => DONJONS
@@ -85,12 +88,19 @@ export function SuiviQuetesDonjons() {
   function avancer(id: string) {
     const faite = faites.has(id), enCoursMoi = positionne(id);
     const apres = faite ? "afaire" : enCoursMoi ? "faite" : "encours";
-    setFaites((f) => { const n = new Set(f); if (apres === "faite") n.add(id); else n.delete(id); return n; });
+    // Quête d'alignement ou d'ordre : la fiche du perso suit (niveau, ordre, rang), après confirmation si besoin.
+    const moi = mesPersos.find((p) => p.id === persoId);
+    const fiche = suitLaFiche(id) && apres !== "encours" ? demanderFiche(fiches.get(persoId) ?? moi, faites, id, faite, moi?.nom ?? "") : undefined;
+    if (fiche === false) return;
+    if (fiche) setFiches((m) => new Map(m).set(persoId, fiche));
+    setFaites((f) => { const n = new Set(f); if (apres === "faite") n.add(id); else n.delete(id); return fiche ? avecFiche(n, fiche) : n; });
     fixerEnCours(id, apres === "encours");
     const pid = persoId;
     enregistrer(`quete|${pid}|${id}`, async () => {
+      if (fiche) await enregistrerFiche(pid, fiche);
       await marquerQuete(pid, id, apres === "faite");
       await marquerEnCours(pid, id, apres === "encours");
+      if (fiche) void rafraichir();
     }, async () => {
       setFaites(await chargerQuetesFaites(pid, TOUS_IDS_LIEES));
       await chargerPositions();

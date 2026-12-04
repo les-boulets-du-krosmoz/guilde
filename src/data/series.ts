@@ -10,9 +10,11 @@ import { TOUR_DU_MONDE, EMMA_TOM_POUCE } from "./quetesTourDuMonde";
  */
 export type Categorie = { id: string; nom: string; series: Dofus[]; estDofus: boolean };
 
-const AVERT_ALIGN = "Quêtes, combats et objets tirés des données du jeu. Par défaut, seules les quêtes où l'aide d'un membre est utile (combat, objet à crafter) sont affichées.";
+const AVERT_ALIGN = "Quêtes, combats et objets tirés des données du jeu. Le niveau d'alignement et le rang d'ordre de la fiche du perso cochent les quêtes, et cocher une quête met sa fiche à jour. Par défaut, seules les quêtes où l'aide d'un membre est utile (combat, objet à crafter) sont affichées, avec les apprentissages d'ordre.";
+// « Être Bontarien / Brâkmarien » : toute la série l'exige, et la fiche du perso le dit déjà.
+const sansCamp = (q: Quete): Quete => ({ ...q, prerequis: q.prerequis.filter((p) => !(p.type === "texte" && /^Être (Bontarien|Brâkmarien)$/.test(p.description))) });
 const serieAlign = (id: string, nom: string, groupe: string, couleur: string, succes: string): Dofus => ({
-  id, nom, groupe, couleur, succes, quetes: QUETES_JEU[id] ?? [], avertissement: AVERT_ALIGN,
+  id, nom, groupe, couleur, succes, quetes: (QUETES_JEU[id] ?? []).map(sansCamp), avertissement: AVERT_ALIGN,
   filtreAide: (QUETES_JEU[id] ?? []).length > 10, // les chaînes des camps (100 quêtes), pas les apprentissages d'ordre
 });
 

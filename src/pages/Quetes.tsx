@@ -23,9 +23,10 @@ import { clicSurCarte } from "../lib/clicCarte";
 import { ilYa } from "../lib/dates";
 import { EtatEnregistrement } from "../components/Enregistrement";
 import { enregistrer, marquerAJour } from "../lib/enregistrement";
-import { chargerAides, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
+import { chargerAides, chargerFiches, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, enregistrerFiche, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
 import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis, regrouperPrerequis, serieQuiDonne, type Acquis, type EtatPrerequis } from "../lib/quetes";
 import { useSession } from "../lib/session";
+import { avecFiche, campDe, campDeLaSerie, demanderFiche, ordreDe, PREFIXE_ALIGNEMENT, serieDuCamp, SERIES_D_ORDRE, suitLaFiche } from "../lib/alignement";
 import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type SuccesDonjon } from "../lib/types";
 import { Chargement } from "./Acces";
@@ -54,7 +55,7 @@ export function Quetes({ categorieImposee }: { categorieImposee?: string } = {})
 }
 
 function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorieImposee?: string }) {
-  const { membre: moi, mesPersos } = useSession();
+  const { membre: moi, mesPersos, rafraichir } = useSession();
   const [params, setParams] = useSearchParams();
   const categorie = (categorieImposee ? CATEGORIES.find((c) => c.id === categorieImposee) : undefined)
     ?? CATEGORIES.find((c) => c.id === params.get("cat") && c.id !== "succes" && aDesQuetes(c)) ?? CATEGORIES[0];
@@ -62,12 +63,21 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const ancienLienSucces = !categorieImposee && params.get("cat") === "succes";
   // La catégorie « Succès » n'a pas de série : on garde une série par défaut pour le chargement des données.
   const estSucces = categorie.id === "succes";
-  const disponibles = (estSucces ? CATEGORIES[0] : categorie).series.filter((d) => d.quetes.length > 0);
+  // Alignement : les apprentissages d'ordre sont dans la série du camp (lib/alignement), plus dans des onglets à part.
+  const ongletsSeries = categorie.id === "alignement" ? categorie.series.filter((d) => !SERIES_D_ORDRE.has(d.id)) : categorie.series;
+  const disponibles = (estSucces ? CATEGORIES[0] : { series: ongletsSeries }).series.filter((d) => d.quetes.length > 0);
   // Alignement : sans série choisie, on ouvre celle du camp de son perso (Bonta s'affichait toujours en premier,
   // et des membres de Brâkmar cochaient des quêtes de Bonta sans le voir).
   const campConnu = mesPersos.find((p) => p.id === persoId)?.alignement;
-  const serieDuCamp = categorie.id === "alignement" ? disponibles.find((d) => d.id === (campConnu === "Brâkmar" ? "align-brakmar" : "align-bonta")) : undefined;
-  const dofus = disponibles.find((d) => d.id === params.get("dofus")) ?? serieDuCamp ?? disponibles[0];
+  const serieParDefaut = categorie.id === "alignement" ? disponibles.find((d) => d.id === (campConnu === "Brâkmar" ? "align-brakmar" : "align-bonta")) : undefined;
+  const dofusBrut = disponibles.find((d) => d.id === params.get("dofus")) ?? serieParDefaut ?? disponibles[0];
+  const [perso, setPerso] = useState<Personnage | null>(null);
+  // Série d'un camp : avec les apprentissages de l'ordre du perso (ou les trois premiers, s'il n'en a pas encore).
+  const ordreVu = ordreDe(perso ?? mesPersos.find((p) => p.id === persoId));
+  const dofus = useMemo(() => serieDuCamp(dofusBrut, ordreVu), [dofusBrut, ordreVu]);
+  const campSerie = campDeLaSerie(dofusBrut.id);
+  // Toutes les quêtes d'alignement et d'ordre commencent par « al » : un seul préfixe pour la série et ses ordres.
+  const prefixe = campSerie ? PREFIXE_ALIGNEMENT : prefixeDofus(dofusBrut.quetes.map((q) => q.id));
   const setDofus = (d: Dofus) => setParams({ cat: categorie.id, dofus: d.id }, { replace: true });
   const setCategorie = (c: Categorie) => setParams({ cat: c.id }, { replace: true });
   const vueTactiques = !categorieImposee && params.get("cat") === "tactiques";
@@ -77,7 +87,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     { nom: "Quêtes journalières", actif: vueJournalieres, onChoix: () => setParams({ cat: "journalieres" }, { replace: true }) },
   ];
   const [souhaits, setSouhaits] = useState<Set<string>>(new Set());
-  const [perso, setPerso] = useState<Personnage | null>(null);
   const [metiers, setMetiers] = useState<MetierMembre[]>([]);
   const [faites, setFaites] = useState<Set<string>>(new Set());
   // Entraide : qui en est à chaque étape (hors ce personnage), et qui s'est positionné pour aider.
@@ -97,10 +106,20 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   }, [persoId]);
   function basculerLiee(queteId: string, faite: boolean) {
     if (!persoId) return;
-    setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return n; });
+    // Quête d'alignement ou d'ordre liée à un donjon : la fiche du perso suit, comme dans la série du camp.
+    const fiche = suitLaFiche(queteId) && perso ? demanderFiche(perso, avecFiche(liees, perso), queteId, !faite, perso.nom) : undefined;
+    if (fiche === false) return;
+    setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return fiche ? avecFiche(n, fiche) : n; });
+    if (fiche && perso) {
+      setPerso({ ...perso, ...fiche });
+      setFaites((f) => avecFiche(f, fiche));
+    }
     const pid = persoId;
-    enregistrer(`quete|${pid}|${queteId}`, () => marquerQuete(pid, queteId, faite),
-      () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
+    enregistrer(`quete|${pid}|${queteId}`, async () => {
+      if (fiche) await enregistrerFiche(pid, fiche);
+      await marquerQuete(pid, queteId, faite);
+      if (fiche) void rafraichir();
+    }, () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
   }
   // Succès de donjon visés ou faits par toute la guilde.
   const [succes, setSucces] = useState<SuccesDonjon[]>([]);
@@ -135,7 +154,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       const { data, error } = await supabase.from("personnages").select("*").eq("id", persoId).single();
       if (error || !data) throw new Error("Ce personnage n'existe pas ou plus.");
       const p = data as Personnage;
-      const prefixe = prefixeDofus(dofus.quetes.map((q) => q.id));
       const [m, quetes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
         chargerMetiers(p.membre_id),
         chargerQuetes(prefixe),
@@ -155,11 +173,14 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
       // Qui d'autre en est à la même quête ? Seulement ceux qui ont commencé ce Dofus ou cherchent un groupe
       // pour le commencer : sinon, à la première quête, toute la guilde s'afficherait.
-      const concerne = (id: string) => quetes.has(id) || (tousSouhaits.get(id)?.has(dofus.id) ?? false);
+      const concerne = (id: string) => quetes.has(id) || (tousSouhaits.get(id)?.has(dofusBrut.id) ?? false);
       const parEtape = new Map<string, AuMemeStade>();
       for (const x of guilde.personnages) {
         if (x.id === p.id || !concerne(x.id)) continue;
-        const q = dofus.quetes[etapeActuelle(dofus, quetes.get(x.id) ?? new Set())];
+        // Série d'un camp : seulement les persos de ce camp, chacun avec les apprentissages de son ordre.
+        if (campSerie && campDe(x) !== campSerie) continue;
+        const serieX = campSerie ? serieDuCamp(dofusBrut, ordreDe(x)) : dofusBrut;
+        const q = serieX.quetes[etapeActuelle(serieX, quetes.get(x.id) ?? new Set())];
         if (!q) continue; // série terminée
         if (!parEtape.has(q.id)) parEtape.set(q.id, []);
         parEtape.get(q.id)!.push({ perso: x, dispo: estDispo(guilde.membres.get(x.membre_id) as Membre | undefined, x.id) });
@@ -169,17 +190,21 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     } catch (e) {
       setErreur((e as Error).message);
     }
-  }, [persoId, dofus]);
+    // La série brute, pas celle avec l'ordre : choisir son ordre en cochant ne doit pas tout recharger.
+  }, [persoId, dofusBrut, campSerie, prefixe]);
 
   useEffect(() => {
     charger();
   }, [charger]);
 
   // Quand l'étape en cours change (chargement, quête cochée, autre Dofus), on la déplie.
+  // Pas avant le chargement : sans quêtes cochées, la première étape s'ouvrait aussi.
+  const charge = perso !== null;
   useEffect(() => {
+    if (!charge) return;
     const courante = dofus.quetes[etapeActuelle(dofus, faites)];
     if (courante) setOuvertes((o) => (o.has(courante.id) ? o : new Set([...o, courante.id])));
-  }, [dofus, faites]);
+  }, [dofus, faites, charge]);
 
   // Arrivé depuis un profil (?dofus=…) : on amène directement à l'étape en cours.
   useEffect(() => {
@@ -194,14 +219,20 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
   // Étapes consécutives qu'on peut faire dans n'importe quel ordre : aucune ne dépend d'une autre du groupe.
   const groupesLibres = useMemo(() => {
-    const res = new Map<number, { debut: boolean; de: number; a: number }>();
+    const res = new Map<number, { debut: boolean; libelle: string }>();
     const qs = dofus.quetes;
     let courant: number[] = [0];
     const fermer = () => {
-      if (courant.length > 1) courant.forEach((k, n) => res.set(k, { debut: n === 0, de: courant[0] + 1, a: courant[courant.length - 1] + 1 }));
+      if (courant.length < 2) return;
+      // Numéros affichés : position dans la liste, ou numéro de la quête (alignement, où des quêtes s'intercalent).
+      const numeros = courant.map((k) => (qs.some((q) => q.numero !== undefined) ? qs[k].numero : k + 1));
+      const libelle = numeros.every((x) => x !== undefined) ? `Étapes ${numeros[0]} à ${numeros[numeros.length - 1]}` : `Ces ${courant.length} étapes`;
+      courant.forEach((k, n) => res.set(k, { debut: n === 0, libelle }));
     };
     for (let k = 1; k < qs.length; k++) {
-      const libre = courant.every((j) => !ancetres(qs[k].id).has(qs[j].id) && !ancetres(qs[j].id).has(qs[k].id));
+      // Apprentissage d'ordre : il demande le niveau d'alignement atteint par la quête d'avant (pas un lien de quête).
+      if (qs[k].rangOrdre) { fermer(); courant = []; continue; }
+      const libre = courant.length > 0 && courant.every((j) => !ancetres(qs[k].id).has(qs[j].id) && !ancetres(qs[j].id).has(qs[k].id));
       if (libre) courant.push(k);
       else { fermer(); courant = [k]; }
     }
@@ -215,10 +246,10 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (!perso) return <Chargement />;
 
   const modifiable = perso.membre_id === moi?.id;
-  // Série d'alignement d'un autre camp (ou de n'importe quel camp pour un neutre) : rien à cocher, on peut seulement décocher.
-  const campSerie = dofus.id.startsWith("align-") ? dofus.groupe : undefined;
-  // Sans alignement, le perso est neutre : aucune série de camp ne lui est ouverte.
-  const autreCamp = !!campSerie && campSerie !== (perso.alignement || "Neutre");
+  // Série de l'autre camp : rien à cocher, on peut seulement décocher. Un neutre peut cocher : il rejoint le camp
+  // (après confirmation, voir lib/alignement).
+  const campPerso = campDe(perso);
+  const autreCamp = !!campSerie && !!campPerso && campSerie !== campPerso;
   const etape = etapeActuelle(dofus, faites);
   const [terminees, total] = avancement(dofus, faites);
 
@@ -226,7 +257,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (!saisieAide || !perso) return;
     try {
       await proposerAide(perso.id, saisieAide.queteId, saisieAide.note);
-      setAides(await chargerAides(prefixeDofus(dofus.quetes.map((q) => q.id))));
+      setAides(await chargerAides(prefixe));
       setSaisieAide(null);
     } catch (e) {
       setErreur((e as Error).message);
@@ -274,14 +305,22 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
   /** Coche ou décoche une quête, avec ses étapes précédentes ou suivantes (affichage immédiat, envois dans l'ordre). */
   function basculer(queteId: string) {
-    if (!modifiable || (autreCamp && !faites.has(queteId))) return;
-    const suivant = faites.has(queteId) ? decocher(faites, queteId) : cocher(faites, queteId);
+    if (!modifiable || !perso || (autreCamp && !faites.has(queteId))) return;
+    const fait = faites.has(queteId);
+    // Quêtes d'alignement et d'ordre : la fiche du perso suit (niveau, ordre, rang), après confirmation si besoin.
+    const fiche = campSerie || suitLaFiche(queteId) ? demanderFiche(perso, faites, queteId, fait, perso.nom) : undefined;
+    if (fiche === false) return;
+    // Un neutre ne coche rien dans une série de camp sans la rejoindre.
+    if (campSerie && !campPerso && !fiche && !fait) return;
+    const suivant = avecFiche(fait ? decocher(faites, queteId) : cocher(faites, queteId), fiche ?? perso);
     const ajouts = [...suivant].filter((q) => !faites.has(q));
     const retraits = [...faites].filter((q) => !suivant.has(q));
     setFaites(suivant);
+    if (fiche) setPerso({ ...perso, ...fiche });
     const pid = persoId;
-    const prefixe = prefixeDofus(dofus.quetes.map((q) => q.id));
     enregistrer(`quetes|${pid}`, async () => {
+      if (fiche) await enregistrerFiche(pid, fiche);
+      // Les quêtes qui suivent la fiche sont aussi enregistrées : leur date sert à l'activité du tableau de bord.
       if (ajouts.length) {
         const { error } = await supabase.from("quetes_terminees").upsert(ajouts.map((q) => ({ personnage_id: pid, quete_id: q })));
         if (error) throw error;
@@ -290,7 +329,12 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         const { error } = await supabase.from("quetes_terminees").delete().eq("personnage_id", pid).in("quete_id", retraits);
         if (error) throw error;
       }
-    }, async () => setFaites((await chargerQuetes(prefixe)).get(pid) ?? new Set()), "file");
+      if (fiche) void rafraichir();
+    }, async () => {
+      const f = (await chargerFiches(pid)).get(pid);
+      if (f) setPerso((p) => (p ? { ...p, ...f } : p));
+      setFaites((await chargerQuetes(prefixe)).get(pid) ?? new Set());
+    }, "file");
   }
 
   const basculerOuverture = (id: string) =>
@@ -393,7 +437,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           <h1>{modifiable || !perso.nom ? titreSerie(categorie, dofus) : `${titreSerie(categorie, dofus)} de ${perso.nom}`}</h1>
           <p className="discret">
             {dofus.succes && <>Succès « {dofus.succes} », </>}{total} {dofus.unite ?? "quêtes"}
-            {dofus.quetes.length > total ? ` (+ ${dofus.quetes.length - total} facultative${dofus.quetes.length - total > 1 ? "s" : ""})` : ""}
+            {(() => {
+              // Apprentissages d'ordre (série d'un camp) comptés à part des quêtes facultatives.
+              const facultatives = dofus.quetes.filter((q) => q.facultative && !q.rangOrdre).length;
+              const ordre = dofus.quetes.some((q) => q.rangOrdre) ? (ordreVu ? `les 5 apprentissages de l'ordre ${ordreVu}` : "le premier apprentissage d'ordre au choix") : "";
+              const extras = [facultatives ? `${facultatives} facultative${facultatives > 1 ? "s" : ""}` : "", ordre].filter(Boolean);
+              return extras.length ? ` (+ ${extras.join(", + ")})` : "";
+            })()}
           </p>
         </div>
 
@@ -406,8 +456,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
       {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
 
-      {categorie.series.length > 1 && (
-        <OngletsSeries series={categorie.series} actif={dofus} onChoix={(d) => { setDofus(d); setAideMasse(false); }} libelle={categorie.estDofus ? "Choix du Dofus" : "Choix de la zone"} />
+      {ongletsSeries.length > 1 && (
+        <OngletsSeries series={ongletsSeries} actif={dofus} onChoix={(d) => { setDofus(d); setAideMasse(false); }} libelle={categorie.estDofus ? "Choix du Dofus" : "Choix de la zone"} />
       )}
 
       {filtrable && (
@@ -443,7 +493,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           aides={aides}
           onAnnuler={() => setAideMasse(false)}
           onFini={async () => {
-            setAides(await chargerAides(prefixeDofus(dofus.quetes.map((q) => q.id))));
+            setAides(await chargerAides(prefixe));
             setAideMasse(false);
           }}
         />
@@ -475,14 +525,23 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
       {autreCamp && (
         <p className="encart encart--avertissement" role="note">
-          Série réservée aux {campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : {perso.nom || "ce personnage"}{(perso.alignement || "Neutre") === "Neutre" ? ", neutre," : ""} ne peut pas la faire.
-          Les étapes déjà cochées peuvent seulement être décochées.
+          Série réservée aux {campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : {perso.nom || "ce personnage"} ne peut pas la faire.
+        </p>
+      )}
+      {campSerie && !campPerso && modifiable && (
+        <p className="encart" role="note">
+          {perso.nom || "Ce personnage"} est neutre : cocher une quête de cette série lui fait rejoindre {campSerie} sur sa fiche.
+        </p>
+      )}
+      {campSerie && campPerso === campSerie && !ordreVu && modifiable && (
+        <p className="encart" role="note">
+          Pas encore d'ordre : après la quête 20, coche l'apprentissage de l'ordre que tu rejoins, il s'ajoute à la fiche de {perso.nom || "ce personnage"}.
         </p>
       )}
       <ol className="liste-quetes">
         {dofus.quetes.map((q, i) => {
           // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est).
-          if (filtreAide && !q.aide && i !== etape) return null;
+          if (filtreAide && !q.aide && i !== etape && !q.rangOrdre) return null; // apprentissages d'ordre toujours visibles
           const groupe = groupesLibres.get(i);
           const fait = faites.has(q.id);
           const actuelle = i === etape;
@@ -494,13 +553,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           const donjon = donjonDeLEtape(q.id);
           const aDuDetail = q.contenu.length > 0 || prerequis.length > 0 || (q.deroule ?? []).length === 1 || ici.length > 0 || aidesEtape.length > 0 || modifiable;
           // Étape indépendante : aucune étape suivante n'en dépend, donc cocher une étape plus loin ne la coche pas.
-          const independante = i < dofus.quetes.length - 1 && !dofus.quetes.slice(i + 1).some((s) => ancetres(s.id).has(q.id));
+          const independante = !q.rangOrdre && i < dofus.quetes.length - 1 && !dofus.quetes.slice(i + 1).some((s) => ancetres(s.id).has(q.id));
           const manque = prerequis.some((p) => p.etat === "manque");
           return (
             <Fragment key={q.id}>
             {groupe?.debut && (
               <li className="quete-groupe" aria-hidden="false">
-                ⇄ Étapes {groupe.de} à {groupe.a} : dans n'importe quel ordre
+                ⇄ {groupe.libelle} : dans n'importe quel ordre
               </li>
             )}
             <li
@@ -523,7 +582,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                     const dj = donjonDuBoss(q.nom);
                     return dj ? <IconeDonjon fichier={dj.icone} taille={30} titre={dj.boss} /> : null;
                   })()}
-                  <span className="quete__nom" title={q.nom}>{q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. {q.nom}</span>
+                  <span className="quete__nom" title={q.nom}>{q.rangOrdre ? "" : `${q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. `}{q.nom}</span>
+                  {q.rangOrdre && <span className="badge badge--ordre" title="Apprentissage d'ordre : le rang de la fiche le coche">{q.rangOrdre.ordre} · rang {q.rangOrdre.rang}</span>}
                   {q.theme && <span className="etiquette etiquette--theme" title="Succès du jeu qui regroupe cette quête">{q.theme}</span>}
                   {indicateurs(q).map((x) => <span key={x.texte} className={`etiquette ${x.classe}`} title={x.bulle}>{x.texte}</span>)}
                   {(categorie.id === "frigost" || dofus.id === "glaces") && astuceDe(OPTIMISATION_GLACES, q.nom) && (
@@ -537,7 +597,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                   )}
                   <span className="discret quete__niv" title={q.niveauQuete !== undefined ? "Niveau du donjon" : "Niveau conseillé"}>niv. {q.niveauConseille}</span>
                   {actuelle && <span className="badge badge--or">Étape actuelle</span>}
-                  {q.facultative && <span className="badge">Facultative</span>}
+                  {q.facultative && !q.rangOrdre && <span className="badge">Facultative</span>}
                   {aidesEtape.length > 0 && (
                     <span className="badge badge--aide" title="Personnages qui peuvent aider sur cette étape">🤝 {aidesEtape.length}</span>
                   )}
