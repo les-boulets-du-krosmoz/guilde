@@ -90,7 +90,7 @@ export function SuiviQuetesDonjons() {
     const apres = faite ? "afaire" : enCoursMoi ? "faite" : "encours";
     // Quête d'alignement ou d'ordre : la fiche du perso suit (niveau, ordre, rang), après confirmation si besoin.
     const moi = mesPersos.find((p) => p.id === persoId);
-    const fiche = suitLaFiche(id) && apres !== "encours" ? demanderFiche(fiches.get(persoId) ?? moi, faites, id, faite, moi?.nom ?? "") : undefined;
+    const fiche = suitLaFiche(id) && apres !== "encours" ? demanderFiche(fiches.get(persoId) ?? moi, faites, id, faite, moi?.nom ?? "", persoId) : undefined;
     if (fiche === false) return;
     if (fiche) setFiches((m) => new Map(m).set(persoId, fiche));
     setFaites((f) => { const n = new Set(f); if (apres === "faite") n.add(id); else n.delete(id); return fiche ? avecFiche(n, fiche) : n; });

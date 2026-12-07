@@ -63,6 +63,8 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   le camp (confirmation). Changer de camp dans Mon compte → niveau 0, plus d'ordre (dans le jeu, repasser neutre fait
   perdre toute la progression). Ordre sans rang = ordre choisi mais aucun apprentissage fait. Les séries d'ordre restent
   dans les données (identifiants, Progression), mais plus en onglets dans la page Quêtes.
+  Tout changement de fiche par une case est annoncé (src/lib/notificationFiche.ts) : une notification à la fois,
+  remplacée sur place, qui garde la fiche d'avant le premier clic d'une série et disparaît 6 s après le dernier.
 - Cases enregistrées en base (succès, quêtes, quêtes liées, onglet Quêtes de Donjons, parcours optimisé) : toujours
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :
@@ -73,6 +75,10 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
 ## Déploiement
 - Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter, puis 028 (report des cases d'alignement sur la fiche) juste avant la mise en ligne du lien fiche ↔ quêtes et une fois juste après (elle ne fait que monter les fiches), et relire la liste des persos « ordre sans rang » qu'elle affiche.
 - Fonctions Supabase : metamob, brocante-interet (noms exacts, sans extension), annoncer-sortie, synchro-membres, verifier-guilde.
+- Sauvegarde : trois fichiers (public, comptes, droits). public.sql garde --no-privileges : un projet Supabase neuf
+  donne tous les droits par défaut et pg_dump n'écrit que des GRANT, donc enlever le drapeau ne suffit pas (testé :
+  un membre pouvait se passer officier). droits.sql retire tout à anon et authenticated puis remet les droits
+  d'origine ; à lancer après public.sql (README).
 - Secrets : METAMOB_API_KEY, DISCORD_WEBHOOK_BROCANTE (facultatif), SUPABASE_DB_URL et SAUVEGARDE_PHRASE (GitHub, sauvegarde).
 
 ## Chantiers en cours

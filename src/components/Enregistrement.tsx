@@ -1,4 +1,5 @@
 import { fermerNotification, useEtatEnregistrement } from "../lib/enregistrement";
+import { changements, fermerNotificationFiche, useNotificationFiche } from "../lib/notificationFiche";
 
 const heure = (t: number) => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
@@ -29,6 +30,18 @@ export function NotificationEnregistrement() {
     <div className="notification-echec" role="alert">
       <span>{notification}</span>
       <button type="button" className="lien-bouton" onClick={fermerNotification}>Fermer</button>
+    </div>
+  );
+}
+
+/** Fiche du perso mise à jour en cochant une quête d'alignement : une seule notification, remplacée sur place. */
+export function NotificationFiche() {
+  const n = useNotificationFiche();
+  if (!n) return null;
+  return (
+    <div className="notification-fiche" role="status" aria-live="polite">
+      <span>Fiche de {n.nom} mise à jour : {changements(n).join(", ")}.</span>
+      <button type="button" className="lien-bouton" onClick={fermerNotificationFiche} aria-label="Fermer">✕</button>
     </div>
   );
 }

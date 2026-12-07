@@ -1643,6 +1643,15 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
   background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 .notification-echec .lien-bouton { flex-shrink: 0; }
+/* Fiche mise à jour en cochant une quête d'alignement (une à la fois, disparaît seule). Au-dessus d'un échec éventuel. */
+.notification-fiche {
+  position: fixed; right: 16px; bottom: 16px; z-index: 49; max-width: min(420px, calc(100vw - 32px));
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 14px; border: 1px solid var(--trait-fort); border-left: 3px solid var(--vert); border-radius: 8px;
+  background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); font-size: 0.92rem;
+}
+.notification-fiche .lien-bouton { flex-shrink: 0; }
+.notification-fiche + .notification-echec { bottom: 84px; }
 
 /* Combat « Malédiction de Crâ » : terrain d'élémentaires et chemins (src/components/OutilCheminsCra.tsx). */
 .cra .outil-memoire__carte svg { min-width: 520px; }

@@ -276,10 +276,10 @@ export const GUIDES_BOSS: GuideBoss[] = [
     ],
   },
   {
-    slug: "capitaine-meno", donjon: "Vaisseau du Capitaine Meno", niveau: 200, zone: "Profondeurs de Sufokia", position: "[24,27]", dpln: `${DPLN}vaisseau-du-capitaine-meno.html`, statut: "brouillon",
+    slug: "capitaine-meno", donjon: "Vaisseau du Capitaine Meno", niveau: 200, zone: "Profondeurs de Sufokia", position: "[24,27]", dpln: `${DPLN}vaisseau-du-capitaine-meno.html`, statut: "relu",
     aSavoir: [
       "Il subit 2 fois moins de dmg.",
-      "Ses monstres sont invulnérables : il en invoque à chaque tour sur des cases fixes. Chacun perd 1 PM par tour et meurt au bout de 4 tours.",
+      "Ses monstres sont invulnérables, et il en invoque de nouveaux à chaque tour sur des cases fixes tant qu'il est en vie : le combat peut durer sans fin, seule sa mort l'arrête. Chacun perd 1 PM par tour et meurt au bout de 4 tours.",
       "Chaque dmg subi par un de vos persos soigne le Capitaine d'autant.",
       "Glyphes sur vos persos : au début de son tour, chacun fait des dmg Feu autour de lui et dévoile les invisibles. Celui qui le porte reçoit un bouclier.",
       "Dès la fin de son 2e tour : +20 % de dmg finaux pour vos persos à chaque tour, jusqu'à 400 %.",
@@ -288,9 +288,6 @@ export const GUIDES_BOSS: GuideBoss[] = [
     succes: [
       "Succès du donjon : Prudent, Blitzkrieg, Duo (40 tours), Compagnon (à 4 au moins, avec un Riktus : fine-lame, archer, baroudeur ou ensorceleuse), Spécial « Parfum de mutinerie » (chaque allié finit son tour en ligne d'un autre allié).",
       "Blitzkrieg : ne frappez jamais ses monstres, et le Capitaine doit mourir dans le tour où on le frappe pour la première fois.",
-    ],
-    avertissements: [
-      "Fiche revue d'après la description du combat dans le jeu (mise à jour 3.7) : le Meno des anciens guides (Conducteur, Foudre marine) n'existe plus.",
     ],
   },
   {
@@ -617,7 +614,7 @@ export const GUIDES_BOSS: GuideBoss[] = [
     ],
   },
   {
-    slug: "reine-des-voleurs", donjon: "Trône de la Cour Sombre", niveau: 200, zone: "Srambad", position: "Hauts Ténébreux (Srambad)", dpln: `${DPLN}trone-de-la-cour-sombre.html`, statut: "brouillon",
+    slug: "reine-des-voleurs", donjon: "Trône de la Cour Sombre", niveau: 200, zone: "Srambad", position: "Hauts Ténébreux (Srambad)", dpln: `${DPLN}trone-de-la-cour-sombre.html`, statut: "relu",
     tue: [
       "Bonbombe qui explose sans être désamorcée : OS des persos en ligne avec elle, jusqu'à 10 cases.",
       "Bombe Illicale du Terristocrate : à son tour, elle explose et OS les persos à 2 cases ou moins d'elle.",
@@ -625,9 +622,9 @@ export const GUIDES_BOSS: GuideBoss[] = [
     ],
     aSavoir: [
       "Une seule salle : 5 vagues, une tous les 5 tours (T1, T6, T11, T16, T21).",
-      "Au début de son tour, chaque perso invoque une Bonbombe à 2 cases de lui. Elle est Lourde et invulnérable.",
-      "Explosion d'une Bonbombe : celles en ligne avec elle explosent aussi, celles en diagonale sont désamorcées. Désamorcée, elle soigne de 100 % les persos en ligne avec elle et leur retire Mort en Sursis.",
-      "Délai d'explosion : au tour suivant du T1 au T3, 2 tours plus tard du T4 au T7, puis 3 tours plus tard (à confirmer).",
+      "Au début de son tour, chaque perso invoque une Bonbombe sur une case libre à 2 cases de lui : une de ses 4 diagonales, ou 2 cases plus loin en ligne. Elle est Lourde et invulnérable.",
+      "Une Bonbombe explose à la fin de son 2e tour. Celles en ligne avec elle explosent aussi (réaction en chaîne), celles en diagonale sont désamorcées.",
+      "Désamorcée, elle soigne au lieu de tuer : 100 % des PV des persos en ligne avec elle, et elle leur retire Mort en Sursis.",
       "Chaque Bonbombe sur la carte réduit de 10 % les dmg subis par la Reine, cumulable.",
       "Chaque coup porté à un monstre rapproche la Bombe Illicale de 2 cases du perso qui frappe (à confirmer).",
       "Brume : glyphe qui rend invisibles la Reine et ses alliés tant qu'ils sont dessus.",
@@ -636,8 +633,12 @@ export const GUIDES_BOSS: GuideBoss[] = [
       "Au sommet de la pyramide de Srambad, dans les Hauts Ténébreux. On entre dans la dimension par le portail de Srambad, dont la position s'obtient par une chasse au trésor.",
       "L'Étoffe de la Cour Sombre (pour la clef) s'échange contre 5 Orichors au PNJ de l'entrée de la dimension, à côté des avis de recherche.",
     ],
+    conseil: [
+      "En colonne, une case vide entre chaque perso, le premier collé à un obstacle de 2 cases : les Bonbombes ne tombent qu'en diagonale, sur les côtés ou derrière le dernier.",
+      "Bonbombe sur le côté d'un perso ou derrière le dernier, pas désamorcée : la pousser hors de la ligne, ou sur une ligne déjà occupée par une Bonbombe.",
+    ],
     succes: ["Succès du donjon : Premier, Collant, Score 150 et 200, Trio (80 tours)."],
-    avertissements: ["Guides d'avant Dofus 3 : délais des Bonbombes et durée de Mort en Sursis à confirmer en jeu."],
+    avertissements: ["Durée de Mort en Sursis et approche de la Bombe Illicale à confirmer en jeu."],
   },
   {
     slug: "dazak-martegel", donjon: "Brasserie du roi Dazak", niveau: 200, zone: "Frigost", position: "[-62,-70]", dpln: `${DPLN}brasserie-du-roi-dazak.html`, statut: "brouillon",

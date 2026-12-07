@@ -3,6 +3,7 @@ import type { Dofus, Quete } from "../data/dofus";
 import { ORDRES } from "../data/constantes";
 import type { Personnage } from "./types";
 import { ancetres } from "./quetes";
+import { annoncerFiche } from "./notificationFiche";
 
 // Quêtes d'alignement et apprentissages d'ordre : la fiche du perso (camp, niveau d'alignement, ordre, rang) fait foi.
 // Dans les données du jeu, la quête n° n d'un camp demande un niveau d'alignement de n − 1 et la quête n − 1 :
@@ -154,9 +155,10 @@ export function serieDuCamp(serie: Dofus, ordre: string | null | undefined): Dof
 
 /**
  * Avant de cocher (fait = false) ou décocher (fait = true) une quête : la nouvelle fiche, après confirmation si besoin.
- * false : refusé (quête de l'autre camp…) ou annulé. undefined : la fiche ne change pas.
+ * false : refusé (quête de l'autre camp…) ou annulé. undefined : la fiche ne change pas. Un changement est annoncé
+ * par une notification (src/lib/notificationFiche.ts).
  */
-export function demanderFiche(f: Fiche | null | undefined, faites: Set<string>, id: string, fait: boolean, nom: string): Fiche | undefined | false {
+export function demanderFiche(f: Fiche | null | undefined, faites: Set<string>, id: string, fait: boolean, nom: string, persoId: string): Fiche | undefined | false {
   if (!f) return suitLaFiche(id) ? false : undefined;
   const b = bascule(f, faites, id, fait, nom || "Ce personnage");
   if (b.genre === "rien") return undefined;
@@ -165,5 +167,6 @@ export function demanderFiche(f: Fiche | null | undefined, faites: Set<string>, 
     return false;
   }
   if (b.confirmation && !window.confirm(b.confirmation)) return false;
+  annoncerFiche(persoId, nom || "ce personnage", f, b.fiche); // la fiche change : on le dit (une notification à la fois)
   return b.fiche;
 }

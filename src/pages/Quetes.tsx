@@ -107,7 +107,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   function basculerLiee(queteId: string, faite: boolean) {
     if (!persoId) return;
     // Quête d'alignement ou d'ordre liée à un donjon : la fiche du perso suit, comme dans la série du camp.
-    const fiche = suitLaFiche(queteId) && perso ? demanderFiche(perso, avecFiche(liees, perso), queteId, !faite, perso.nom) : undefined;
+    const fiche = suitLaFiche(queteId) && perso ? demanderFiche(perso, avecFiche(liees, perso), queteId, !faite, perso.nom, persoId) : undefined;
     if (fiche === false) return;
     setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return fiche ? avecFiche(n, fiche) : n; });
     if (fiche && perso) {
@@ -308,7 +308,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (!modifiable || !perso || (autreCamp && !faites.has(queteId))) return;
     const fait = faites.has(queteId);
     // Quêtes d'alignement et d'ordre : la fiche du perso suit (niveau, ordre, rang), après confirmation si besoin.
-    const fiche = campSerie || suitLaFiche(queteId) ? demanderFiche(perso, faites, queteId, fait, perso.nom) : undefined;
+    const fiche = campSerie || suitLaFiche(queteId) ? demanderFiche(perso, faites, queteId, fait, perso.nom, persoId) : undefined;
     if (fiche === false) return;
     // Un neutre ne coche rien dans une série de camp sans la rejoindre.
     if (campSerie && !campPerso && !fiche && !fait) return;
@@ -375,7 +375,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         <div className="entete">
           <div>
             <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
-            <h1>{modifiable ? "Donjons" : `Donjons de ${perso.nom}`}</h1>
+            {/* La page Donjons porte déjà le titre « Donjons » : on ne le répète pas. */}
+            {!modifiable && <h2>Succès de {perso.nom}</h2>}
             <p className="discret">Une ligne par boss, une case par succès, d'après les données du jeu.</p>
           </div>
           <div className="progression-globale">
@@ -582,7 +583,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                     const dj = donjonDuBoss(q.nom);
                     return dj ? <IconeDonjon fichier={dj.icone} taille={30} titre={dj.boss} /> : null;
                   })()}
-                  <span className="quete__nom" title={q.nom}>{q.rangOrdre ? "" : `${q.numero ?? (q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "·" : i + 1)}. `}{q.nom}</span>
+                  <span className="quete__nom" title={q.nom}>{q.rangOrdre ? "" : q.numero === undefined && q.facultative && dofus.quetes.some((x) => x.numero !== undefined) ? "· " : `${q.numero ?? i + 1}. `}{q.nom}</span>
                   {q.rangOrdre && <span className="badge badge--ordre" title="Apprentissage d'ordre : le rang de la fiche le coche">{q.rangOrdre.ordre} · rang {q.rangOrdre.rang}</span>}
                   {q.theme && <span className="etiquette etiquette--theme" title="Succès du jeu qui regroupe cette quête">{q.theme}</span>}
                   {indicateurs(q).map((x) => <span key={x.texte} className={`etiquette ${x.classe}`} title={x.bulle}>{x.texte}</span>)}

@@ -63,7 +63,7 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
   function basculerLiee(queteId: string, faite: boolean) {
     const pid = vu.id;
     const avant = fiches.get(pid) ?? vu;
-    const fiche = suitLaFiche(queteId) ? demanderFiche(avant, liees, queteId, !faite, vu.nom) : undefined;
+    const fiche = suitLaFiche(queteId) ? demanderFiche(avant, liees, queteId, !faite, vu.nom, pid) : undefined;
     if (fiche === false) return;
     setLiees((l) => { const n = new Set(l); if (faite) n.add(queteId); else n.delete(queteId); return fiche ? avecFiche(n, fiche) : n; });
     if (fiche) setFiches((m) => new Map(m).set(pid, fiche));
