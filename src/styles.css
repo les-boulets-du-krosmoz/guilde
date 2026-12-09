@@ -185,6 +185,11 @@ input, select {
 .quete > input { width: 22px; height: 22px; margin-top: 3px; flex-shrink: 0; accent-color: var(--vert); padding: 0; }
 .quete--faite { background: var(--fond-nav); opacity: 0.85; }
 .quete--actuelle { background: var(--carte-haute); border: 2px solid var(--or); opacity: 1; }
+/* Série de l'autre camp : une croix à la place de la case, la carte grisée (elle s'ouvre toujours pour lire). */
+.quete--bloquee { background: var(--fond-nav); }
+.quete--bloquee > .quete__corps { opacity: 0.55; }
+.quete__croix { margin-top: 3px; }
+.progression-globale__condition { color: var(--rouge); font-weight: 600; text-align: right; }
 /* flex-basis 0 et min-width 0 : le corps reste toujours à côté de la case, même avec un long titre (sinon il passe dessous). */
 .quete__corps { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
 .quete__titre { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
@@ -1281,7 +1286,7 @@ a.jauge__nom:hover { color: var(--or); }
 
 /* Quêtes liées non réalisables (alignement d'un autre camp) : une croix à la place de la case, en grisé */
 .quetes-liees--impossible { opacity: 0.5; }
-.quetes-liees--impossible .quetes-liees__nom { text-decoration: line-through; text-decoration-color: var(--discret); }
+/* Pas de texte barré : barré se lit « fait ». La croix et le gris suffisent. */
 .quetes-liees__croix { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; box-sizing: border-box; border-radius: 5px;
   border: 1px solid var(--trait-fort); color: var(--rouge); font-weight: 700; font-size: 13px; flex-shrink: 0; }
 

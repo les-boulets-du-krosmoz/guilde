@@ -49,7 +49,7 @@ export function AideEnMasse({ serie, personnageId, nomPerso, aides, onFini, onAn
   return (
     <section className="carte aide-masse">
       <div className="carte__entete">
-        <h2>Aide en masse : {serie.nom}</h2>
+        <h2>Proposer son aide : {serie.nom}</h2>
         <span className="discret">{nbCoches} étape{nbCoches > 1 ? "s" : ""} cochée{nbCoches > 1 ? "s" : ""}</span>
       </div>
       <p className="discret">

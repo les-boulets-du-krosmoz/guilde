@@ -73,7 +73,7 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   d'enregistrement dans l'état `erreur` d'une page : elle remplace toute la page.
 
 ## Déploiement
-- Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 (relancer), 023, 024, 025, 026, 027 à exécuter, puis 028 (report des cases d'alignement sur la fiche) juste avant la mise en ligne du lien fiche ↔ quêtes et une fois juste après (elle ne fait que monter les fiches), et relire la liste des persos « ordre sans rang » qu'elle affiche.
+- Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 à 028 passées en production le 9 décembre (vérification toute à « oui »). Reste : relancer la 028 juste après la fusion dans main (elle ne fait que monter les fiches), puis la vérification.
 - Fonctions Supabase : metamob, brocante-interet (noms exacts, sans extension), annoncer-sortie, synchro-membres, verifier-guilde.
 - Sauvegarde : trois fichiers (public, comptes, droits). public.sql garde --no-privileges : un projet Supabase neuf
   donne tous les droits par défaut et pg_dump n'écrit que des GRANT, donc enlever le drapeau ne suffit pas (testé :

@@ -200,18 +200,20 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   // Quand l'étape en cours change (chargement, quête cochée, autre Dofus), on la déplie.
   // Pas avant le chargement : sans quêtes cochées, la première étape s'ouvrait aussi.
   const charge = perso !== null;
+  // Série de l'autre camp : aucune étape « en cours » (le perso ne peut pas la faire).
+  const verrouillee = !!campSerie && !!campDe(perso) && campDe(perso) !== campSerie;
   useEffect(() => {
-    if (!charge) return;
+    if (!charge || verrouillee) return;
     const courante = dofus.quetes[etapeActuelle(dofus, faites)];
     if (courante) setOuvertes((o) => (o.has(courante.id) ? o : new Set([...o, courante.id])));
-  }, [dofus, faites, charge]);
+  }, [dofus, faites, charge, verrouillee]);
 
   // Arrivé depuis un profil (?dofus=…) : on amène directement à l'étape en cours.
   useEffect(() => {
     if (!perso || !params.get("dofus")) return;
     // ?etape=… (liens du parcours optimisé) : on ouvre et on amène à cette étape ; sinon à l'étape en cours.
     const demandee = params.get("etape");
-    const cible = (demandee && dofus.quetes.find((q) => q.id === demandee)) || dofus.quetes[etapeActuelle(dofus, faites)];
+    const cible = (demandee && dofus.quetes.find((q) => q.id === demandee)) || (verrouillee ? undefined : dofus.quetes[etapeActuelle(dofus, faites)]);
     if (demandee && cible) setOuvertes((o) => new Set([...o, cible.id]));
     if (cible) setTimeout(() => document.getElementById(`etape-${cible.id}`)?.scrollIntoView({ block: "center" }), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -441,7 +443,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
             {(() => {
               // Apprentissages d'ordre (série d'un camp) comptés à part des quêtes facultatives.
               const facultatives = dofus.quetes.filter((q) => q.facultative && !q.rangOrdre).length;
-              const ordre = dofus.quetes.some((q) => q.rangOrdre) ? (ordreVu ? `les 5 apprentissages de l'ordre ${ordreVu}` : "le premier apprentissage d'ordre au choix") : "";
+              // L'ordre affiché est celui de la liste (l'ordre du perso n'apparaît pas dans la série de l'autre camp).
+              const ordres = new Set(dofus.quetes.flatMap((q) => (q.rangOrdre ? [q.rangOrdre.ordre] : [])));
+              const ordre = !ordres.size ? "" : ordres.size === 1 ? `les 5 apprentissages de l'ordre ${[...ordres][0]}` : "le premier apprentissage d'ordre au choix";
               const extras = [facultatives ? `${facultatives} facultative${facultatives > 1 ? "s" : ""}` : "", ordre].filter(Boolean);
               return extras.length ? ` (+ ${extras.join(", + ")})` : "";
             })()}
@@ -449,9 +453,14 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         </div>
 
         <div className="progression-globale">
-          <span><strong className="vert">{terminees}</strong> / {total} terminées</span>
+          {/* Série de l'autre camp : « 0 / 100 » laisserait croire que le perso n'a pas avancé, alors qu'il ne peut pas. */}
+          {autreCamp ? (
+            <span className="progression-globale__condition">Condition non respectée :<br />être {campSerie === "Brâkmar" ? "brâkmarien" : "bontarien"}</span>
+          ) : (
+            <span><strong className="vert">{terminees}</strong> / {total} terminées</span>
+          )}
           <EtatEnregistrement />
-          <div className="barre barre--large" aria-hidden="true"><div style={{ width: `${(terminees / total) * 100}%` }} /></div>
+          {!autreCamp && <div className="barre barre--large" aria-hidden="true"><div style={{ width: `${(terminees / total) * 100}%` }} /></div>}
         </div>
       </div>
 
@@ -470,7 +479,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       {(optimisation || (modifiable && !aideMasse)) && (
         <div className="aide-masse__ouvrir">
           {optimisation && <button type="button" className="bouton bouton--icone" onClick={() => setParcoursOuvert(true)}><span aria-hidden="true">⚡</span>Parcours optimisé</button>}
-          {modifiable && !aideMasse && <button type="button" className="bouton bouton--icone" onClick={() => setAideMasse(true)}><span aria-hidden="true">🤝</span>Aide en masse</button>}
+          {modifiable && !aideMasse && <button type="button" className="bouton bouton--icone" onClick={() => setAideMasse(true)}><span aria-hidden="true">🤝</span>Proposer son aide</button>}
           {modifiable && !aideMasse && <span className="discret">Indiquer d'un coup toutes les étapes où {perso.nom} peut aider.</span>}
         </div>
       )}
@@ -500,7 +509,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         />
       )}
 
-      {!commence && (modifiable || souhaits.has(dofus.id)) && (
+      {/* Série de l'autre camp : pas de recherche de groupe (sauf pour retirer une ancienne demande). */}
+      {!commence && (modifiable || souhaits.has(dofus.id)) && (!autreCamp || souhaits.has(dofus.id)) && (
         <label className="case souhait">
           <input type="checkbox" checked={souhaits.has(dofus.id)} disabled={!modifiable} onChange={basculerSouhait} />
           <strong>Je cherche un groupe pour commencer {categorie.estDofus ? "ce Dofus" : "cette série"}</strong>
@@ -545,7 +555,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           if (filtreAide && !q.aide && i !== etape && !q.rangOrdre) return null; // apprentissages d'ordre toujours visibles
           const groupe = groupesLibres.get(i);
           const fait = faites.has(q.id);
-          const actuelle = i === etape;
+          const actuelle = i === etape && !autreCamp;
+          // Autre camp : une croix à la place de la case, et la carte grisée (elle s'ouvre toujours, pour lire).
+          const bloquee = autreCamp && !fait;
           const prerequis = regrouperPrerequis(q.prerequis.map((p) => evaluerPrerequis(p, perso, metiers, acquis)).filter((x): x is EtatPrerequis => x !== null));
           const ouverte = ouvertes.has(q.id);
           const aidesEtape = aides.filter((a) => a.quete_id === q.id);
@@ -565,18 +577,23 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
             )}
             <li
               id={`etape-${q.id}`}
-              className={`quete ${fait ? "quete--faite" : ""} ${actuelle ? "quete--actuelle" : ""} ${aDuDetail ? "quete--cliquable" : ""} ${independante ? "quete--independante" : ""} ${groupe ? "quete--libre" : ""}`}
+              className={`quete ${fait ? "quete--faite" : ""} ${actuelle ? "quete--actuelle" : ""} ${aDuDetail ? "quete--cliquable" : ""} ${independante ? "quete--independante" : ""} ${groupe ? "quete--libre" : ""} ${bloquee ? "quete--bloquee" : ""}`}
               onClick={(e) => aDuDetail && clicSurCarte(e, () => basculerOuverture(q.id))}
             >
               {/* La case valide l'étape ; le reste de la carte l'ouvre ou la replie. */}
-              <input
-                type="checkbox"
-                id={q.id}
-                checked={fait}
-                disabled={!modifiable || (autreCamp && !fait)}
-                onChange={() => basculer(q.id)}
-                aria-label={`${fait ? "Décocher" : "Terminer"} : ${q.nom}`}
-              />
+              {bloquee ? (
+                <span className="quetes-liees__croix quete__croix" role="img" aria-label={`Réservée aux ${campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : ${q.nom}`}
+                  title={`Réservée aux ${campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : ${perso.nom || "ce personnage"} ne peut pas la faire.`}>✗</span>
+              ) : (
+                <input
+                  type="checkbox"
+                  id={q.id}
+                  checked={fait}
+                  disabled={!modifiable}
+                  onChange={() => basculer(q.id)}
+                  aria-label={`${fait ? "Décocher" : "Terminer"} : ${q.nom}`}
+                />
+              )}
               <div className="quete__corps">
                 <div className={`quete__titre ${dofus.unite === "boss" ? "quete__titre--ligne" : ""}`}>
                   {dofus.unite === "boss" && (() => {

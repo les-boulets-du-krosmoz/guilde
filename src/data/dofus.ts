@@ -506,7 +506,6 @@ export const QUETES_EBENE: Quete[] = [
 export const DPLN = (page: string) => ({ nom: "Dofus pour les Noobs", url: "https://www.dofuspourlesnoobs.com/" + page });
 export const JOL = (article: string) => ({ nom: "JeuxOnLine (Dofus 2)", url: "https://dofus.jeuxonline.info/article/" + article });
 // Liste des quêtes vérifiée sur DPLN (Dofus 3) ; détail des combats et ordre des branches repris de JOL (Dofus 2).
-const AVERT_DETAIL = "Une erreur dans les étapes ? Préviens un officier sur Discord.";
 
 // Domakuro : succès « Les grands esprits se rencontrent » (quêtes de Pandala). Source : DPLN, page de chaque quête.
 const DK = "domakuro";
@@ -619,9 +618,6 @@ export const QUETES_DOMAKURO: Quete[] = [
   }),
 ];
 
-/** Avertissement des Dofus remplis depuis les données du jeu : fiable sur l'ordre, les combats et les objets, sans stratégie. */
-const AVERT_JEU = "Quêtes, combats, objets à rapporter et métiers tirés des données du jeu. Pas de conseils de stratégie : demande aux membres qui l'ont fait.";
-
 export const DOFUS: Dofus[] = [
   {
     id: "emeraude", nom: "Émeraude", succes: "Vert émeraude", couleur: "#3f9b6e", primordial: true, quetes: QUETES_EMERAUDE,
@@ -629,12 +625,10 @@ export const DOFUS: Dofus[] = [
   },
   {
     id: "pourpre", nom: "Pourpre", succes: "Pourpre profond", couleur: "#b8323f", primordial: true, quetes: QUETES_POURPRE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-pourpre.html"), JOL("13861/quetes-dofus-pourpre")],
   },
   {
     id: "turquoise", nom: "Turquoise", succes: "Bleu turquoise", couleur: "#2a9aa6", primordial: true, quetes: QUETES_TURQUOISE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-turquoise.html"), JOL("14620/quetes-dofus-turquoise")],
   },
   {
@@ -645,35 +639,31 @@ export const DOFUS: Dofus[] = [
   },
   {
     id: "ivoire", nom: "Ivoire", succes: "Blanc Ivoire", couleur: "#e8e0cc", primordial: true, quetes: QUETES_IVOIRE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-ivoire.html"), JOL("14284/quetes-dofus-ivoire")],
   },
   {
     id: "ebene", nom: "Ébène", succes: "Noir d'Ébène", couleur: "#5a5a5a", accent: "#a8a8a8", primordial: true, quetes: QUETES_EBENE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quetes-du-dofus-ebene.html"), JOL("14691/quetes-dofus-ebene")],
   },
   {
     id: "veilleurs", nom: "Veilleurs", succes: "Odyssée en trois dimensions", couleur: "#3b6fb6", quetes: QUETES_JEU.veilleurs,
-    avertissement: AVERT_JEU,
     sources: [DPLN("dofus-des-veilleurs.html"), { nom: "Millenium", url: "https://www.millenium.org/guide/420160.html" }],
   },
   {
     id: "domakuro", nom: "Domakuro", succes: "Les grands esprits se rencontrent", couleur: "#4a4a5e", accent: "#a9a9c4", quetes: QUETES_DOMAKURO,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quetes-du-domakuro.html"), JOL("2037/quetes-pandala-dofus-domakuro")],
   },
   // Quêtes tirées des données du jeu (scripts/generer-quetes-dofus.py).
-  { id: "dorigami", nom: "Dorigami", succes: "Le gardien de l'immaculé", couleur: "#e8e4dc", accent: "#c9c1ae", quetes: QUETES_JEU.dorigami, avertissement: AVERT_JEU },
-  { id: "cawotte", nom: "Cawotte", succes: "Poil de Cawotte", couleur: "#e07b2e", quetes: QUETES_JEU.cawotte, avertissement: AVERT_JEU },
-  { id: "argente", nom: "Argenté", succes: "D'Incarnam à Astrub", couleur: "#b8c0c8", quetes: QUETES_JEU.argente, avertissement: AVERT_JEU },
+  { id: "dorigami", nom: "Dorigami", succes: "Le gardien de l'immaculé", couleur: "#e8e4dc", accent: "#c9c1ae", quetes: QUETES_JEU.dorigami },
+  { id: "cawotte", nom: "Cawotte", succes: "Poil de Cawotte", couleur: "#e07b2e", quetes: QUETES_JEU.cawotte },
+  { id: "argente", nom: "Argenté", succes: "D'Incarnam à Astrub", couleur: "#b8c0c8", quetes: QUETES_JEU.argente },
   // Aucun succès du jeu ne regroupe ces quêtes : « Le silence est d'Aure » donne le Dofus (liste dans le script d'import).
-  { id: "argente-scintillant", nom: "Argenté Scintillant", succes: "", couleur: "#dfe6ee", quetes: QUETES_JEU["argente-scintillant"] ?? [], avertissement: AVERT_JEU },
-  { id: "vulbis", nom: "Vulbis", succes: "Rêves de dragons", couleur: "#9b3d4a", accent: "#d97a86", quetes: QUETES_JEU.vulbis, avertissement: AVERT_JEU },
-  { id: "tachete", nom: "Tacheté", succes: "Un rêve en clair-obscur", couleur: "#c9a77a", quetes: QUETES_JEU.tachete, avertissement: AVERT_JEU },
-  { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko, avertissement: AVERT_JEU },
-  { id: "glaces", nom: "Glaces", succes: "Œuf à la neige", couleur: "#8fd3f0", quetes: QUETES_JEU.glaces, avertissement: AVERT_JEU },
-  { id: "sylvestre", nom: "Sylvestre", succes: "En attendant le printemps", couleur: "#5a9e4b", accent: "#8fcf7e", quetes: QUETES_JEU.sylvestre, avertissement: AVERT_JEU },
+  { id: "argente-scintillant", nom: "Argenté Scintillant", succes: "", couleur: "#dfe6ee", quetes: QUETES_JEU["argente-scintillant"] ?? [] },
+  { id: "vulbis", nom: "Vulbis", succes: "Rêves de dragons", couleur: "#9b3d4a", accent: "#d97a86", quetes: QUETES_JEU.vulbis },
+  { id: "tachete", nom: "Tacheté", succes: "Un rêve en clair-obscur", couleur: "#c9a77a", quetes: QUETES_JEU.tachete },
+  { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko },
+  { id: "glaces", nom: "Glaces", succes: "Œuf à la neige", couleur: "#8fd3f0", quetes: QUETES_JEU.glaces },
+  { id: "sylvestre", nom: "Sylvestre", succes: "En attendant le printemps", couleur: "#5a9e4b", accent: "#8fcf7e", quetes: QUETES_JEU.sylvestre },
 ];
 
 // La liste de toutes les quêtes (Dofus et autres séries) est dans series.ts.
