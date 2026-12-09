@@ -189,7 +189,8 @@ input, select {
 .quete--bloquee { background: var(--fond-nav); }
 .quete--bloquee > .quete__corps { opacity: 0.55; }
 .quete__croix { margin-top: 3px; }
-.progression-globale__condition { color: var(--rouge); font-weight: 600; text-align: right; }
+/* Série de l'autre camp : la condition non respectée, en rouge au-dessus de la liste. */
+.encart.encart--condition strong { color: var(--rouge); }
 /* flex-basis 0 et min-width 0 : le corps reste toujours à côté de la case, même avec un long titre (sinon il passe dessous). */
 .quete__corps { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
 .quete__titre { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }

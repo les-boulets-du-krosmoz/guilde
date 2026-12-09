@@ -15,7 +15,7 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 - Alignement : quand cocher une quête change la fiche du perso (niveau, ordre, rang, camp), une notification le dit en bas de l'écran. Une seule à la fois : si on enchaîne les clics, elle se met à jour avec le changement total (« alignement 50 → 58 ») et disparaît seule après quelques secondes.
 - Donjons, onglet Succès : le titre « Donjons » n'apparaît plus deux fois.
 - Quêtes : les bandeaux d'information en haut des séries (quêtes tirées des données du jeu, filtre d'aide, « préviens un officier ») sont retirés.
-- Alignement : dans la série de l'autre camp, une croix rouge remplace la case de chaque quête et les cartes sont grisées. Plus d'« étape actuelle » ni de « Je cherche un groupe », et « Condition non respectée : être bontarien » (ou brâkmarien) remplace « 0 / 100 terminées ». Les cartes s'ouvrent toujours, pour aider un membre de l'autre camp.
+- Alignement : dans la série de l'autre camp, une croix rouge remplace la case de chaque quête et les cartes sont grisées. Plus d'« étape actuelle » ni de « Je cherche un groupe », et plus de « 0 / 100 terminées » : « Condition non respectée : être bontarien » (ou brâkmarien) s'affiche juste au-dessus de la liste. Les cartes s'ouvrent toujours, pour aider un membre de l'autre camp.
 - Quêtes : le bouton « Aide en masse » devient « Proposer son aide ».
 - Quêtes liées : une quête de l'autre camp n'est plus barrée (barré se lisait « fait ») : la croix et le gris suffisent.
 - Quêtes sur téléphone : la flèche pour déplier une étape reste sur la ligne du nom.

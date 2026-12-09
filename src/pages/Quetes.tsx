@@ -453,12 +453,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         </div>
 
         <div className="progression-globale">
-          {/* Série de l'autre camp : « 0 / 100 » laisserait croire que le perso n'a pas avancé, alors qu'il ne peut pas. */}
-          {autreCamp ? (
-            <span className="progression-globale__condition">Condition non respectée :<br />être {campSerie === "Brâkmar" ? "brâkmarien" : "bontarien"}</span>
-          ) : (
-            <span><strong className="vert">{terminees}</strong> / {total} terminées</span>
-          )}
+          {/* Série de l'autre camp : pas de « 0 / 100 », qui laisserait croire que le perso n'a pas avancé alors qu'il ne
+              peut pas. La condition non respectée est dite juste au-dessus de la liste. */}
+          {!autreCamp && <span><strong className="vert">{terminees}</strong> / {total} terminées</span>}
           <EtatEnregistrement />
           {!autreCamp && <div className="barre barre--large" aria-hidden="true"><div style={{ width: `${(terminees / total) * 100}%` }} /></div>}
         </div>
@@ -535,8 +532,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       )}
 
       {autreCamp && (
-        <p className="encart encart--avertissement" role="note">
-          Série réservée aux {campSerie === "Brâkmar" ? "Brâkmariens" : "Bontariens"} : {perso.nom || "ce personnage"} ne peut pas la faire.
+        <p className="encart encart--avertissement encart--condition" role="note">
+          <strong>Condition non respectée : être {campSerie === "Brâkmar" ? "brâkmarien" : "bontarien"}.</strong>{" "}
+          {perso.nom || "Ce personnage"} ne peut pas faire ces quêtes, mais peut toujours aider un membre de ce camp.
         </p>
       )}
       {campSerie && !campPerso && modifiable && (
