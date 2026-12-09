@@ -2,6 +2,30 @@ import { supabase } from "./supabase";
 import type { AideEtape, Annonce, InvitationAnnonce, Membre, MetierMembre, ParticipantAnnonce, Personnage, QueteTerminee, SuccesDonjon } from "./types";
 import { avecFiche, PREFIXE_ALIGNEMENT, suitLaFiche, type Fiche } from "./alignement";
 
+type Page<T> = PromiseLike<{ data: T[] | null; error: { code?: string; message: string } | null; count?: number | null }>;
+/**
+ * Toutes les lignes d'une lecture. Supabase en renvoie 1 000 au plus par requête : au-delà, les dernières lignes
+ * (souvent les plus récentes) manquaient sans erreur. La première page donne le total, les suivantes partent ensemble.
+ * `page` doit trier sur une clé unique, pour que les pages ne se chevauchent pas.
+ */
+async function toutesLesLignes<T>(page: (debut: number, fin: number, compter: boolean) => Page<T>): Promise<T[]> {
+  const TAILLE = 1000;
+  const premiere = await page(0, TAILLE - 1, true);
+  if (premiere.error) throw premiere.error;
+  const lignes = [...(premiere.data ?? [])];
+  const total = premiere.count ?? lignes.length;
+  if (lignes.length < TAILLE || total <= TAILLE) return lignes;
+  const suites = await Promise.all(
+    Array.from({ length: Math.ceil(total / TAILLE) - 1 }, (_, i) => page((i + 1) * TAILLE, (i + 2) * TAILLE - 1, false)),
+  );
+  for (const s of suites) {
+    if (s.error) throw s.error;
+    lignes.push(...(s.data ?? []));
+  }
+  return lignes;
+}
+const absente = (e: unknown) => ["42P01", "PGRST205"].includes((e as { code?: string })?.code ?? "");
+
 export type DonneesGuilde = {
   membres: Map<string, Membre>;
   personnages: Personnage[];
@@ -47,18 +71,13 @@ const toucheAlignement = (prefixe?: string) => !prefixe || prefixe.startsWith(PR
  * Supabase renvoie 1 000 lignes au maximum par requête : on lit par pages pour ne rien perdre.
  */
 export async function toutesLesQuetes(prefixe?: string, personnageId?: string): Promise<(QueteTerminee & { termine_le: string })[]> {
-  const PAGE = 1000;
-  const lignes: (QueteTerminee & { termine_le: string })[] = [];
   const fiches = toucheAlignement(prefixe) ? chargerFiches(personnageId) : Promise.resolve(new Map<string, Fiche>());
-  for (let debut = 0; ; debut += PAGE) {
-    let req = supabase.from("quetes_terminees").select("personnage_id, quete_id, termine_le").order("personnage_id").order("quete_id");
+  const lignes = await toutesLesLignes<QueteTerminee & { termine_le: string }>((debut, fin, compter) => {
+    let req = supabase.from("quetes_terminees").select("personnage_id, quete_id, termine_le", compter ? { count: "exact" } : undefined).order("personnage_id").order("quete_id");
     if (prefixe) req = req.like("quete_id", `${prefixe}%`);
     if (personnageId) req = req.eq("personnage_id", personnageId);
-    const { data, error } = await req.range(debut, debut + PAGE - 1);
-    if (error) throw error;
-    lignes.push(...(data as (QueteTerminee & { termine_le: string })[]));
-    if (!data || data.length < PAGE) break;
-  }
+    return req.range(debut, fin);
+  });
   const parFiche = await fiches;
   if (!parFiche.size) return lignes;
   const selonFiche = new Map([...parFiche].map(([id, f]) => [id, avecFiche(new Set(), f)]));
@@ -118,16 +137,11 @@ export type LigneAvis = { personnage_id: string; avis_id: string; etat: EtatAvis
 
 /** Avis de recherche de toute la guilde (ou d'un personnage), lus par pages de 1 000 lignes. */
 export async function chargerAvis(personnageId?: string): Promise<LigneAvis[]> {
-  const PAGE = 1000;
-  const lignes: LigneAvis[] = [];
-  for (let debut = 0; ; debut += PAGE) {
-    let req = supabase.from("avis_personnage").select("personnage_id, avis_id, etat, maj_le").order("personnage_id").order("avis_id");
+  return toutesLesLignes<LigneAvis>((debut, fin, compter) => {
+    let req = supabase.from("avis_personnage").select("personnage_id, avis_id, etat, maj_le", compter ? { count: "exact" } : undefined).order("personnage_id").order("avis_id");
     if (personnageId) req = req.eq("personnage_id", personnageId);
-    const { data, error } = await req.range(debut, debut + PAGE - 1);
-    if (error) throw error;
-    lignes.push(...(data as LigneAvis[]));
-    if (!data || data.length < PAGE) return lignes;
-  }
+    return req.range(debut, fin);
+  });
 }
 
 export type CompteMetamob = { possedes: number; total: number };
@@ -188,14 +202,19 @@ export async function compterAvisLivres(personnageId: string): Promise<number> {
 
 /** Inscriptions « Je peux aider ». `prefixe` limite à une série (ex. « etp- »), `personnageId` à un personnage. */
 export async function chargerAides(prefixe?: string, personnageId?: string): Promise<AideEtape[]> {
-  let req = supabase.from("aides_etapes").select("personnage_id, quete_id, note, cree_le").order("cree_le");
-  if (prefixe) req = req.like("quete_id", `${prefixe}%`);
-  if (personnageId) req = req.eq("personnage_id", personnageId);
-  const { data, error } = await req;
-  // Table absente (migration 006 pas encore passée) : on affiche le site sans l'entraide plutôt qu'une erreur.
-  if (error && (error.code === "42P01" || error.code === "PGRST205")) return [];
-  if (error) throw error;
-  return data as AideEtape[];
+  try {
+    return await toutesLesLignes<AideEtape>((debut, fin, compter) => {
+      let req = supabase.from("aides_etapes").select("personnage_id, quete_id, note, cree_le", compter ? { count: "exact" } : undefined)
+        .order("cree_le").order("personnage_id").order("quete_id");
+      if (prefixe) req = req.like("quete_id", `${prefixe}%`);
+      if (personnageId) req = req.eq("personnage_id", personnageId);
+      return req.range(debut, fin);
+    });
+  } catch (e) {
+    // Table absente (migration 006 pas encore passée) : on affiche le site sans l'entraide plutôt qu'une erreur.
+    if (absente(e)) return [];
+    throw e;
+  }
 }
 
 export async function proposerAide(personnageId: string, queteId: string, note: string): Promise<void> {
@@ -232,11 +251,16 @@ export async function effacerOcre(personnageId: string): Promise<void> {
 
 /** Succès de donjon visés ou faits par toute la guilde (petite table, chargée d'un coup). */
 export async function chargerSucces(): Promise<SuccesDonjon[]> {
-  const { data, error } = await supabase.from("succes_donjon").select("personnage_id, succes_id, statut, maj_le");
-  // Table absente (migration 009 pas encore passée) : le site s'affiche sans les succès plutôt qu'en erreur.
-  if (error && (error.code === "42P01" || error.code === "PGRST205")) return [];
-  if (error) throw error;
-  return data as SuccesDonjon[];
+  // Plus de 1 000 lignes dans la guilde : sans pages, les succès cochés en dernier n'étaient plus relus.
+  try {
+    return await toutesLesLignes<SuccesDonjon>((debut, fin, compter) =>
+      supabase.from("succes_donjon").select("personnage_id, succes_id, statut, maj_le", compter ? { count: "exact" } : undefined)
+        .order("personnage_id").order("succes_id").range(debut, fin));
+  } catch (e) {
+    // Table absente (migration 009 pas encore passée) : le site s'affiche sans les succès plutôt qu'en erreur.
+    if (absente(e)) return [];
+    throw e;
+  }
 }
 
 /** Statut d'un succès pour un personnage ; `null` retire la ligne. */

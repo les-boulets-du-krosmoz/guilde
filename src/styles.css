@@ -1658,6 +1658,17 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 }
 .notification-fiche .lien-bouton { flex-shrink: 0; }
 .notification-fiche + .notification-echec { bottom: 84px; }
+/* Boutons « Étape en cours » et « Choix des quêtes », en bas à droite sur les longues listes de quêtes.
+   Tant qu'ils sont là, les notifications du bas passent au-dessus d'eux. */
+.navigation-flottante { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; gap: 8px; }
+.navigation-flottante__bouton { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px;
+  background: var(--carte-haute); border: 1px solid var(--trait-fort); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+.avec-navigation-flottante .notification-fiche, .avec-navigation-flottante .notification-echec { bottom: 72px; }
+.avec-navigation-flottante .notification-fiche + .notification-echec { bottom: 140px; }
+@media (max-width: 600px) {
+  .navigation-flottante { left: 16px; right: 16px; justify-content: flex-end; }
+  .navigation-flottante__bouton { padding: 10px 12px; font-size: 0.9rem; }
+}
 
 /* Combat « Malédiction de Crâ » : terrain d'élémentaires et chemins (src/components/OutilCheminsCra.tsx). */
 .cra .outil-memoire__carte svg { min-width: 520px; }

@@ -49,22 +49,19 @@ export function FournisseurSession({ children }: { children: ReactNode }) {
       setMesPersos([]);
       return;
     }
-    const { data: m, error } = await supabase.from("membres").select("*").eq("id", s.user.id).single();
+    // Membre et persos en même temps (un aller-retour de moins à chaque ouverture du site) ; les persos ne sont gardés
+    // que pour un membre validé.
+    const [{ data: m, error }, { data: p }] = await Promise.all([
+      supabase.from("membres").select("*").eq("id", s.user.id).single(),
+      supabase.from("personnages").select("*").eq("membre_id", s.user.id).order("est_principal", { ascending: false }).order("nom"),
+    ]);
     // Le mode daltonien enregistré sur le compte suit le membre d'un appareil à l'autre.
     if (m && "mode_daltonien" in m) appliquerModeDaltonien((m as Membre).mode_daltonien ?? null);
     if (m && "police" in m) appliquerPolice((m as Membre).police ?? null);
     if (error) setErreur("Impossible de charger ton profil : " + error.message);
     setMembre((m as Membre) ?? null);
     if (m?.valide) actualiserMonMetamob(m.id);
-    if (m?.valide) {
-      const { data: p } = await supabase
-        .from("personnages")
-        .select("*")
-        .eq("membre_id", s.user.id)
-        .order("est_principal", { ascending: false })
-        .order("nom");
-      setMesPersos((p as Personnage[]) ?? []);
-    }
+    setMesPersos(m?.valide ? ((p as Personnage[]) ?? []) : []);
   }, []);
 
   // Vérifie l'appartenance au serveur Discord. Le jeton Discord n'existe que juste après la connexion.

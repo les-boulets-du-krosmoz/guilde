@@ -17,6 +17,9 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 - Quêtes : les bandeaux d'information en haut des séries (quêtes tirées des données du jeu, filtre d'aide, « préviens un officier ») sont retirés.
 - Alignement : dans la série de l'autre camp, une croix rouge remplace la case de chaque quête et les cartes sont grisées. Plus d'« étape actuelle » ni de « Je cherche un groupe », et plus de « 0 / 100 terminées » : « Condition non respectée : être bontarien » (ou brâkmarien) s'affiche juste au-dessus de la liste. Les cartes s'ouvrent toujours, pour aider un membre de l'autre camp.
 - Quêtes : le bouton « Aide en masse » devient « Proposer son aide ».
+- Quêtes : sur les longues listes, deux boutons en bas de l'écran, « Étape en cours » (ou « Dernière étape » si la série est finie) et « Choix des quêtes » pour remonter, sans tout faire défiler.
+- Succès des donjons : au-delà de 1 000 succès cochés dans la guilde, les derniers cochés n'étaient plus relus et semblaient se décocher (depuis Emma Tom Pouce comme ailleurs). Ils sont tous relus. Même correction pour les « Je peux aider ».
+- Chargement : le site et la page Quêtes s'ouvrent plus vite (moins d'allers-retours avec le serveur à l'ouverture).
 - Quêtes liées : une quête de l'autre camp n'est plus barrée (barré se lisait « fait ») : la croix et le gris suffisent.
 - Quêtes sur téléphone : la flèche pour déplier une étape reste sur la ligne du nom.
 - Quêtes journalières : XP, kamas et objets gagnés, calculés au niveau du perso (formule du jeu, à confirmer en jeu).

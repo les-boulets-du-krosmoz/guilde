@@ -16,17 +16,23 @@ export function quetesDisponibles(dofus: Dofus, faites: Set<string>): Quete[] {
   return dofus.quetes.filter((q) => !faites.has(q.id) && parents(q).every((p) => faites.has(p)));
 }
 
-/** Toutes les quêtes à avoir terminées avant `id`, récursivement, toutes branches confondues. */
-export function ancetres(id: string, acc = new Set<string>()): Set<string> {
+/**
+ * Toutes les quêtes à avoir terminées avant `id`, récursivement, toutes branches confondues. Les données ne changent
+ * pas : chaque résultat est gardé (l'affichage d'une série en demandait des centaines, et décocher les recalculait
+ * pour toutes les quêtes du site). Résultat en lecture seule, partagé.
+ */
+const ANCETRES = new Map<string, ReadonlySet<string>>();
+export function ancetres(id: string): ReadonlySet<string> {
+  const connu = ANCETRES.get(id);
+  if (connu) return connu;
+  const res = new Set<string>();
+  ANCETRES.set(id, res); // posé avant de descendre : une boucle dans les données s'arrête ici au lieu de tourner sans fin
   const q = INDEX.get(id);
-  if (!q) return acc;
-  for (const p of parents(q)) {
-    if (!acc.has(p)) {
-      acc.add(p);
-      ancetres(p, acc);
-    }
+  if (q) for (const p of parents(q)) {
+    res.add(p);
+    for (const a of ancetres(p)) res.add(a);
   }
-  return acc;
+  return res;
 }
 
 /** Toutes les quêtes qui dépendent de `id`. */

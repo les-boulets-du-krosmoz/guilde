@@ -9,23 +9,48 @@ import { Chargement, Connexion, NonMembre } from "./pages/Acces";
 import { NotificationEnregistrement, NotificationFiche } from "./components/Enregistrement";
 
 // Chaque page est un morceau à part, téléchargé seulement quand on l'ouvre (puis gardé par le navigateur).
-const Donjons = lazy(() => import("./pages/Donjons").then((m) => ({ default: m.Donjons })));
-const Archimonstres = lazy(() => import("./pages/Archimonstres").then((m) => ({ default: m.Archimonstres })));
-const Songes = lazy(() => import("./pages/Songes").then((m) => ({ default: m.Songes })));
-const Brocante = lazy(() => import("./pages/Brocante").then((m) => ({ default: m.Brocante })));
-const Parametres = lazy(() => import("./pages/Parametres").then((m) => ({ default: m.Parametres })));
-const MesMetiers = lazy(() => import("./pages/MesMetiers").then((m) => ({ default: m.MesMetiers })));
-const Calendrier = lazy(() => import("./pages/Calendrier").then((m) => ({ default: m.Calendrier })));
-const Annonces = lazy(() => import("./pages/Annonces").then((m) => ({ default: m.Annonces })));
-const AvisRecherche = lazy(() => import("./pages/Avis").then((m) => ({ default: m.AvisRecherche })));
-const Metiers = lazy(() => import("./pages/Metiers").then((m) => ({ default: m.Metiers })));
-const MonCompte = lazy(() => import("./pages/MonCompte").then((m) => ({ default: m.MonCompte })));
-const Personnages = lazy(() => import("./pages/Personnages").then((m) => ({ default: m.Personnages })));
-const Profil = lazy(() => import("./pages/Profil").then((m) => ({ default: m.Profil })));
-const Progression = lazy(() => import("./pages/Progression").then((m) => ({ default: m.Progression })));
-const Quetes = lazy(() => import("./pages/Quetes").then((m) => ({ default: m.Quetes })));
-const Statistiques = lazy(() => import("./pages/Statistiques").then((m) => ({ default: m.Statistiques })));
-const TableauDeBord = lazy(() => import("./pages/TableauDeBord").then((m) => ({ default: m.TableauDeBord })));
+// Celui de la page demandée part dès l'ouverture du site, en même temps que la connexion, au lieu d'attendre après elle.
+const pages = {
+  Donjons: { chemins: ["/donjons"], charger: () => import("./pages/Donjons").then((m) => ({ default: m.Donjons })) },
+  Archimonstres: { chemins: ["/archimonstres"], charger: () => import("./pages/Archimonstres").then((m) => ({ default: m.Archimonstres })) },
+  Songes: { chemins: ["/songes"], charger: () => import("./pages/Songes").then((m) => ({ default: m.Songes })) },
+  Brocante: { chemins: ["/brocante"], charger: () => import("./pages/Brocante").then((m) => ({ default: m.Brocante })) },
+  Parametres: { chemins: ["/parametres"], charger: () => import("./pages/Parametres").then((m) => ({ default: m.Parametres })) },
+  MesMetiers: { chemins: ["/mes-metiers"], charger: () => import("./pages/MesMetiers").then((m) => ({ default: m.MesMetiers })) },
+  Calendrier: { chemins: ["/calendrier"], charger: () => import("./pages/Calendrier").then((m) => ({ default: m.Calendrier })) },
+  Annonces: { chemins: ["/groupes", "/annonces"], charger: () => import("./pages/Annonces").then((m) => ({ default: m.Annonces })) },
+  AvisRecherche: { chemins: ["/avis"], charger: () => import("./pages/Avis").then((m) => ({ default: m.AvisRecherche })) },
+  Metiers: { chemins: ["/metiers", "/ordres"], charger: () => import("./pages/Metiers").then((m) => ({ default: m.Metiers })) },
+  MonCompte: { chemins: ["/mon-compte"], charger: () => import("./pages/MonCompte").then((m) => ({ default: m.MonCompte })) },
+  Personnages: { chemins: ["/personnages"], charger: () => import("./pages/Personnages").then((m) => ({ default: m.Personnages })) },
+  Profil: { chemins: ["/perso/"], charger: () => import("./pages/Profil").then((m) => ({ default: m.Profil })) },
+  Progression: { chemins: ["/progression"], charger: () => import("./pages/Progression").then((m) => ({ default: m.Progression })) },
+  Quetes: { chemins: ["/quetes"], charger: () => import("./pages/Quetes").then((m) => ({ default: m.Quetes })) },
+  Statistiques: { chemins: ["/statistiques"], charger: () => import("./pages/Statistiques").then((m) => ({ default: m.Statistiques })) },
+  TableauDeBord: { chemins: ["/"], charger: () => import("./pages/TableauDeBord").then((m) => ({ default: m.TableauDeBord })) },
+};
+const pageDeLAdresse = (chemin: string) =>
+  Object.values(pages).find((p) => p.chemins.some((c) => (c === "/" ? chemin === "/" : chemin === c || chemin.startsWith(c.endsWith("/") ? c : c + "/"))));
+pageDeLAdresse(window.location.pathname)?.charger().catch(() => {}); // en cas d'échec, lazy réessaiera
+
+const Donjons = lazy(pages.Donjons.charger);
+const Archimonstres = lazy(pages.Archimonstres.charger);
+const Songes = lazy(pages.Songes.charger);
+const Brocante = lazy(pages.Brocante.charger);
+const Parametres = lazy(pages.Parametres.charger);
+const MesMetiers = lazy(pages.MesMetiers.charger);
+const Calendrier = lazy(pages.Calendrier.charger);
+const Annonces = lazy(pages.Annonces.charger);
+const AvisRecherche = lazy(pages.AvisRecherche.charger);
+const Metiers = lazy(pages.Metiers.charger);
+const MonCompte = lazy(pages.MonCompte.charger);
+const Personnages = lazy(pages.Personnages.charger);
+const Profil = lazy(pages.Profil.charger);
+const Progression = lazy(pages.Progression.charger);
+const Quetes = lazy(pages.Quetes.charger);
+const Statistiques = lazy(pages.Statistiques.charger);
+const TableauDeBord = lazy(pages.TableauDeBord.charger);
+
 
 export function App() {
   const { chargement, session, membre } = useSession();

@@ -71,6 +71,14 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   notification en bas d'écran, puis rechargement de l'état réel une fois les envois finis. Indicateur
   <EtatEnregistrement /> à côté des tableaux (à jour depuis, en cours, échec). Ne plus mettre une erreur
   d'enregistrement dans l'état `erreur` d'une page : elle remplace toute la page.
+- Lectures en base : Supabase renvoie 1 000 lignes au plus, sans erreur. Toute table qui peut dépasser (quêtes,
+  succès, avis, aides) se lit avec toutesLesLignes() (src/lib/donnees.ts) : première page avec le total, les autres en
+  parallèle, tri sur une clé unique. Bug trouvé ainsi : les succès cochés en dernier (au-delà de 1 000 lignes dans la
+  guilde) n'étaient plus relus, donc semblaient se décocher.
+- Temps de chargement (mesuré avec 150 ms de latence simulée par requête, page Quêtes : 1,26 s → 0,88 s) : session
+  (membre et persos) et données de la page lus en parallèle, morceau JS de la page demandée chargé dès l'ouverture
+  (App.tsx), ancêtres des quêtes gardés en cache (lib/quetes.ts). Reste incompressible : 2 allers-retours (session,
+  puis données de la page) et la région du projet Supabase.
 
 ## Déploiement
 - Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 à 028 passées en production le 9 décembre (vérification toute à « oui »). Reste : relancer la 028 juste après la fusion dans main (elle ne fait que monter les fiches), puis la vérification.

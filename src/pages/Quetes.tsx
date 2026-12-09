@@ -30,6 +30,7 @@ import { avecFiche, campDe, campDeLaSerie, demanderFiche, ordreDe, PREFIXE_ALIGN
 import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type SuccesDonjon } from "../lib/types";
 import { Chargement } from "./Acces";
+import { NavigationFlottante } from "../components/NavigationFlottante";
 
 type AuMemeStade = { perso: Personnage; dispo: boolean }[];
 
@@ -151,24 +152,25 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
   const charger = useCallback(async () => {
     try {
-      const { data, error } = await supabase.from("personnages").select("*").eq("id", persoId).single();
-      if (error || !data) throw new Error("Ce personnage n'existe pas ou plus.");
-      const p = data as Personnage;
-      const [m, quetes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
-        chargerMetiers(p.membre_id),
+      // Tout part en même temps : le perso n'est plus lu avant le reste (un aller-retour de moins). Ses métiers, qui
+      // demandent son membre, suivent sans retarder l'affichage.
+      const [{ data, error }, quetes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
+        supabase.from("personnages").select("*").eq("id", persoId).single(),
         chargerQuetes(prefixe),
         chargerGuilde(),
         chargerSouhaits(),
         chargerAides(prefixe),
         chargerSucces(),
       ]);
+      if (error || !data) throw new Error("Ce personnage n'existe pas ou plus.");
+      const p = data as Personnage;
+      chargerMetiers(p.membre_id).then(setMetiers).catch(() => {});
       setAides(inscriptions);
       setSucces(tousSucces);
       setAnnuaire({ persos: new Map(guilde.personnages.map((x) => [x.id, x])), membres: guilde.membres as Map<string, Membre> });
       setSouhaits(tousSouhaits.get(p.id) ?? new Set());
       const mesFaites = quetes.get(p.id) ?? new Set<string>();
       setPerso(p);
-      setMetiers(m);
       setFaites(mesFaites);
 
       // Qui d'autre en est à la même quête ? Seulement ceux qui ont commencé ce Dofus ou cherchent un groupe
@@ -432,8 +434,16 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     );
   }
 
+  // Étape vers laquelle renvoie le bouton flottant : celle en cours, ou la dernière si la série est finie.
+  const etapeCible = autreCamp ? undefined : dofus.quetes[etape] ?? dofus.quetes[dofus.quetes.length - 1];
+  const allerA = (id: string) => {
+    setOuvertes((o) => (o.has(id) ? o : new Set([...o, id])));
+    setTimeout(() => document.getElementById(`etape-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  };
+
   return (
     <main className="page">
+      <span id="haut-des-quetes" />
       <div className="entete">
         <div>
           <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
@@ -547,7 +557,10 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           Pas encore d'ordre : après la quête 20, coche l'apprentissage de l'ordre que tu rejoins, il s'ajoute à la fiche de {perso.nom || "ce personnage"}.
         </p>
       )}
-      <ol className="liste-quetes">
+      <NavigationFlottante
+        etape={etapeCible && { libelle: etape < dofus.quetes.length ? "Étape en cours" : "Dernière étape", aller: () => allerA(etapeCible.id) }}
+      />
+      <ol className="liste-quetes" id="liste-des-quetes">
         {dofus.quetes.map((q, i) => {
           // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est).
           if (filtreAide && !q.aide && i !== etape && !q.rangOrdre) return null; // apprentissages d'ordre toujours visibles
