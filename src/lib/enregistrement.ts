@@ -17,15 +17,19 @@ export type EtatEnregistrement = {
   enCours: number;
   /** Heure du dernier échec, tant qu'aucun enregistrement n'a réussi depuis. */
   echecLe: number | null;
-  /** Dernier chargement ou enregistrement réussi. */
-  aJourDepuis: number | null;
+  /**
+   * Dernière modification des cases affichées : date relue en base au chargement (dernière case cochée), puis heure de
+   * chaque enregistrement réussi. Pas l'heure du chargement : « à jour depuis 15 h 32 » disait seulement quand la page
+   * avait été ouverte.
+   */
+  modifieLe: number | null;
   /** Message de la notification d'échec, jusqu'à ce qu'on la ferme. */
   notification: string | null;
 };
 
 type Tache = { envoi: () => Promise<void>; siEchec?: () => Promise<void> | void };
 
-let etat: EtatEnregistrement = { enCours: 0, echecLe: null, aJourDepuis: null, notification: null };
+let etat: EtatEnregistrement = { enCours: 0, echecLe: null, modifieLe: null, notification: null };
 const abonnes = new Set<() => void>();
 const files = new Map<string, Tache[]>();
 const enVol = new Set<string>();
@@ -54,7 +58,7 @@ async function vider(cle: string) {
       const tache = file.shift()!;
       try {
         await tache.envoi();
-        maj({ echecLe: null, aJourDepuis: Date.now() });
+        maj({ echecLe: null, modifieLe: Date.now() });
       } catch (e) {
         echec = tache;
         file.length = 0;
@@ -82,9 +86,10 @@ export function attendreEnregistrements(): Promise<void> {
   return enVol.size === 0 ? Promise.resolve() : new Promise((r) => attentes.push(r));
 }
 
-/** Données chargées depuis le serveur : l'affichage est à jour. */
-export function marquerAJour() {
-  maj({ aJourDepuis: Date.now() });
+/** Données chargées : date de leur dernière modification en base (null si inconnue, rien n'est alors affiché). */
+export function indiquerDerniereModification(date: string | null | undefined) {
+  const t = date ? Date.parse(date) : NaN;
+  maj({ modifieLe: Number.isNaN(t) ? null : t, echecLe: null });
 }
 
 export function fermerNotification() {

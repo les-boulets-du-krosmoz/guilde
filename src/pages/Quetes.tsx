@@ -22,8 +22,8 @@ import { aDesQuetes, CATEGORIES, type Categorie } from "../data/series";
 import { clicSurCarte } from "../lib/clicCarte";
 import { ilYa } from "../lib/dates";
 import { EtatEnregistrement } from "../components/Enregistrement";
-import { enregistrer, marquerAJour } from "../lib/enregistrement";
-import { chargerAides, chargerFiches, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, enregistrerFiche, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
+import { enregistrer, indiquerDerniereModification } from "../lib/enregistrement";
+import { chargerAides, chargerFiches, chargerGuilde, chargerMetiers, chargerQuetes, chargerQuetesFaites, toutesLesQuetes, chargerSouhaits, chargerSucces, definirSucces, definirSuccesPlusieurs, enregistrerFiche, marquerQuete, prefixeDofus, proposerAide, retirerAide } from "../lib/donnees";
 import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis, regrouperPrerequis, serieQuiDonne, type Acquis, type EtatPrerequis } from "../lib/quetes";
 import { useSession } from "../lib/session";
 import { avecFiche, campDe, campDeLaSerie, demanderFiche, ordreDe, PREFIXE_ALIGNEMENT, serieDuCamp, SERIES_D_ORDRE, suitLaFiche } from "../lib/alignement";
@@ -154,9 +154,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     try {
       // Tout part en même temps : le perso n'est plus lu avant le reste (un aller-retour de moins). Ses métiers, qui
       // demandent son membre, suivent sans retarder l'affichage.
-      const [{ data, error }, quetes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
+      const [{ data, error }, lignes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
         supabase.from("personnages").select("*").eq("id", persoId).single(),
-        chargerQuetes(prefixe),
+        toutesLesQuetes(prefixe),
         chargerGuilde(),
         chargerSouhaits(),
         chargerAides(prefixe),
@@ -165,6 +165,18 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       if (error || !data) throw new Error("Ce personnage n'existe pas ou plus.");
       const p = data as Personnage;
       chargerMetiers(p.membre_id).then(setMetiers).catch(() => {});
+      const quetes = new Map<string, Set<string>>();
+      for (const l of lignes) {
+        if (!quetes.has(l.personnage_id)) quetes.set(l.personnage_id, new Set());
+        quetes.get(l.personnage_id)!.add(l.quete_id);
+      }
+      // Dernière modification affichée à côté du compteur : la case cochée le plus récemment dans cette série (lignes
+      // déjà limitées à son préfixe), ou le succès dans l'onglet Succès. Un décochage ne laisse pas de trace en base :
+      // il ne compte qu'à partir du moment où il est fait ici.
+      const dates = estSucces
+        ? tousSucces.filter((x) => x.personnage_id === p.id).map((x) => x.maj_le)
+        : lignes.filter((l) => l.personnage_id === p.id && l.termine_le).map((l) => l.termine_le);
+      indiquerDerniereModification(dates.sort().pop() ?? null);
       setAides(inscriptions);
       setSucces(tousSucces);
       setAnnuaire({ persos: new Map(guilde.personnages.map((x) => [x.id, x])), membres: guilde.membres as Map<string, Membre> });
@@ -188,12 +200,11 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         parEtape.get(q.id)!.push({ perso: x, dispo: estDispo(guilde.membres.get(x.membre_id) as Membre | undefined, x.id) });
       }
       setPositions(parEtape);
-      marquerAJour();
     } catch (e) {
       setErreur((e as Error).message);
     }
     // La série brute, pas celle avec l'ordre : choisir son ordre en cochant ne doit pas tout recharger.
-  }, [persoId, dofusBrut, campSerie, prefixe]);
+  }, [persoId, dofusBrut, campSerie, prefixe, estSucces]);
 
   useEffect(() => {
     charger();
@@ -323,16 +334,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (fiche) setPerso({ ...perso, ...fiche });
     const pid = persoId;
     enregistrer(`quetes|${pid}`, async () => {
-      if (fiche) await enregistrerFiche(pid, fiche);
+      // Fiche, cases ajoutées et cases retirées partent ensemble (un seul aller-retour au lieu de trois).
       // Les quêtes qui suivent la fiche sont aussi enregistrées : leur date sert à l'activité du tableau de bord.
-      if (ajouts.length) {
-        const { error } = await supabase.from("quetes_terminees").upsert(ajouts.map((q) => ({ personnage_id: pid, quete_id: q })));
-        if (error) throw error;
-      }
-      if (retraits.length) {
-        const { error } = await supabase.from("quetes_terminees").delete().eq("personnage_id", pid).in("quete_id", retraits);
-        if (error) throw error;
-      }
+      const envois: PromiseLike<{ error: unknown }>[] = [];
+      if (ajouts.length) envois.push(supabase.from("quetes_terminees").upsert(ajouts.map((q) => ({ personnage_id: pid, quete_id: q }))));
+      if (retraits.length) envois.push(supabase.from("quetes_terminees").delete().eq("personnage_id", pid).in("quete_id", retraits));
+      const [, ...reponses] = await Promise.all([fiche ? enregistrerFiche(pid, fiche) : Promise.resolve(), ...envois]);
+      for (const r of reponses) if (r.error) throw r.error;
       if (fiche) void rafraichir();
     }, async () => {
       const f = (await chargerFiches(pid)).get(pid);
@@ -588,7 +596,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
             )}
             <li
               id={`etape-${q.id}`}
-              className={`quete ${fait ? "quete--faite" : ""} ${actuelle ? "quete--actuelle" : ""} ${aDuDetail ? "quete--cliquable" : ""} ${independante ? "quete--independante" : ""} ${groupe ? "quete--libre" : ""} ${bloquee ? "quete--bloquee" : ""}`}
+              className={`quete ${fait ? "quete--faite" : ""} ${actuelle ? "quete--actuelle" : ""} ${aDuDetail ? "quete--cliquable" : ""} ${independante ? "quete--independante" : ""} ${groupe ? "quete--libre" : ""} ${bloquee ? "quete--bloquee" : ""} ${dofus.unite === "boss" ? "quete--boss" : ""}`}
               onClick={(e) => aDuDetail && clicSurCarte(e, () => basculerOuverture(q.id))}
             >
               {/* La case valide l'étape ; le reste de la carte l'ouvre ou la replie. */}

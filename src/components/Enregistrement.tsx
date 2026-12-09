@@ -2,10 +2,18 @@ import { fermerNotification, useEtatEnregistrement } from "../lib/enregistrement
 import { changements, fermerNotificationFiche, useNotificationFiche } from "../lib/notificationFiche";
 
 const heure = (t: number) => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const jour = (t: number) => new Date(t).toDateString();
+/** « à l'instant », « à 15:32 », « hier à 15:32 » ou « le 3 déc. ». */
+function quand(t: number): string {
+  if (Date.now() - t < 60_000) return "à l'instant";
+  if (jour(t) === jour(Date.now())) return `à ${heure(t)}`;
+  if (jour(t) === jour(Date.now() - 86_400_000)) return `hier à ${heure(t)}`;
+  return `le ${new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+}
 
-/** À côté d'un tableau de cases : l'affichage est-il à jour, et depuis quand ? */
+/** À côté d'un tableau de cases : envoi en cours, échec, ou date de la dernière modification (comme les métiers). */
 export function EtatEnregistrement() {
-  const { enCours, echecLe, aJourDepuis } = useEtatEnregistrement();
+  const { enCours, echecLe, modifieLe } = useEtatEnregistrement();
   if (enCours > 0) return <span className="enregistrement enregistrement--encours" aria-live="polite">⟳ Enregistrement…</span>;
   if (echecLe) {
     return (
@@ -14,10 +22,10 @@ export function EtatEnregistrement() {
       </span>
     );
   }
-  if (!aJourDepuis) return null;
+  if (!modifieLe) return null;
   return (
-    <span className="enregistrement enregistrement--ok" aria-live="polite" title="Tout ce qui est affiché est enregistré.">
-      ✓ À jour depuis {heure(aJourDepuis)}
+    <span className="enregistrement enregistrement--ok" aria-live="polite" title="Dernière modification enregistrée. Tout ce qui est affiché est enregistré.">
+      ✓ Modifié {quand(modifieLe)}
     </span>
   );
 }

@@ -1,8 +1,8 @@
 import type { Alignement } from "../lib/types";
 
-// À vérifier en jeu : liste des 19 classes de Dofus 3.
+// Les 20 classes de Dofus 3 (Bellaphone : 20e classe, arrivée avec la mise à jour 3.8 du 8 décembre 2026).
 export const CLASSES = [
-  "Cra", "Ecaflip", "Eliotrope", "Eniripsa", "Enutrof", "Feca", "Forgelance", "Huppermage", "Iop",
+  "Bellaphone", "Cra", "Ecaflip", "Eliotrope", "Eniripsa", "Enutrof", "Feca", "Forgelance", "Huppermage", "Iop",
   "Osamodas", "Ouginak", "Pandawa", "Roublard", "Sacrieur", "Sadida", "Sram", "Steamer", "Xélor", "Zobal",
 ];
 

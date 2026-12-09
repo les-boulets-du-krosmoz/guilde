@@ -20,6 +20,11 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 - Quêtes : sur les longues listes, deux boutons en bas de l'écran, « Étape en cours » (ou « Dernière étape » si la série est finie) et « Choix des quêtes » pour remonter, sans tout faire défiler.
 - Succès des donjons : au-delà de 1 000 succès cochés dans la guilde, les derniers cochés n'étaient plus relus et semblaient se décocher (depuis Emma Tom Pouce comme ailleurs). Ils sont tous relus. Même correction pour les « Je peux aider ».
 - Chargement : le site et la page Quêtes s'ouvrent plus vite (moins d'allers-retours avec le serveur à l'ouverture).
+- Quêtes et succès : « À jour depuis 15:32 », qui donnait l'heure d'ouverture de la page, devient « Modifié hier à 18:42 » : la dernière case cochée, puis l'heure de chaque enregistrement (comme la date des métiers).
+- Alignement : cocher une quête enregistre la fiche et les cases en même temps, donc plus vite.
+- Persos : nouvelle classe Bellaphone (arrivée en jeu avec la mise à jour 3.8).
+- Tour du monde et Emma Tom Pouce sur mobile : la case est alignée sur l'icône et le nom, le nom passe sur deux lignes au lieu d'être coupé, et le donjon et le niveau ont leur propre ligne sur toute la largeur de la carte. Une étiquette ne se coupe plus en deux.
+- Quêtes liées : le niveau est aligné sur le nom de la quête.
 - Quêtes liées : une quête de l'autre camp n'est plus barrée (barré se lisait « fait ») : la croix et le gris suffisent.
 - Quêtes sur téléphone : la flèche pour déplier une étape reste sur la ligne du nom.
 - Quêtes journalières : XP, kamas et objets gagnés, calculés au niveau du perso (formule du jeu, à confirmer en jeu).

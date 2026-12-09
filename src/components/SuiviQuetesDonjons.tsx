@@ -5,7 +5,7 @@ import { GUIDES_BOSS } from "../data/guidesBoss";
 import { IconeDonjon } from "./IconeDonjon";
 import { ouEstLaQuete } from "../data/series";
 import { EtatEnregistrement } from "./Enregistrement";
-import { enregistrer, marquerAJour } from "../lib/enregistrement";
+import { enregistrer, indiquerDerniereModification } from "../lib/enregistrement";
 import { chargerEnCoursGuilde, chargerGuilde, chargerQuetesFaites, chargerTerminesParmi, enregistrerFiche, marquerEnCours, marquerQuete } from "../lib/donnees";
 import { avecFiche, demanderFiche, suitLaFiche, type Fiche } from "../lib/alignement";
 import { useSession } from "../lib/session";
@@ -60,7 +60,8 @@ export function SuiviQuetesDonjons() {
   }, []);
   useEffect(() => {
     if (!persoId) return;
-    chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then((f) => { setFaites(f); marquerAJour(); }).catch(() => setErreur("Impossible de charger vos quêtes."));
+    // Pas de date de dernière modification ici (seulement les cases) : l'indicateur attend le prochain enregistrement.
+    chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then((f) => { setFaites(f); indiquerDerniereModification(null); }).catch(() => setErreur("Impossible de charger vos quêtes."));
   }, [persoId]);
 
   // Les quêtes d'un autre camp sont barrées et ne comptent pas (même règle que l'onglet Succès).

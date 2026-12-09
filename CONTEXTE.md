@@ -69,7 +69,8 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   par enregistrer() (src/lib/enregistrement.ts). Affichage immédiat, une requête à la fois par case ; mode « dernier »
   (la requête envoie l'état complet, le dernier clic gagne) ou « file » (changements groupés, dans l'ordre). Échec :
   notification en bas d'écran, puis rechargement de l'état réel une fois les envois finis. Indicateur
-  <EtatEnregistrement /> à côté des tableaux (à jour depuis, en cours, échec). Ne plus mettre une erreur
+  <EtatEnregistrement /> à côté des tableaux (en cours, échec, « Modifié … » : date de la dernière case cochée relue en base
+  au chargement via indiquerDerniereModification(), puis heure de chaque enregistrement ; plus l'heure d'ouverture). Ne plus mettre une erreur
   d'enregistrement dans l'état `erreur` d'une page : elle remplace toute la page.
 - Lectures en base : Supabase renvoie 1 000 lignes au plus, sans erreur. Toute table qui peut dépasser (quêtes,
   succès, avis, aides) se lit avec toutesLesLignes() (src/lib/donnees.ts) : première page avec le total, les autres en
