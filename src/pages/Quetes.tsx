@@ -28,7 +28,7 @@ import { ancetres, avancement, cocher, decocher, etapeActuelle, evaluerPrerequis
 import { useSession } from "../lib/session";
 import { avecFiche, campDe, campDeLaSerie, demanderFiche, ordreDe, PREFIXE_ALIGNEMENT, serieDuCamp, SERIES_D_ORDRE, suitLaFiche } from "../lib/alignement";
 import { supabase } from "../lib/supabase";
-import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type SuccesDonjon } from "../lib/types";
+import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type QueteTerminee, type SuccesDonjon } from "../lib/types";
 import { Chargement } from "./Acces";
 import { NavigationFlottante } from "../components/NavigationFlottante";
 
@@ -100,11 +100,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   // Alignement : par défaut, seulement les quêtes où l'aide d'un membre est utile (les chaînes font 100 quêtes).
   const [seulementAide, setSeulementAide] = useState(true);
   // Quêtes liées aux donjons des étapes : celles déjà faites par le personnage.
+  // Remplies avec toutes les quêtes du perso, au chargement (plus de requête à part).
   const [liees, setLiees] = useState<Set<string>>(new Set());
-  useEffect(() => {
-    if (!persoId) return;
-    chargerQuetesFaites(persoId, TOUS_IDS_LIEES).then(setLiees).catch(() => {});
-  }, [persoId]);
   function basculerLiee(queteId: string, faite: boolean) {
     if (!persoId) return;
     // Quête d'alignement ou d'ordre liée à un donjon : la fiche du perso suit, comme dans la série du camp.
@@ -120,95 +117,119 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       if (fiche) await enregistrerFiche(pid, fiche);
       await marquerQuete(pid, queteId, faite);
       if (fiche) void rafraichir();
-    }, () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
+    }, () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees).catch(() => {}));
   }
   // Succès de donjon visés ou faits par toute la guilde.
   const [succes, setSucces] = useState<SuccesDonjon[]>([]);
   const [erreur, setErreur] = useState<string | null>(null);
   // Étapes repliées par défaut : seule l'étape en cours est dépliée.
   const [ouvertes, setOuvertes] = useState<Set<string>>(new Set());
-  // Séries du site demandées en prérequis (succès ou Dofus à avoir) et quêtes que le perso y a cochées :
-  // une série terminée vaut son succès et son Dofus, affichés en vert.
-  const seriesPrerequises = useMemo(() => {
-    const vues = new Set<Dofus>();
-    for (const q of dofus.quetes) for (const p of q.prerequis) {
-      if (p.type !== "succes" && p.type !== "objet") continue;
-      const s = serieQuiDonne(p.type, p.nom, DOFUS);
-      if (s && s.id !== dofus.id) vues.add(s);
-    }
-    return [...vues];
-  }, [dofus]);
-  const [faitesAilleurs, setFaitesAilleurs] = useState<Set<string>>(new Set());
-  useEffect(() => {
-    if (!persoId || !seriesPrerequises.length) { setFaitesAilleurs(new Set()); return; }
-    chargerQuetesFaites(persoId, seriesPrerequises.flatMap((s) => s.quetes.map((q) => q.id))).then(setFaitesAilleurs).catch(() => {});
-  }, [persoId, seriesPrerequises]);
+  // Séries du site demandées en prérequis (succès ou Dofus à avoir) : une série terminée vaut son succès et son Dofus,
+  // affichés en vert. `faites` contient les quêtes du perso de toutes les séries.
   const acquis: Acquis = (genre, nom) => {
     const s = serieQuiDonne(genre, nom, DOFUS);
     if (!s || s.id === dofus.id) return undefined;
-    const [faites, total] = avancement(s, faitesAilleurs);
-    return total > 0 && faites === total ? true : undefined;
+    const [fait, total] = avancement(s, faites);
+    return total > 0 && fait === total ? true : undefined;
   };
 
-  const charger = useCallback(async () => {
+  // Chargement en deux temps. Changer de série ne relisait tout (perso, guilde, succès…) que pour retrouver ses cases :
+  // la liste s'affichait décochée, puis se cochait toute seule environ 2 s plus tard.
+  // 1. Une fois par perso : le perso, ses quêtes de TOUTES les séries, la guilde, les souhaits et les succès. Les
+  //    cases et le compteur de n'importe quelle série sont donc justes dès qu'on l'ouvre.
+  // 2. À chaque série : les quêtes de la guilde dans cette série (qui en est où) et les « Je peux aider ». Ils
+  //    complètent l'affichage sans retarder les cases ; une série déjà vue est gardée.
+  type Base = { guilde: Awaited<ReturnType<typeof chargerGuilde>>; souhaits: Map<string, Set<string>>; lignes: (QueteTerminee & { termine_le: string })[] };
+  const [base, setBase] = useState<Base | null>(null);
+  const chargerBase = useCallback(async () => {
     try {
-      // Tout part en même temps : le perso n'est plus lu avant le reste (un aller-retour de moins). Ses métiers, qui
-      // demandent son membre, suivent sans retarder l'affichage.
-      const [{ data, error }, lignes, guilde, tousSouhaits, inscriptions, tousSucces] = await Promise.all([
+      // Tout part en même temps. Les métiers, qui demandent le membre du perso, suivent sans retarder l'affichage.
+      const [{ data, error }, lignes, guilde, tousSouhaits, tousSucces] = await Promise.all([
         supabase.from("personnages").select("*").eq("id", persoId).single(),
-        toutesLesQuetes(prefixe),
+        toutesLesQuetes(undefined, persoId),
         chargerGuilde(),
         chargerSouhaits(),
-        chargerAides(prefixe),
         chargerSucces(),
       ]);
       if (error || !data) throw new Error("Ce personnage n'existe pas ou plus.");
       const p = data as Personnage;
       chargerMetiers(p.membre_id).then(setMetiers).catch(() => {});
-      const quetes = new Map<string, Set<string>>();
-      for (const l of lignes) {
-        if (!quetes.has(l.personnage_id)) quetes.set(l.personnage_id, new Set());
-        quetes.get(l.personnage_id)!.add(l.quete_id);
-      }
-      // Dernière modification affichée à côté du compteur : la case cochée le plus récemment dans cette série (lignes
-      // déjà limitées à son préfixe), ou le succès dans l'onglet Succès. Un décochage ne laisse pas de trace en base :
-      // il ne compte qu'à partir du moment où il est fait ici.
-      const dates = estSucces
-        ? tousSucces.filter((x) => x.personnage_id === p.id).map((x) => x.maj_le)
-        : lignes.filter((l) => l.personnage_id === p.id && l.termine_le).map((l) => l.termine_le);
-      indiquerDerniereModification(dates.sort().pop() ?? null);
-      setAides(inscriptions);
+      const mesFaites = new Set(lignes.map((l) => l.quete_id));
       setSucces(tousSucces);
       setAnnuaire({ persos: new Map(guilde.personnages.map((x) => [x.id, x])), membres: guilde.membres as Map<string, Membre> });
       setSouhaits(tousSouhaits.get(p.id) ?? new Set());
-      const mesFaites = quetes.get(p.id) ?? new Set<string>();
       setPerso(p);
       setFaites(mesFaites);
-
-      // Qui d'autre en est à la même quête ? Seulement ceux qui ont commencé ce Dofus ou cherchent un groupe
-      // pour le commencer : sinon, à la première quête, toute la guilde s'afficherait.
-      const concerne = (id: string) => quetes.has(id) || (tousSouhaits.get(id)?.has(dofusBrut.id) ?? false);
-      const parEtape = new Map<string, AuMemeStade>();
-      for (const x of guilde.personnages) {
-        if (x.id === p.id || !concerne(x.id)) continue;
-        // Série d'un camp : seulement les persos de ce camp, chacun avec les apprentissages de son ordre.
-        if (campSerie && campDe(x) !== campSerie) continue;
-        const serieX = campSerie ? serieDuCamp(dofusBrut, ordreDe(x)) : dofusBrut;
-        const q = serieX.quetes[etapeActuelle(serieX, quetes.get(x.id) ?? new Set())];
-        if (!q) continue; // série terminée
-        if (!parEtape.has(q.id)) parEtape.set(q.id, []);
-        parEtape.get(q.id)!.push({ perso: x, dispo: estDispo(guilde.membres.get(x.membre_id) as Membre | undefined, x.id) });
-      }
-      setPositions(parEtape);
+      setLiees(new Set(TOUS_IDS_LIEES.filter((id) => mesFaites.has(id))));
+      setBase({ guilde, souhaits: tousSouhaits, lignes });
     } catch (e) {
       setErreur((e as Error).message);
     }
-    // La série brute, pas celle avec l'ordre : choisir son ordre en cochant ne doit pas tout recharger.
-  }, [persoId, dofusBrut, campSerie, prefixe, estSucces]);
-
+  }, [persoId]);
   useEffect(() => {
-    charger();
-  }, [charger]);
+    chargerBase();
+  }, [chargerBase]);
+
+  // Dernière modification affichée à côté du compteur : la case cochée le plus récemment dans cette série, ou le
+  // succès dans l'onglet Succès. Un décochage ne laisse pas de trace en base : il ne compte qu'une fois fait ici.
+  useEffect(() => {
+    if (!base || !perso) return;
+    const ids = new Set(dofus.quetes.map((q) => q.id));
+    const dates = estSucces
+      ? succes.filter((x) => x.personnage_id === perso.id).map((x) => x.maj_le)
+      : base.lignes.filter((l) => l.termine_le && ids.has(l.quete_id)).map((l) => l.termine_le);
+    indiquerDerniereModification(dates.sort().pop() ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base, dofusBrut.id, estSucces]);
+
+  // Quêtes de la guilde et aides, par préfixe de série, gardées pour un retour sur une série déjà vue.
+  const [parSerie, setParSerie] = useState<Map<string, { quetes: Map<string, Set<string>>; aides: AideEtape[] }>>(new Map());
+  const chargerSerie = useCallback(async (forcer = false) => {
+    const cle = prefixe ?? "";
+    if (!forcer && parSerie.has(cle)) return;
+    try {
+      const [quetes, inscriptions] = await Promise.all([chargerQuetes(prefixe), chargerAides(prefixe)]);
+      setParSerie((m) => new Map(m).set(cle, { quetes, aides: inscriptions }));
+    } catch {
+      // Sans ces données, la série s'affiche quand même (sans « au même stade » ni aides).
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefixe]);
+  useEffect(() => {
+    chargerSerie();
+  }, [chargerSerie]);
+  const donneesSerie = parSerie.get(prefixe ?? "");
+  useEffect(() => {
+    setAides(donneesSerie?.aides ?? []);
+  }, [donneesSerie]);
+  /** Change les aides de la série affichée (et celles gardées pour y revenir). */
+  const majAides = (f: (a: AideEtape[]) => AideEtape[]) => setParSerie((m) => {
+    const cle = prefixe ?? "";
+    const d = m.get(cle);
+    return d ? new Map(m).set(cle, { ...d, aides: f(d.aides) }) : m;
+  });
+
+  // Qui d'autre en est à la même quête ? Seulement ceux qui ont commencé cette série ou cherchent un groupe pour la
+  // commencer : sinon, à la première quête, toute la guilde s'afficherait.
+  useEffect(() => {
+    if (!base || !donneesSerie) { setPositions(new Map()); return; }
+    const { guilde, souhaits: tousSouhaits } = base;
+    const quetes = donneesSerie.quetes;
+    const concerne = (id: string) => quetes.has(id) || (tousSouhaits.get(id)?.has(dofusBrut.id) ?? false);
+    const parEtape = new Map<string, AuMemeStade>();
+    for (const x of guilde.personnages) {
+      if (x.id === persoId || !concerne(x.id)) continue;
+      // Série d'un camp : seulement les persos de ce camp, chacun avec les apprentissages de son ordre.
+      if (campSerie && campDe(x) !== campSerie) continue;
+      const serieX = campSerie ? serieDuCamp(dofusBrut, ordreDe(x)) : dofusBrut;
+      const q = serieX.quetes[etapeActuelle(serieX, quetes.get(x.id) ?? new Set())];
+      if (!q) continue; // série terminée
+      if (!parEtape.has(q.id)) parEtape.set(q.id, []);
+      parEtape.get(q.id)!.push({ perso: x, dispo: estDispo(guilde.membres.get(x.membre_id) as Membre | undefined, x.id) });
+    }
+    setPositions(parEtape);
+    // La série brute, pas celle avec l'ordre : choisir son ordre en cochant ne recalcule pas tout.
+  }, [base, donneesSerie, dofusBrut, campSerie, persoId]);
 
   // Quand l'étape en cours change (chargement, quête cochée, autre Dofus), on la déplie.
   // Pas avant le chargement : sans quêtes cochées, la première étape s'ouvrait aussi.
@@ -272,7 +293,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (!saisieAide || !perso) return;
     try {
       await proposerAide(perso.id, saisieAide.queteId, saisieAide.note);
-      setAides(await chargerAides(prefixe));
+      { const a = await chargerAides(prefixe); majAides(() => a); }
       setSaisieAide(null);
     } catch (e) {
       setErreur((e as Error).message);
@@ -312,7 +333,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     if (!perso) return;
     try {
       await retirerAide(perso.id, queteId);
-      setAides((a) => a.filter((x) => !(x.personnage_id === perso.id && x.quete_id === queteId)));
+      majAides((a) => a.filter((x) => !(x.personnage_id === perso.id && x.quete_id === queteId)));
     } catch (e) {
       setErreur((e as Error).message);
     }
@@ -345,7 +366,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     }, async () => {
       const f = (await chargerFiches(pid)).get(pid);
       if (f) setPerso((p) => (p ? { ...p, ...f } : p));
-      setFaites((await chargerQuetes(prefixe)).get(pid) ?? new Set());
+      setFaites((await chargerQuetes(undefined, pid)).get(pid) ?? new Set());
     }, "file");
   }
 
@@ -518,7 +539,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           aides={aides}
           onAnnuler={() => setAideMasse(false)}
           onFini={async () => {
-            setAides(await chargerAides(prefixe));
+            { const a = await chargerAides(prefixe); majAides(() => a); }
             setAideMasse(false);
           }}
         />

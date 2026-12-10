@@ -80,6 +80,10 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   (membre et persos) et données de la page lus en parallèle, morceau JS de la page demandée chargé dès l'ouverture
   (App.tsx), ancêtres des quêtes gardés en cache (lib/quetes.ts). Reste incompressible : 2 allers-retours (session,
   puis données de la page) et la région du projet Supabase.
+- Page Quêtes, chargement en deux temps : une fois par perso (perso, ses quêtes de toutes les séries, guilde,
+  souhaits, succès) ; par série (quêtes de la guilde pour « au même stade », aides), gardé en mémoire par préfixe.
+  Les cases, le compteur, les quêtes liées et les prérequis d'autres séries viennent tous des quêtes du perso :
+  changer de série ne fait plus attendre le serveur.
 
 ## Déploiement
 - Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 à 028 passées en production le 9 décembre (vérification toute à « oui »). Reste : relancer la 028 juste après la fusion dans main (elle ne fait que monter les fiches), puis la vérification.
