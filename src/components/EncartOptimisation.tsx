@@ -4,6 +4,7 @@ import type { Dofus } from "../data/dofus";
 import type { Optimisation } from "../data/optimisationGlaces";
 import { CATEGORIES } from "../data/series";
 import { chargerQuetesEnCours, chargerQuetesFaites, marquerEnCours, marquerQuete } from "../lib/donnees";
+import { enregistrer } from "../lib/enregistrement";
 
 const norme = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // Où se trouve chaque quête du site, par son nom (pour faire des liens depuis le texte du parcours).
@@ -70,22 +71,25 @@ export function ParcoursOptimise({ opti, dofus, faites, persoId, modifiable, onB
   const courante = page ?? pageInitiale;
 
   const fixerEnCours = (id: string, oui: boolean) => setEnCours((s) => { const n = new Set(s); if (oui) n.add(id); else n.delete(id); return n; });
-  async function suivant(ou: { serie: string; id: string }) {
+  // Affichage immédiat ; la requête envoie l'état complet de la quête, le dernier clic gagne.
+  // Une quête de la série affichée est cochée par la liste (avec ses étapes précédentes), qui l'enregistre elle-même.
+  function suivant(ou: { serie: string; id: string }) {
     if (!modifiable) return;
-    const avant = etat(ou);
-    const apres = SUIVANT[avant];
-    try {
-      if (apres === "encours") {
-        fixerEnCours(ou.id, true); await marquerEnCours(persoId, ou.id, true);
-      } else if (apres === "faite") {
-        fixerEnCours(ou.id, false); await marquerEnCours(persoId, ou.id, false).catch(() => {});
-        if (ou.serie === dofus.id) onBasculerSerie(ou.id);
-        else { setAutres((a) => new Set([...a, ou.id])); await marquerQuete(persoId, ou.id, true); }
-      } else {
-        if (ou.serie === dofus.id) onBasculerSerie(ou.id);
-        else { setAutres((a) => { const n = new Set(a); n.delete(ou.id); return n; }); await marquerQuete(persoId, ou.id, false); }
-      }
-    } catch { /* l'état sera relu à la prochaine ouverture */ }
+    const apres = SUIVANT[etat(ou)];
+    const memeSerie = ou.serie === dofus.id;
+    fixerEnCours(ou.id, apres === "encours");
+    if (apres !== "encours") {
+      if (memeSerie) onBasculerSerie(ou.id);
+      else setAutres((a) => { const n = new Set(a); if (apres === "faite") n.add(ou.id); else n.delete(ou.id); return n; });
+    }
+    const pid = persoId;
+    enregistrer(`quete|${pid}|${ou.id}`, async () => {
+      await marquerEnCours(pid, ou.id, apres === "encours");
+      if (!memeSerie) await marquerQuete(pid, ou.id, apres === "faite");
+    }, async () => {
+      setAutres(await chargerQuetesFaites(pid, idsAutres));
+      setEnCours(await chargerQuetesEnCours(pid, tousIds));
+    });
   }
 
   const texte = (t: string) =>

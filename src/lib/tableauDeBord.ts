@@ -176,7 +176,8 @@ export function calculerBilan(
   const nomPerso = new Map(personnages.map((p) => [p.id, p.nom]));
   // Cocher une quête coche aussi les précédentes : on ne garde que la plus récente par personnage et par Dofus.
   const vus = new Set<string>();
-  const activiteQuetes = [...quetes]
+  // Les quêtes d'alignement déduites de la fiche n'ont pas de date : elles ne font pas partie de l'activité.
+  const activiteQuetes = quetes.filter((q) => q.termine_le)
     .sort((a, b) => b.termine_le.localeCompare(a.termine_le) || b.quete_id.localeCompare(a.quete_id, undefined, { numeric: true }))
     .filter((q) => {
       const cle = q.personnage_id + ":" + q.quete_id.split("-")[0];

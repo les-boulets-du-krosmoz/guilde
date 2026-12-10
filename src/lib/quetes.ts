@@ -16,17 +16,23 @@ export function quetesDisponibles(dofus: Dofus, faites: Set<string>): Quete[] {
   return dofus.quetes.filter((q) => !faites.has(q.id) && parents(q).every((p) => faites.has(p)));
 }
 
-/** Toutes les quêtes à avoir terminées avant `id`, récursivement, toutes branches confondues. */
-export function ancetres(id: string, acc = new Set<string>()): Set<string> {
+/**
+ * Toutes les quêtes à avoir terminées avant `id`, récursivement, toutes branches confondues. Les données ne changent
+ * pas : chaque résultat est gardé (l'affichage d'une série en demandait des centaines, et décocher les recalculait
+ * pour toutes les quêtes du site). Résultat en lecture seule, partagé.
+ */
+const ANCETRES = new Map<string, ReadonlySet<string>>();
+export function ancetres(id: string): ReadonlySet<string> {
+  const connu = ANCETRES.get(id);
+  if (connu) return connu;
+  const res = new Set<string>();
+  ANCETRES.set(id, res); // posé avant de descendre : une boucle dans les données s'arrête ici au lieu de tourner sans fin
   const q = INDEX.get(id);
-  if (!q) return acc;
-  for (const p of parents(q)) {
-    if (!acc.has(p)) {
-      acc.add(p);
-      ancetres(p, acc);
-    }
+  if (q) for (const p of parents(q)) {
+    res.add(p);
+    for (const a of ancetres(p)) res.add(a);
   }
-  return acc;
+  return res;
 }
 
 /** Toutes les quêtes qui dépendent de `id`. */
@@ -72,12 +78,53 @@ export type EtatPrerequis = {
   detail: string;
   /** Lien vers la page métier : seulement si quelqu'un d'autre peut aider. */
   lien?: string;
+  /** Combat tactique de la dernière quête du succès demandé : étiquette « Tactique solo » avec sa fiche. */
+  tactique?: { adversaire: string; quete: string };
+  /** Succès ou objets à avoir, regroupés sur une ligne : chacun en vert si le perso l'a déjà. */
+  groupe?: "succes" | "objet";
+  elements?: { texte: string; ok: boolean }[];
 };
+
+/** Ce que le site sait de ce que le perso a obtenu (succès ou objet) : undefined = le site ne le suit pas. */
+export type Acquis = (genre: "succes" | "objet", nom: string) => boolean | undefined;
+
+const norme = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Succès du jeu nommés autrement que la série du site (le site garde l'ancien nom du succès de l'Ocre), et sous-succès
+// d'une série : obtenus à coup sûr quand la série est terminée (« D'Incarnam à Astrub » les demande).
+const ALIAS_SUCCES: Record<string, string> = {
+  [norme("Ocre d'ambre")]: "ocre",
+  [norme("En route pour l'aventure")]: "argente",
+  [norme("Un citoyen modèle")]: "argente",
+};
+
+/** Série du site qui donne ce succès (son succès du jeu) ou cet objet (« Dofus Émeraude » : la série Émeraude). */
+export function serieQuiDonne(genre: "succes" | "objet", nom: string, series: Dofus[]): Dofus | undefined {
+  const n = norme(nom);
+  if (genre === "objet") return series.find((d) => norme(`Dofus ${d.nom}`) === n);
+  return series.find((d) => d.succes && norme(d.succes) === n) ?? series.find((d) => d.id === ALIAS_SUCCES[n]);
+}
+
+/** Regroupe sur une ligne les succès (sans combat tactique) et les objets qui se suivent. */
+export function regrouperPrerequis(etats: EtatPrerequis[]): EtatPrerequis[] {
+  const sortie: EtatPrerequis[] = [];
+  for (const e of etats) {
+    const prec = sortie[sortie.length - 1];
+    if (e.groupe && prec?.groupe === e.groupe && !e.tactique && !prec.tactique) {
+      prec.elements!.push(...e.elements!);
+      prec.etat = prec.elements!.every((x) => x.ok) ? "ok" : "info";
+      if (e.detail && !prec.detail) prec.detail = e.detail;
+    } else {
+      sortie.push(e.groupe && !e.tactique ? { ...e, texte: e.groupe === "succes" ? "Succès" : "Posséder", elements: [...e.elements!] } : e);
+    }
+  }
+  return sortie;
+}
 
 export function evaluerPrerequis(
   p: Prerequis,
   perso: Personnage,
   metiers: MetierMembre[],
+  acquis: Acquis = () => undefined,
 ): EtatPrerequis | null {
   const aConfirmer = p.verifie ? "" : "à confirmer";
   switch (p.type) {
@@ -86,7 +133,7 @@ export function evaluerPrerequis(
       return { etat: "info", texte: `Quête « ${p.libelle ?? p.queteId.replace("externe:", "")} »`, detail: aConfirmer };
     case "niveau": {
       const ok = perso.niveau >= p.niveau;
-      return { etat: ok ? "ok" : "manque", texte: `Niveau ${p.niveau}`, detail: ok ? "" : `actuellement ${perso.niveau}` };
+      return { etat: ok ? "ok" : "manque", texte: `Niveau ${p.niveau}`, detail: ok ? "" : perso.niveau ? `actuellement ${perso.niveau}` : "niveau non renseigné" };
     }
     case "metier": {
       const candidats = p.metier === "au_choix" ? metiers : metiers.filter((m) => m.metier === p.metier);
@@ -103,8 +150,17 @@ export function evaluerPrerequis(
           : undefined;
       return { etat: ok ? "ok" : "manque", texte: libelle, detail, lien };
     }
+    // Vert seulement si le site sait que le perso l'a (série terminée) ; sinon neutre, jamais « manquant » :
+    // un membre peut avoir le succès sans avoir coché ses quêtes sur le site.
     case "succes":
-      return { etat: "info", texte: `Succès « ${p.nom} »`, detail: aConfirmer };
+    case "objet": {
+      const ok = acquis(p.type, p.nom) === true;
+      return {
+        etat: ok ? "ok" : "info", texte: p.type === "succes" ? `Succès « ${p.nom} »` : `Posséder : ${p.nom}`, detail: aConfirmer,
+        groupe: p.type, elements: [{ texte: p.nom, ok }],
+        ...(p.type === "succes" && p.tactique ? { tactique: { adversaire: p.tactique, quete: p.queteTactique ?? p.nom } } : {}),
+      };
+    }
     case "texte":
       return { etat: "info", texte: p.description, detail: aConfirmer };
   }

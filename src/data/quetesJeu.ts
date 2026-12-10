@@ -53,7 +53,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Berserkoffre Affectueux"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -65,7 +65,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Trouver le caporal Gobdon"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -202,7 +202,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Marie Ride"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -215,7 +215,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Escorter Vardo jusqu'à Sufokia"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -311,7 +311,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Dévoreur de livres"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -323,7 +323,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Parler de nouveau à Olivie Frange"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -392,7 +392,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Survivre à l'assaut des hordes de spectres Pandissidans"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -470,7 +470,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Péki Garou"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -487,7 +487,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Assister à la confrontation entre Imagiro et le Shogun dans le Plan Astral"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -672,7 +672,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "4 × Wabbit Squelette agressif"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -680,7 +680,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Lire le Carnet de voyage déchiré"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -737,7 +737,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -898,11 +898,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Caporale Mynerve"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -923,32 +923,32 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tofu Chimérique"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Pissenlit Miroitant"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Rose Vaporeuse"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Tournesol Nébuleux"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -969,25 +969,25 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "2 × Petit Gloot"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Plikplok"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Grand Splatch"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1008,32 +1008,32 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Boufton Pâlichon"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Boufton Orageux"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Bouftou Nuageux"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Bouftor Éthéré"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1054,25 +1054,25 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "2 × Ronronchon"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Tigrimas"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Chakrobat"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1093,11 +1093,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Kruella Freuz"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1118,42 +1118,42 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Chafer Débutant"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Furtif"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Éclaireur"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chafer Piquier"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Percy Klop"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Fouiller la tombe"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1552,7 +1552,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rat Soiffé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -1560,7 +1560,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Faire sortir le rat de sa cachette"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1576,7 +1576,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1621,7 +1621,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Nowa"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -1630,7 +1630,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Escorter Nowa et le livrer au chef Badufron"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1876,32 +1876,32 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Pichon Blanc"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Bleu"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Orange"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Pichon Vert"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -1949,32 +1949,32 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "4 × Boufton Blanc"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "4 × Boufton Noir"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Bouftou"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chef de Guerre Bouftou"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2271,7 +2271,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Créature d'Otomaï"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -2283,7 +2283,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Placer le sixième appât, à l'intérieur de la mine"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2331,7 +2331,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rose Artempeth"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2373,7 +2373,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "fabrication",
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2394,7 +2394,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "5 × Milimulou"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -2405,7 +2405,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre l'Homme-Ours avec l'aide d'Artand"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2445,28 +2445,28 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Gargrouille en colère"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Garglyphe en colère"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "La Ouassingue en colère"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Selim Llenneb"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -2485,7 +2485,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Tenter de crocheter la grille grâce aux outils"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2506,7 +2506,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Klaüs Konbah"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2549,7 +2549,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Trouver le troisième esprit"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2764,14 +2764,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Sumowa"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Shinobi novice"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -2817,7 +2817,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Convaincre Pandawa de vous confier sa Main"
    ],
    "aide": [
-    "combat de groupe",
+    "combat",
     "fabrication"
    ]
   },
@@ -2877,7 +2877,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Retourner voir le Grandapan dans le temple de la Taverne interdite"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2951,7 +2951,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Grokoko"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -2960,7 +2960,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre un Vieux Grokoko"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -2982,7 +2982,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3007,7 +3007,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "L'Égorgeur"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3019,7 +3019,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Identifier le voleur de l'amulette"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3044,7 +3044,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Enterrer la jeune pousse et 5 doses d'engrais de Moon au pied d'un totem"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -3207,7 +3207,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3229,7 +3229,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3265,7 +3265,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Esprit rebelle"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -3274,7 +3274,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer le butin"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3296,7 +3296,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3361,7 +3361,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Fouiller l'hypogée de l'Obsidiantre à la recherche des restes de Dan Lavy"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3383,7 +3383,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3419,7 +3419,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Boufmouth dressé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3429,7 +3429,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Interroger le voisinage de Clarisse Tosha au sujet de ses activités"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3451,7 +3451,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3506,7 +3506,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3564,7 +3564,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3595,7 +3595,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Gloursaya énervé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -3604,7 +3604,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Modifier les paramètres du contrôleur des canalisations"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3626,7 +3626,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3790,7 +3790,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3910,7 +3910,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -3932,7 +3932,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4040,7 +4040,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Gardien du Destin"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4051,7 +4051,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Entrer dans la Caverne du Destin"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4077,28 +4077,28 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "S.L.O.P."
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "2 × Tueur Tromatique Frigorifié"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Epouvantail de Frostiz Transgénisé"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Djaulien Perdu"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4115,7 +4115,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Assister Judas Sticau pendant le rituel de désenvoûtement."
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4169,21 +4169,21 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Habitant de Frigost"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Ouvrière du Comte"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "S. Bill Sberg"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4195,7 +4195,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Activer le Stabilisateur Temporel"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4234,7 +4234,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Se prosterner devant Jiva"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4473,7 +4473,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Dopeul Maléfique"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -4485,7 +4485,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Se rendre à l'orée enchantée de la forêt Maléfique"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4596,7 +4596,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Aider Jykel à quitter le nid"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4628,7 +4628,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Purifier l'ambre antédiluvien grâce au pouvoir de l'anneau ocre"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4733,7 +4733,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Parler à l'esprit serein avant de quitter Plantala"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -4961,28 +4961,28 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Dardalaine"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Néfileuse"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Gargantûl"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Saltik"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "donjon",
@@ -4994,7 +4994,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Trouver la reine des Arak-haï"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -5021,7 +5021,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Examiner la statue"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -5051,7 +5051,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "La Comploteuse"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -5060,7 +5060,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "S'éloigner du puits, puis revenir pour surprendre la poupée"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -5257,6 +5257,173 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ]
   }
  ],
+ "argente-scintillant": [
+  {
+   "id": "asc-2048",
+   "nom": "Dans la gueule du Dragon",
+   "dofus": "argente-scintillant",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 190,
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Quatre sur six",
+     "tactique": "Malédiction de Crâ",
+     "queteTactique": "Le destin de Kalisthe",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "En route pour l'aventure",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Un citoyen modèle",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Mais où sont les Dofus ?",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Vert émeraude",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Pourpre profond",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Bleu turquoise",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Ocre d'ambre",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "La fin de l'éternité",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Blanc ivoire",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "Noir d'ébène",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Émeraude",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Pourpre",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Turquoise",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ocre",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ivoire",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Ébène",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se placer devant la statue en brandissant les Dofus Ivoire et Ébène",
+    "Se concentrer sur les six lumières émises par la statue",
+    "Parler aux Nordes dans le sanctuaire du Destin du Monde",
+    "Parler à Aerafal pour recevoir son souffle",
+    "Parler à Ignemikhal pour recevoir son souffle",
+    "Parler à Aguabrial pour recevoir son souffle",
+    "Parler à Terrakourial pour recevoir son souffle",
+    "Parler à Grougalorasalar pour recevoir son souffle",
+    "Parler à Dardondakal pour recevoir son souffle",
+    "Retourner dans le sanctuaire du Destin du monde avec les six souffles des dragons",
+    "Allumer le Feu Primordial en maîtrisant les souffles des dragons",
+    "Demander aux Nordes ce qu'elles attendent de vous",
+    "Prouver à Rathrosk que vous êtes assez fort pour vous affranchir du destin",
+    "Parler de nouveau à Rathrosk",
+    "Avertir Mériana des conséquences de la quête des Dofus",
+    "Chercher Mériana dans les marécages",
+    "Vaincre les Kèrdes avec l'aide de Mériana"
+   ]
+  },
+  {
+   "id": "dql-2051",
+   "nom": "Le silence est d'Aure",
+   "dofus": "argente-scintillant",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "asc-2048",
+     "verifie": true
+    },
+    {
+     "type": "succes",
+     "nom": "D'Incarnam à Astrub",
+     "verifie": true
+    },
+    {
+     "type": "objet",
+     "nom": "Dofus Argenté",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Discuter des phénix avec un aigle céleste",
+    "Lire le premier tome des Souvenirs d'entre les mondes",
+    "Discuter des phénix avec un hibou archiviste",
+    "Lire le second tome des Souvenirs d'entre les mondes",
+    "Trouver un document contant la légende d'une Enutrof et d'une phénix",
+    "Lire le document trouvé dans le temple enutrof",
+    "Parler à une sorcière que vous connaissez bien",
+    "Trouver Barda Yaga",
+    "Aider Barda Yaga à se débarrasser de la truche hystérique",
+    "Espionner les chasseurs d'étoiles",
+    "Entrer en Externam",
+    "Vaincre ou convaincre le chasseur d'étoiles",
+    "Se faire passer pour un fantôme auprès des chasseurs d'étoiles",
+    "Attirer l'oiseau de feu aux alentours de la statue du phénix d'Astrub",
+    "Vaincre les chasseurs d'étoiles avec l'aide de Chazatot et de l'oiseau de feu",
+    "Convaincre le dieu Enutrof de dissoudre la confrérie des chasseurs d'étoiles",
+    "Guider Aure jusqu'à Rathrosk",
+    "Assister aux retrouvailles entre Aure et Rathrosk",
+    "Observer la réaction de Rathrosk"
+   ]
+  }
+ ],
  "align-bonta": [
   {
    "id": "alb-55",
@@ -5281,11 +5448,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tarche"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 1
   },
@@ -5406,11 +5573,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Torche"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 5
   },
@@ -5470,11 +5637,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Corbac égaré"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 7
   },
@@ -5564,11 +5731,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Sanglier agressif"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 10
   },
@@ -5613,7 +5780,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "objet à crafter (Sculpteur)",
-    "combat de groupe"
+    "combat"
    ],
    "numero": 11
   },
@@ -5650,7 +5817,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer du liquide de forge"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 12
   },
@@ -5908,21 +6075,21 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Larve marécageuse"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Larve céréalière"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Larve fongique"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -5939,7 +6106,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "objet à crafter (Bijoutier)",
-    "combat de groupe"
+    "combat"
    ],
    "numero": 21
   },
@@ -5975,7 +6142,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Ramasser un coticule"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 22
   },
@@ -6233,7 +6400,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Remplir une fiole de venin de Scorbute"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 29
   },
@@ -6442,11 +6609,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "8 × Membre de Commando Brâkmarien"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 36
   },
@@ -6534,14 +6701,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "8 × Garde de la Prison"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Délivrer Houé Dapyus dans les geôles de Brâkmar et l'amener devant Amayiro"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 39
   },
@@ -6578,7 +6745,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher les trafiquants dans la forêt de Kaliptus"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 40
   },
@@ -6615,7 +6782,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Interroger les Ecaflips de Bonta"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 41
   },
@@ -7590,11 +7757,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Poursuivant brâkmarien"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 67
   },
@@ -7626,14 +7793,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Iop en cape brâkmarienne"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Inspecter les lieux à la recherche de la corne"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 68
   },
@@ -7893,7 +8060,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Comtoise"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -7938,7 +8105,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher les personnes dont Nosilla Budois a fait mention"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 76
   },
@@ -7970,7 +8137,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Caisse Mystérieuse"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -7986,7 +8153,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Trouver une fille de la Taverne de la Bagrutte intéressée par la proposition des Roublards"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 77
   },
@@ -8097,7 +8264,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rob Mirbelec"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8108,7 +8275,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher le maître de la créature sur l'îlot Estitch"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 80
   },
@@ -8245,7 +8412,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tombe"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8258,7 +8425,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Voler la pierre"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 84
   },
@@ -8294,7 +8461,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rammola"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8303,7 +8470,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Prendre la Pierre Sacrée incrustée dans la statue"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 85
   },
@@ -8335,7 +8502,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Qu'Tan"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -8343,7 +8510,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Desceller l'entrée du temple maudit"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 86
   },
@@ -8500,7 +8667,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Fouiller la planque secrète"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 90
   },
@@ -8661,7 +8828,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Individu Encapuchonné"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8671,7 +8838,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Se renseigner à la bibliothèque sur les occupants des tombes profanées"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 94
   },
@@ -8703,7 +8870,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Lacame Arilla"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -8712,7 +8879,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher des informations sur le disciple d'Erazal"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 95
   },
@@ -8814,7 +8981,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher des traces du passage d'Erazal dans le bastion des froides légions"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 97
   },
@@ -8878,7 +9045,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 99
   },
@@ -9061,7 +9228,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9069,7 +9236,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -9249,7 +9416,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9257,7 +9424,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -9304,14 +9471,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Renégat bontarien"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Chef des renégats bontariens"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9320,7 +9487,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Trouver le chef des renégats caché au sud du Territoire des bandits"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   },
   {
@@ -9416,7 +9583,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -9424,7 +9591,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -9452,11 +9619,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Mak Gahan"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 1
   },
@@ -9577,11 +9744,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Mak Gahan équipé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 5
   },
@@ -9641,11 +9808,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Écureuil bagarreur"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 7
   },
@@ -9739,11 +9906,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Croc Gland Enragé"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 10
   },
@@ -9779,7 +9946,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer un Œuf de Kwakwa"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 11
   },
@@ -9815,7 +9982,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Entrer dans le Donjon des Larves avec la Larve Dorée"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 12
   },
@@ -10079,21 +10246,21 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Ver à soif vert"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Vert à soif orange"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Vert à soif bleu"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -10109,7 +10276,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher un ver à soif"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 21
   },
@@ -10141,14 +10308,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Champion de la taverne du Bworkball"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Videur de la taverne de Djaul"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "donjon",
@@ -10159,7 +10326,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Apporter les chèques à Oto Mustam"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 22
   },
@@ -10385,7 +10552,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Remplir une fiole de venin de Scorbute"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 29
   },
@@ -10506,7 +10673,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer du poison dans un cadavre frais"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 33
   },
@@ -10594,11 +10761,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "8 × Membre de Commando Bontarien"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 36
   },
@@ -10683,14 +10850,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "8 × Garde de la Prison"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Délivrer Trof Hapyus dans les geôles de Bonta et l'amener devant Oto Mustam"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 39
   },
@@ -10726,7 +10893,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher un alchimiste spécialiste de la mulanthropie dans le village côtier"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 40
   },
@@ -10764,7 +10931,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Utiliser l'antidote du Rat Noir"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 41
   },
@@ -10918,7 +11085,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Sabine"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -10948,7 +11115,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Enchanter le cristal de Kain Dharyn"
    ],
    "aide": [
-    "combat de groupe",
+    "combat",
     "objet à crafter (Mineur)"
    ],
    "numero": 46
@@ -11006,7 +11173,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Jissey Pandamme"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -11014,7 +11181,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Recouvrir le mobilier avec de la Pâte à Tra Khben"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 48
   },
@@ -11046,11 +11213,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Nana moche qui rit"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 49
   },
@@ -11082,7 +11249,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Gardien du puits"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "ressources": [
@@ -11135,7 +11302,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "fabrication",
-    "combat de groupe"
+    "combat"
    ],
    "numero": 50
   },
@@ -11307,7 +11474,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Brute épaisse bontarienne"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11323,7 +11490,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Intercepter le milicien bontarien avant son arrivée à Astrub"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 56
   },
@@ -11383,7 +11550,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Nara"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11415,7 +11582,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "aide": [
     "objet à crafter (Éleveur)",
     "objet à crafter (Bûcheron)",
-    "combat de groupe"
+    "combat"
    ],
    "numero": 58
   },
@@ -11823,7 +11990,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Sadida en cape bontarienne"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -11831,7 +11998,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Inspecter les lieux à la recherche de la corne"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 69
   },
@@ -11923,14 +12090,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tequelest"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "3 × Esprit de Lave"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -11961,7 +12128,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "fabrication",
-    "combat de groupe"
+    "combat"
    ],
    "numero": 72
   },
@@ -11993,7 +12160,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Charme Sombre Ensorcelé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12002,7 +12169,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Ouvrir le passage menant à la Charmaie Sombre"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 73
   },
@@ -12034,14 +12201,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Garde de la forge"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Esprit de Lumière"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -12058,7 +12225,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Apporter le marteau à Oto... ou à Domen ?"
    ],
    "aide": [
-    "combat de groupe",
+    "combat",
     "objet à crafter (Alchimiste)"
    ],
    "numero": 74
@@ -12304,7 +12471,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Abominable Sept des mers"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12314,7 +12481,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Glisser les cocktails et la potion dans les marchandises"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 79
   },
@@ -12346,7 +12513,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rob Mirbelec"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12358,7 +12525,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher le maître de la créature sur l'îlot Estitch"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 80
   },
@@ -12533,7 +12700,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tombe"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12546,7 +12713,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Voler la pierre"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 84
   },
@@ -12582,7 +12749,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Rammola"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12591,7 +12758,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Prendre la Pierre Sacrée incrustée dans la statue"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 85
   },
@@ -12623,7 +12790,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Qu'Tan"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "deroule": [
@@ -12631,7 +12798,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Desceller l'entrée du temple maudit"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 86
   },
@@ -12789,7 +12956,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Voler le marteau"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 90
   },
@@ -12949,7 +13116,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Individu Encapuchonné"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -12959,7 +13126,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Se renseigner à la bibliothèque sur les occupants des tombes profanées"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 94
   },
@@ -12991,7 +13158,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Lacame Arilla"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13000,7 +13167,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher des informations sur le disciple d'Erazal"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 95
   },
@@ -13102,7 +13269,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher des traces du passage d'Erazal dans le bastion des froides légions"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 97
   },
@@ -13166,7 +13333,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "numero": 99
   },
@@ -13271,7 +13438,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Tacticien de Bonta"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13279,7 +13446,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "facultative": true
   }
@@ -13422,7 +13589,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13430,7 +13597,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -13613,7 +13780,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13621,7 +13788,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -13809,7 +13976,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Captain Chafer"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -13817,7 +13984,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Vaincre les héros d'antan"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ]
   }
  ],
@@ -14342,11 +14509,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "8 × Rat Bougri délavé"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Problèmes et solutions"
   },
@@ -14419,7 +14586,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Kanimodo"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -14450,7 +14617,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Parler à Groméo Montay et Ginette Capoué"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Problèmes et solutions"
   },
@@ -14700,14 +14867,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Kordis"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Trouver le passage dans la forêt pétrifiée"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Objets trouvés"
   },
@@ -15219,7 +15386,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "La Créature"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "ressources": [
@@ -15266,7 +15433,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Chercher la créature dans les larmes d'Ouronigride"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Jouer au docteur"
   },
@@ -15317,11 +15484,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Craqueleur de Glace"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Les carrières de glace"
   },
@@ -15363,14 +15530,14 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Dolores Kimo"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
     "Inspecter la tuyauterie"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Les carrières de glace"
   },
@@ -15392,11 +15559,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "2 × Créature de gaz"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Les carrières de glace"
   },
@@ -15423,11 +15590,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Pougnette enragée"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Ongles incarnés"
   },
@@ -15454,11 +15621,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Ondine démoniaque"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Ongles incarnés"
   },
@@ -15526,7 +15693,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Biofiente"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15535,7 +15702,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer des Feuilles de paie dans les bacs de plantes des jardins d'hiver"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Mais où qu'ils sont les Frigostiens ?"
   },
@@ -15557,7 +15724,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "3 × Ravisseur Kanimate"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15569,7 +15736,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Faire diversion pour couvrir les agissements d'Idrissa Boteur"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Mais où qu'ils sont les Frigostiens ?"
   },
@@ -15611,7 +15778,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Frimaraudeur"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15619,7 +15786,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Aider Merrin Lencastré à accomplir l'exorcisme"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Mais où qu'ils sont les Frigostiens ?"
   },
@@ -15661,7 +15828,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Stalak errant"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15671,7 +15838,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Interroger les invités"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Mais où qu'ils sont les Frigostiens ?"
   },
@@ -15698,7 +15865,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Emma Sculai"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -15707,7 +15874,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Continuer les fouilles dans la Tour de la Clepsydre"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Mais où qu'ils sont les Frigostiens ?"
   },
@@ -15734,11 +15901,11 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Messager Grippé"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Noblesse oblige"
   },
@@ -15765,116 +15932,116 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "5 × Harrogant"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Grodruche"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Empaillé"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Cuirboule"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Ventrublion"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Stalak"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Karkanik"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Verglasseur"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Nessil"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Krakal"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Dodox"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Drosérâle"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Kanimate"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mansordide"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mécanofoux"
      ],
-     "groupe": true
+     "origine": "zone"
     },
     {
      "type": "combat",
      "adversaires": [
       "5 × Mérulor"
      ],
-     "groupe": true
+     "origine": "zone"
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Noblesse oblige"
   },
@@ -15951,7 +16118,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Noblesse oblige"
   },
@@ -16095,7 +16262,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "aide": [
     "objet à crafter (Forgeron)",
-    "combat de groupe"
+    "combat"
    ],
    "theme": "C'est assez"
   },
@@ -16351,21 +16518,21 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Aventurière démasquée"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Aventurier pris sur le fait"
      ],
-     "groupe": true
+     "origine": "quete"
     },
     {
      "type": "combat",
      "adversaires": [
       "Aventurier repéré"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -16376,7 +16543,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Ninterroger le cinquième suspect"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Là-bas sous la montagne"
   },
@@ -16466,7 +16633,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
      "adversaires": [
       "Ratse"
      ],
-     "groupe": true
+     "origine": "quete"
     }
    ],
    "deroule": [
@@ -16477,7 +16644,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Combattre les Armutins avec l'aide des éclaireurs et des Nimbos"
    ],
    "aide": [
-    "combat de groupe"
+    "combat"
    ],
    "theme": "Là-bas sous la montagne"
   }

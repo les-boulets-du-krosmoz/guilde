@@ -1,7 +1,9 @@
 import { donjon, DPLN, JOL, q, res, texte, type Dofus, type Options, type Quete } from "./dofus";
+import { donjonDuBoss } from "./succesDonjons";
 
 // Préfixes : « tdm- » Tour du monde (Metag Robill), « etp- » Emma Tom Pouce.
 // Tour du monde : Gamosaurus (mis à jour en juin 2025, Dofus 3), recoupé avec JeuxOnLine (Dofus 2) et la liste des 27 donjons.
+// Les niveaux saisis sont ceux des quêtes ; le titre de chaque étape affiche le niveau du donjon (données du jeu).
 // Coordonnées des donjons : liste des donjons de DPLN. « (à confirmer) » : les sources ne donnent pas la même.
 
 const T = "tour-du-monde";
@@ -9,9 +11,17 @@ const T = "tour-du-monde";
 type Etape = { id: string; nom: string; niv: number; lieu: string; o: Options };
 /** Une étape de la série = un boss à vaincre dans son donjon. */
 const boss = (id: string, nom: string, niv: number, lieu: string, o: Options = {}): Etape => ({ id, nom, niv, lieu, o });
-/** Les étapes se suivent : chacune demande la précédente, comme les quêtes du jeu. */
-function enChaine(serie: string, etapes: Etape[]): Quete[] {
-  return etapes.map((e, i) => q(serie, e.id, e.nom, e.niv, i === 0 ? [] : [etapes[i - 1].id], { ...e.o, contenu: [donjon(e.lieu)] }));
+/**
+ * Les étapes se suivent : chacune demande la précédente, comme les quêtes du jeu.
+ * `niveauDuDonjon` : `niv` est le niveau de la quête ; le titre affiche celui du donjon du boss. La carte dépliée montre
+ * déjà le niveau de la quête, dans « Quêtes liées » (les 27 niveaux saisis y correspondent).
+ */
+function enChaine(serie: string, etapes: Etape[], niveauDuDonjon = false): Quete[] {
+  return etapes.map((e, i) => {
+    const nivDonjon = niveauDuDonjon ? donjonDuBoss(e.nom)?.niveau : undefined;
+    const o: Options = { ...e.o, contenu: [donjon(e.lieu)], ...(niveauDuDonjon ? { niveauQuete: e.niv } : {}) };
+    return q(serie, e.id, e.nom, nivDonjon ?? e.niv, i === 0 ? [] : [etapes[i - 1].id], o);
+  });
 }
 const GAMOSAURUS = (page: string) => ({ nom: "Gamosaurus", url: "https://www.gamosaurus.com/" + page });
 
@@ -71,7 +81,7 @@ export const TOUR_DU_MONDE: Dofus = {
     boss("tdm-chene-mou", "Chêne Mou", 120, "Clairière du Chêne Mou [-14,-13]"),
     boss("tdm-minotot", "Minotot", 120, "Donjon du Minotot [-37,-11] (à confirmer)"),
     boss("tdm-bworker", "Bworker", 120, "Grotte du Bworker [-15,14]"),
-  ]),
+  ], true),
 };
 
 // Emma Tom Pouce : DPLN (5 succès, de « Première édition de donjons » à « La tornade des donjons »), boss et positions

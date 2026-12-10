@@ -8,12 +8,16 @@ export type Prerequis =
   | { type: "niveau"; niveau: number; verifie: boolean }
   // personnel: true => le membre doit avoir le niveau lui-même, aucun lien vers la page métier
   | { type: "metier"; metier: string | "au_choix"; niveau: number; personnel: boolean; verifie: boolean }
-  | { type: "succes"; nom: string; verifie: boolean }
+  // tactique : combat tactique de la dernière quête de ce succès, avec sa fiche (bouton « Strat », rattachée à l'étape qui
+  // porte ce prérequis) ; queteTactique : le nom de cette quête, qui n'est pas suivie sur le site.
+  | { type: "succes"; nom: string; tactique?: string; queteTactique?: string; verifie: boolean }
+  | { type: "objet"; nom: string; verifie: boolean } // objet à posséder (ex. un Dofus)
   | { type: "texte"; description: string; verifie: boolean };
 
 /** Ce que la quête fait faire : ce qui intéresse la guilde. groupe absent = non précisé par la source. */
 export type Contenu =
-  | { type: "combat"; adversaires: string[]; groupe?: boolean; tactique?: boolean }
+  // origine : le monstre vit dans une zone (groupe possible) ou n'apparaît que pour la quête (souvent solo, à confirmer).
+  | { type: "combat"; adversaires: string[]; groupe?: boolean; tactique?: boolean; origine?: "zone" | "quete" }
   | { type: "donjon"; nom: string }
   | { type: "drop_quete"; objet: string; quantite: number; monstre: string; zone: string };
 
@@ -41,12 +45,16 @@ export type Quete = {
   facultative?: boolean;
   /** Déroulé de la quête (objectifs écrits du jeu), dans l'ordre. */
   deroule?: string[];
-  /** Pourquoi l'aide d'un membre est utile (combat de groupe, objet à crafter par un métier…). */
+  /** Pourquoi l'aide d'un membre est utile (combat, objet à crafter par un métier…). */
   aide?: string[];
   /** Thème de la quête (le succès du jeu qui la regroupe, ex. « La maire dénie »). */
   theme?: string;
   /** Numéro affiché à la place de la position (alignement : le niveau d'alignement de la quête). */
   numero?: number;
+  /** Niveau de la quête du jeu, quand le titre affiche celui du donjon (Tour du monde). La carte dépliée le montre déjà dans « Quêtes liées ». */
+  niveauQuete?: number;
+  /** Apprentissage d'ordre affiché dans la série de son camp (après les quêtes 20, 40…). */
+  rangOrdre?: { ordre: string; rang: number };
 };
 
 export type Dofus = {
@@ -79,7 +87,7 @@ export type Dofus = {
 
 // ---------- Aides à la saisie ----------
 
-export type Options = { prerequis?: Prerequis[]; contenu?: Contenu[]; ressources?: Ressource[]; facultative?: boolean };
+export type Options = { prerequis?: Prerequis[]; contenu?: Contenu[]; ressources?: Ressource[]; facultative?: boolean; niveauQuete?: number };
 
 /** Une quête ; `apres` = quêtes du site à terminer avant (branches parallèles possibles). */
 export function q(dofus: string, id: string, nom: string, niv: number, apres: string[], o: Options = {}): Quete {
@@ -89,6 +97,7 @@ export function q(dofus: string, id: string, nom: string, niv: number, apres: st
     contenu: o.contenu ?? [],
     ressources: o.ressources,
     facultative: o.facultative,
+    niveauQuete: o.niveauQuete,
   };
 }
 export const groupe = (...adversaires: string[]): Contenu => ({ type: "combat", adversaires, groupe: true });
@@ -497,7 +506,6 @@ export const QUETES_EBENE: Quete[] = [
 export const DPLN = (page: string) => ({ nom: "Dofus pour les Noobs", url: "https://www.dofuspourlesnoobs.com/" + page });
 export const JOL = (article: string) => ({ nom: "JeuxOnLine (Dofus 2)", url: "https://dofus.jeuxonline.info/article/" + article });
 // Liste des quêtes vérifiée sur DPLN (Dofus 3) ; détail des combats et ordre des branches repris de JOL (Dofus 2).
-const AVERT_DETAIL = "Une erreur dans les étapes ? Préviens un officier sur Discord.";
 
 // Domakuro : succès « Les grands esprits se rencontrent » (quêtes de Pandala). Source : DPLN, page de chaque quête.
 const DK = "domakuro";
@@ -518,9 +526,9 @@ export const QUETES_DOMAKURO: Quete[] = [
       texte("Conseillé : avoir fait « Ça est frugal, une fois », sinon la Filtounga coûte 50 000 kamas"),
     ],
     contenu: [
-      tactique("Yokai de la bibliothèque : les rendre somnolents tous les 5 au même tour"),
+      tactique("Yokai de la bibliothèque"),
       solo("3 Pandissidans, sous la banque en [20,-30]"),
-      tactique("Maître Kwatimbe, invulnérable : le tacler quand il fuit"),
+      solo("Maître Kwatimbe"),
     ],
     ressources: [
       res("dk-2-r1", "2 × Artefact Pandawushu Roc", { note: "Pandaclier, atelier des façonneurs de Pandala [23,-28]" }),
@@ -546,9 +554,9 @@ export const QUETES_DOMAKURO: Quete[] = [
     prerequis: [metier("Alchimiste", 1, true)],
     contenu: [
       donjon("Atelier du Tanukouï San [26,-24]"),
-      groupe("Kaskouïs en [27,-28] : les sortir de leur glyphe pour les rendre vulnérables"),
+      groupe("Kaskouïs en [27,-28]"),
       groupe("Kaskouïs en [25,-24]"),
-      solo("Tanuki Durtouki [26,-27] : le sortir de son glyphe"),
+      solo("Tanuki Durtouki [26,-27]"),
     ],
     ressources: [
       res("dk-4-r1", "1 × Huile de Riz", { note: "Baume Hakouï, en atelier d'alchimiste" }),
@@ -572,7 +580,7 @@ export const QUETES_DOMAKURO: Quete[] = [
   q(DK, "dk-6", "Le festival de la lanterne", 140, ["dk-5"], {
     contenu: [
       groupe("Feux follets, à la Lanterne primordiale [17,-32]"),
-      solo("Firefoux, pour protéger le Qilin de papier [18,-34] : il ne doit pas mourir"),
+      solo("Firefoux [18,-34]"),
       donjon("Fabrique de foux d'artifice (Founoroshi)"),
     ],
     ressources: [
@@ -601,7 +609,7 @@ export const QUETES_DOMAKURO: Quete[] = [
     prerequis: [texte("Garder le Pandaclier : il faut l'équiper pour entrer dans la Pandassemblée")],
     contenu: [
       solo("Assassins Pandikazes [19,-34], avec Ikunochi"),
-      solo("Maître Pandore : ignorer les invocations, Ikunochi s'en charge"),
+      solo("Maître Pandore"),
     ],
     ressources: [
       res("dk-8-r1", "1 000 kamas", { note: "Offrande au Grand Pouddah, Marchande aerdalienne" }),
@@ -610,9 +618,6 @@ export const QUETES_DOMAKURO: Quete[] = [
   }),
 ];
 
-/** Avertissement des Dofus remplis depuis les données du jeu : fiable sur l'ordre, les combats et les objets, sans stratégie. */
-const AVERT_JEU = "Quêtes, combats, objets à rapporter et métiers tirés des données du jeu. Pas de conseils de stratégie : demande aux membres qui l'ont fait.";
-
 export const DOFUS: Dofus[] = [
   {
     id: "emeraude", nom: "Émeraude", succes: "Vert émeraude", couleur: "#3f9b6e", primordial: true, quetes: QUETES_EMERAUDE,
@@ -620,12 +625,10 @@ export const DOFUS: Dofus[] = [
   },
   {
     id: "pourpre", nom: "Pourpre", succes: "Pourpre profond", couleur: "#b8323f", primordial: true, quetes: QUETES_POURPRE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-pourpre.html"), JOL("13861/quetes-dofus-pourpre")],
   },
   {
     id: "turquoise", nom: "Turquoise", succes: "Bleu turquoise", couleur: "#2a9aa6", primordial: true, quetes: QUETES_TURQUOISE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-turquoise.html"), JOL("14620/quetes-dofus-turquoise")],
   },
   {
@@ -636,33 +639,31 @@ export const DOFUS: Dofus[] = [
   },
   {
     id: "ivoire", nom: "Ivoire", succes: "Blanc Ivoire", couleur: "#e8e0cc", primordial: true, quetes: QUETES_IVOIRE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quecirctes-du-dofus-ivoire.html"), JOL("14284/quetes-dofus-ivoire")],
   },
   {
     id: "ebene", nom: "Ébène", succes: "Noir d'Ébène", couleur: "#5a5a5a", accent: "#a8a8a8", primordial: true, quetes: QUETES_EBENE,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quetes-du-dofus-ebene.html"), JOL("14691/quetes-dofus-ebene")],
   },
   {
     id: "veilleurs", nom: "Veilleurs", succes: "Odyssée en trois dimensions", couleur: "#3b6fb6", quetes: QUETES_JEU.veilleurs,
-    avertissement: AVERT_JEU,
     sources: [DPLN("dofus-des-veilleurs.html"), { nom: "Millenium", url: "https://www.millenium.org/guide/420160.html" }],
   },
   {
     id: "domakuro", nom: "Domakuro", succes: "Les grands esprits se rencontrent", couleur: "#4a4a5e", accent: "#a9a9c4", quetes: QUETES_DOMAKURO,
-    avertissement: AVERT_DETAIL,
     sources: [DPLN("quetes-du-domakuro.html"), JOL("2037/quetes-pandala-dofus-domakuro")],
   },
   // Quêtes tirées des données du jeu (scripts/generer-quetes-dofus.py).
-  { id: "dorigami", nom: "Dorigami", succes: "Le gardien de l'immaculé", couleur: "#e8e4dc", accent: "#c9c1ae", quetes: QUETES_JEU.dorigami, avertissement: AVERT_JEU },
-  { id: "cawotte", nom: "Cawotte", succes: "Poil de Cawotte", couleur: "#e07b2e", quetes: QUETES_JEU.cawotte, avertissement: AVERT_JEU },
-  { id: "argente", nom: "Argenté", succes: "D'Incarnam à Astrub", couleur: "#b8c0c8", quetes: QUETES_JEU.argente, avertissement: AVERT_JEU },
-  { id: "vulbis", nom: "Vulbis", succes: "Rêves de dragons", couleur: "#9b3d4a", accent: "#d97a86", quetes: QUETES_JEU.vulbis, avertissement: AVERT_JEU },
-  { id: "tachete", nom: "Tacheté", succes: "Un rêve en clair-obscur", couleur: "#c9a77a", quetes: QUETES_JEU.tachete, avertissement: AVERT_JEU },
-  { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko, avertissement: AVERT_JEU },
-  { id: "glaces", nom: "Glaces", succes: "Œuf à la neige", couleur: "#8fd3f0", quetes: QUETES_JEU.glaces, avertissement: AVERT_JEU },
-  { id: "sylvestre", nom: "Sylvestre", succes: "En attendant le printemps", couleur: "#5a9e4b", accent: "#8fcf7e", quetes: QUETES_JEU.sylvestre, avertissement: AVERT_JEU },
+  { id: "dorigami", nom: "Dorigami", succes: "Le gardien de l'immaculé", couleur: "#e8e4dc", accent: "#c9c1ae", quetes: QUETES_JEU.dorigami },
+  { id: "cawotte", nom: "Cawotte", succes: "Poil de Cawotte", couleur: "#e07b2e", quetes: QUETES_JEU.cawotte },
+  { id: "argente", nom: "Argenté", succes: "D'Incarnam à Astrub", couleur: "#b8c0c8", quetes: QUETES_JEU.argente },
+  // Aucun succès du jeu ne regroupe ces quêtes : « Le silence est d'Aure » donne le Dofus (liste dans le script d'import).
+  { id: "argente-scintillant", nom: "Argenté Scintillant", succes: "", couleur: "#dfe6ee", quetes: QUETES_JEU["argente-scintillant"] ?? [] },
+  { id: "vulbis", nom: "Vulbis", succes: "Rêves de dragons", couleur: "#9b3d4a", accent: "#d97a86", quetes: QUETES_JEU.vulbis },
+  { id: "tachete", nom: "Tacheté", succes: "Un rêve en clair-obscur", couleur: "#c9a77a", quetes: QUETES_JEU.tachete },
+  { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko },
+  { id: "glaces", nom: "Glaces", succes: "Œuf à la neige", couleur: "#8fd3f0", quetes: QUETES_JEU.glaces },
+  { id: "sylvestre", nom: "Sylvestre", succes: "En attendant le printemps", couleur: "#5a9e4b", accent: "#8fcf7e", quetes: QUETES_JEU.sylvestre },
 ];
 
 // La liste de toutes les quêtes (Dofus et autres séries) est dans series.ts.

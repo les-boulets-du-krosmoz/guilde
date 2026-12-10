@@ -23,9 +23,14 @@ jobs:
             exit 1
           fi
 
-      # pg_dump 17 lit aussi les bases plus anciennes. Deux fichiers :
+      # pg_dump 17 lit aussi les bases plus anciennes. Trois fichiers :
       #  - public : tout le site (tables, règles, fonctions, données) ;
-      #  - comptes : les comptes Discord connectés (auth.users), nécessaires pour relier les membres.
+      #  - comptes : les comptes Discord connectés (auth.users), nécessaires pour relier les membres ;
+      #  - droits : qui peut lire, modifier ou appeler quoi (ex. un membre ne modifie que certaines colonnes de sa
+      #    fiche, les statistiques sont réservées aux connectés). Un projet Supabase neuf donne tous les droits par
+      #    défaut, et pg_dump n'écrit que les GRANT : droits.sql retire d'abord tout aux rôles anon et authenticated,
+      #    puis remet exactement les droits de la base sauvegardée. Testé sur une base de test : sans lui, un membre
+      #    pouvait se passer officier après restauration.
       - name: Exporter la base
         env:
           URL: ${{ secrets.SUPABASE_DB_URL }}
@@ -35,6 +40,15 @@ jobs:
             pg_dump "$URL" --schema=public --no-owner --no-privileges --file=/s/public.sql
           docker run --rm -v "$PWD/sauvegarde:/s" postgres:17 \
             pg_dump "$URL" --data-only --table=auth.users --table=auth.identities --no-owner --file=/s/comptes.sql
+          {
+            echo "-- Droits d'accès du site, à lancer après public.sql (voir README, Sauvegarde)."
+            echo "revoke all on all tables in schema public from anon, authenticated;"
+            echo "revoke all on all sequences in schema public from anon, authenticated;"
+            echo "revoke all on all functions in schema public from anon, authenticated;"
+            docker run --rm postgres:17 pg_dump "$URL" --schema=public --schema-only --no-owner | grep -E '^(GRANT|REVOKE) '
+          } > sauvegarde/droits.sql
+          # Garde-fou : sans droits relevés, la restauration laisserait tout ouvert.
+          test "$(grep -c '^GRANT' sauvegarde/droits.sql)" -gt 10
           ls -la sauvegarde
           # Garde-fou : un export presque vide signale un problème de connexion ou de droits.
           test "$(stat -c%s sauvegarde/public.sql)" -gt 10000

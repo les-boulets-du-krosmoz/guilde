@@ -183,18 +183,35 @@ function FormPerso({ perso, estPremier = false, onFini }: { perso?: Personnage; 
   const erreurImage = validerImageUrl(image);
   const ordres = ORDRES[alignement];
 
+  // Comme dans le jeu, changer de camp (on passe par neutre) fait perdre toute la progression d'alignement.
+  // Le niveau, l'ordre et le rang de la fiche cochent les quêtes d'alignement : on remet tout à zéro.
+  const aDeLaProgression = Number(niveauAlign || 0) > 0 || ordre !== "" || rangOrdre !== "";
   function changerAlignement(a: Alignement) {
+    if (a === alignement) return;
+    if (alignement !== "Neutre" && aDeLaProgression &&
+      !window.confirm(`Changer de camp remet l'alignement de ${nom.trim() || "ce personnage"} à 0 et retire son ordre, comme dans le jeu. Les quêtes d'alignement seront décochées. Continuer ?`)) return;
     setAlignement(a);
-    setOrdre(ORDRES[a][0] ?? "");
-    if (a === "Neutre") {
-      setNiveauAlign("");
-      setRangOrdre("");
-    }
+    setOrdre("");
+    setRangOrdre("");
+    setNiveauAlign(a === "Neutre" ? "" : "0");
+  }
+  // Changer d'ordre : le rang repart de zéro (les apprentissages sont propres à chaque ordre).
+  function changerOrdre(o: string) {
+    if (o === ordre) return;
+    if (ordre !== "" && rangOrdre !== "" &&
+      !window.confirm(`Changer d'ordre remet le rang de ${nom.trim() || "ce personnage"} à zéro. Continuer ?`)) return;
+    setOrdre(o);
+    setRangOrdre("");
   }
 
   async function enregistrer(e: FormEvent) {
     e.preventDefault();
     if (!membre || erreurImage) return;
+    // Le rang r d'un ordre demande un niveau d'alignement d'au moins 20 × r (les quêtes se déduisent de la fiche).
+    if (alignement !== "Neutre" && ordre !== "" && rangOrdre !== "" && Number(rangOrdre) * 20 > Number(niveauAlign || 0)) {
+      setErreur(`Le rang ${rangOrdre} demande un niveau d'alignement d'au moins ${Number(rangOrdre) * 20}.`);
+      return;
+    }
     setEnCours(true);
     setErreur(null);
 
@@ -208,9 +225,9 @@ function FormPerso({ perso, estPremier = false, onFini }: { perso?: Personnage; 
       classe,
       niveau,
       alignement,
-      ordre: alignement === "Neutre" ? null : ordre,
+      ordre: alignement === "Neutre" || ordre === "" ? null : ordre,
       niveau_quete_alignement: alignement === "Neutre" || niveauAlign === "" ? null : Number(niveauAlign),
-      rang_ordre: alignement === "Neutre" || rangOrdre === "" ? null : Number(rangOrdre),
+      rang_ordre: alignement === "Neutre" || ordre === "" || rangOrdre === "" ? null : Number(rangOrdre),
       est_principal: principal && !devientPrincipal,
       image_url: image.trim() || null,
     };
@@ -277,17 +294,18 @@ function FormPerso({ perso, estPremier = false, onFini }: { perso?: Personnage; 
           <>
             <div className="champ">
               <label htmlFor={id("ordre")}>Ordre</label>
-              <select id={id("ordre")} value={ordre} onChange={(e) => setOrdre(e.target.value)}>
+              <select id={id("ordre")} value={ordre} onChange={(e) => changerOrdre(e.target.value)}>
+                <option value="">Pas encore choisi</option>
                 {ordres.map((o) => <option key={o}>{o}</option>)}
               </select>
             </div>
             <div className="champ">
-              <label htmlFor={id("nivalign")}>Niveau de la quête d'alignement</label>
-              <input id={id("nivalign")} type="number" min={0} value={niveauAlign} onChange={(e) => setNiveauAlign(e.target.value)} />
+              <label htmlFor={id("nivalign")}>Niveau d'alignement</label>
+              <input id={id("nivalign")} type="number" min={0} max={100} value={niveauAlign} onChange={(e) => setNiveauAlign(e.target.value)} />
             </div>
             <div className="champ">
               <label htmlFor={id("rang")}>Rang dans l'ordre</label>
-              <select id={id("rang")} value={rangOrdre} onChange={(e) => setRangOrdre(e.target.value)}>
+              <select id={id("rang")} value={rangOrdre} disabled={ordre === ""} onChange={(e) => setRangOrdre(e.target.value)}>
                 <option value="">Non renseigné</option>
                 {[1, 2, 3, 4, 5].map((r) => <option key={r} value={r}>Rang {r}</option>)}
               </select>

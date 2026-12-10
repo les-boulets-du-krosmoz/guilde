@@ -35,9 +35,25 @@ function origine(id: string): string | null {
 }
 
 /** Camp d'une quête d'alignement (« Bonta » ou « Brâkmar ») ; null pour une quête accessible à tous. */
-function campDe(id: string): string | null {
+export function campDe(id: string): string | null {
   const o = ouEstLaQuete(id);
   return o && o.serie.id.startsWith("align-") ? (o.serie.groupe ?? null) : null;
+}
+/**
+ * Une quête d'alignement d'un autre camp (ou d'un camp quand on est neutre) n'est pas réalisable par ce personnage.
+ * Un perso sans alignement est neutre.
+ */
+export const realisablePar = (alignement: string | null | undefined) => (id: string) => {
+  const c = campDe(id);
+  return !c || c === (alignement || "Neutre");
+};
+/**
+ * Compteur d'un donjon : seulement les quêtes que le personnage peut faire. Une quête d'un autre camp cochée en base
+ * (perso qui a changé de camp, série cochée en bloc) ne compte ni dans les faites ni dans le total.
+ */
+export function compterLiees(liste: QueteLieeDonjon[], faites: Set<string>, alignement: string | null | undefined) {
+  const faisables = liste.filter((q) => realisablePar(alignement)(q.id));
+  return { faites: faisables.filter((q) => faites.has(q.id)).length, total: faisables.length };
 }
 
 export function QuetesLiees({ donjon, faites, modifiable, onBasculer, bossVaincu, boss, alignement }: {
@@ -53,17 +69,15 @@ export function QuetesLiees({ donjon, faites, modifiable, onBasculer, bossVaincu
 }) {
   const liste = quetesLiees(donjon);
   if (!liste.length) return null;
-  // Une quête d'alignement d'un autre camp (ou d'un camp quand on est neutre) n'est pas réalisable par ce personnage.
-  const realisable = (id: string) => { const c = campDe(id); return !c || !alignement || c === alignement; };
-  const faisables = liste.filter((q) => realisable(q.id));
-  const nb = faisables.filter((q) => faites.has(q.id)).length;
+  const realisable = realisablePar(alignement);
+  const { faites: nb, total } = compterLiees(liste, faites, alignement);
   // Croisement avec le donjon : une quête qui demande de vaincre ce boss, cochée alors que le boss n'est pas marqué vaincu.
   const aVerifier = (q: (typeof liste)[number]) =>
     bossVaincu === false && faites.has(q.id) && !!boss && q.objectif.toLowerCase().includes(`vaincre ${boss.toLowerCase()}`);
   return (
     <div className="quetes-liees">
       <span className="quetes-liees__titre">
-        Quêtes liées <span className={nb === faisables.length ? "vert" : "discret"}>({nb} / {faisables.length})</span>
+        Quêtes liées <span className={nb === total ? "vert" : "discret"}>({nb} / {total})</span>
         {boss && bossVaincu != null && <span className="discret"> · {boss} {bossVaincu ? "vaincu ✓" : "pas encore vaincu"}</span>}
       </span>
       <ul>

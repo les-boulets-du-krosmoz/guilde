@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Génère src/data/quetesJeu.ts : les quêtes des Dofus non primordiaux (Veilleurs, Dorigami, Cawotte, Argenté,
-Vulbis, Tacheté, Dokoko, Glaces, Sylvestre) à partir des données du jeu publiées par dofusdude/dofus3-main :
+Argenté Scintillant, Vulbis, Tacheté, Dokoko, Glaces, Sylvestre) à partir des données du jeu publiées par dofusdude/dofus3-main :
 ordre et enchaînement des quêtes, niveau, combats (donjons reconnus), objets à rapporter, métiers à fabriquer.
     python3 scripts/generer-quetes-dofus.py 3.6.12.16
 Les identifiants des quêtes sont stables (« préfixe-numéro de quête du jeu ») : les cases cochées restent valables.
@@ -54,6 +54,15 @@ DOFUS = [  # id du site, préfixe, succès du jeu qui donne le Dofus
     ("veilleurs", "ve", 1187), ("dorigami", "dg", 3078), ("cawotte", "cw", 992), ("argente", "ag", 1679),
     ("vulbis", "vu", 2198), ("tachete", "ta", 3082), ("dokoko", "dko", 1397), ("glaces", "gl", 922), ("sylvestre", "sy", 7761),
 ]
+# Séries sans succès du jeu qui les regroupe : quêtes données à la main (id du site -> préfixe, quêtes du jeu).
+# Argenté Scintillant : « Le silence est d'Aure » donne le Dofus et demande « Dans la gueule du Dragon ».
+LISTES = {"argente-scintillant": ("asc", [2048, 2051])}
+# Quêtes déjà suivies sur le site sous un autre identifiant (quêtes liées aux donjons) : on le garde, les cases cochées restent valables.
+IDS_FIXES = {2051: "dql-2051"}
+# Pour ces séries, les conditions « avoir le succès » (OA) et « posséder l'objet » (PO) deviennent des prérequis.
+# Succès dont la dernière quête a un combat tactique : son prérequis porte le bouton « Strat » de la fiche
+# (src/data/combatsTactiques.ts, rattachée à l'étape qui demande ce succès).
+TACTIQUES_SUCCES = {1543: ("Malédiction de Crâ", "Le destin de Kalisthe")}
 # Veilleurs : identifiants déjà en place sur le site (cases cochées par les membres), retrouvés par le nom.
 IDS_VEILLEURS = {"Voyage, voyage": "ve-1", "La porte d'Enutrosor": "ve-2", "Orichomania": "ve-3", "La cité de l'indicible mal": "ve-4",
                  "Messager clandestin": "ve-5", "La voix de son maître": "ve-6", "Le maître des zaaps": "ve-7", "Énergie renouvelable": "ve-8",
@@ -156,10 +165,12 @@ ALIGNEMENT.append(("frigost-quetes", "frq", None))  # liste calculée après les
 
 sortie_dofus = {}
 SERIES_DOFUS_QUETES = set()  # quêtes du jeu suivies dans une page de Dofus (pour ne pas les reprendre dans Frigost)
-for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
-    ordre = liste_quetes(aid, set()) if aid else next(l for a, _, l in ALIGNEMENT if a == dofus_id)
+for dofus_id, pref, aid in DOFUS + [(d, p, None) for d, (p, _) in LISTES.items()] + [(a, p, None) for a, p, _ in ALIGNEMENT]:
+    chaine = bool(aid) or dofus_id in LISTES  # série de quêtes à enchaîner (pas l'alignement, rangé à part)
+    if dofus_id in LISTES: ordre = list(LISTES[dofus_id][1])
+    else: ordre = liste_quetes(aid, set()) if aid else next(l for a, _, l in ALIGNEMENT if a == dofus_id)
     if ordre is None: ordre = quetes_frigost()
-    if aid:
+    if chaine:
         ordre = en_amont(ordre)[::-1] + ordre  # le tri topologique plus bas les remet dans le bon ordre
         SERIES_DOFUS_QUETES.update(ordre)
     # Quêtes de classe (critère « PG = classe ») : une seule étape regroupe toutes les variantes.
@@ -167,6 +178,7 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
     synth = f"{pref}-classe" if par_classe else None
     def id_site(qid):
         if synth and qid in par_classe: return synth
+        if qid in IDS_FIXES: return IDS_FIXES[qid]
         if dofus_id == "veilleurs": return IDS_VEILLEURS.get(T(quetes[qid]["nameId"]), f"ve-{qid}")
         return f"{pref}-{qid}"
     ids_chaine = {qid: id_site(qid) for qid in ordre}
@@ -198,6 +210,22 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
             prerequis.append({"type": "texte", "description": "Être " + ("Bontarien" if cote.group(1) == "1" else "Brâkmarien"), "verifie": True})
         ali = re.search(r"Pa>(\d+)", crit)
         if ali: prerequis.append({"type": "texte", "description": f"Niveau d'alignement {int(ali.group(1)) + 1} minimum", "verifie": True})
+        if dofus_id in LISTES:
+            # Un prérequis par succès et par objet : le site les regroupe sur une ligne et colore ceux que le perso a déjà
+            # (série du site terminée). Les succès à combat tactique d'abord, sur leur propre ligne.
+            tactiques, simples = [], []
+            for m in re.finditer(r"OA=(\d+)", crit):
+                i = int(m.group(1))
+                if i not in ach: continue
+                if i in TACTIQUES_SUCCES:
+                    adv, nom_q = TACTIQUES_SUCCES[i]
+                    tactiques.append({"type": "succes", "nom": T(ach[i]["nameId"]), "tactique": adv, "queteTactique": nom_q, "verifie": True})
+                else:
+                    pr = {"type": "succes", "nom": T(ach[i]["nameId"]), "verifie": True}
+                    if pr not in simples: simples.append(pr)
+            prerequis += tactiques + simples
+            for i in dict.fromkeys(int(x) for x in re.findall(r"PO=(\d+)", crit)):
+                if i in objets: prerequis.append({"type": "objet", "nom": T(objets[i]["nameId"]), "verifie": True})
         if groupe_classe:
             noms = sorted(f"{T(classes[int(re.search(r'PG=(\d+)', quetes[m]['startCriterion']).group(1))]['shortNameId'])} : « {T(quetes[m]['nameId'])} »"
                           for m in membres if int(re.search(r'PG=(\d+)', quetes[m]['startCriterion']).group(1)) in classes)
@@ -215,14 +243,18 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
                         phrase = re.sub(r"<[^>]+>", "", T(p["parameter0"])).strip()
                         if phrase and phrase not in deroule: deroule.append(phrase)
                     if t in (6, 14, 16):
-                        if "combat de groupe" not in aide: aide.append("combat de groupe")
+                        if "combat" not in aide: aide.append("combat")
                         mid, n = p["parameter0"], max(1, p["parameter1"])
                         nom = T(monstres[mid]["nameId"]) if mid in monstres else None
                         if not nom: continue
                         dj_cite = donjon_de_quete(quetes[m]) if p.get("dungeonOnly") else None
                         if mid in boss_donjon: c = {"type": "donjon", "nom": f"{boss_donjon[mid]} ({nom})"}
                         elif dj_cite: c = {"type": "donjon", "nom": f"{T(donjons[dj_cite]['nameId'])} ({nom})"}
-                        else: c = {"type": "combat", "adversaires": [f"{n} × {nom}" if n > 1 else nom], "groupe": True}
+                        else:
+                            # Seul ou en groupe : les données du jeu ne le disent pas. On sait seulement si le monstre vit dans
+                            # une zone (groupe normal, faisable à plusieurs) ou n'apparaît que pour la quête (souvent un combat seul).
+                            c = {"type": "combat", "adversaires": [f"{n} × {nom}" if n > 1 else nom],
+                                 "origine": "zone" if monstres[mid].get("subareas", {}).get("Array") else "quete"}
                         if c not in contenu: contenu.append(c)
                     elif t == 3 and not objet_de_quete(p["parameter1"]):
                         note = f"à rapporter à {T(pnj[p['parameter0']]['nameId'])}" if p["parameter0"] in pnj else None
@@ -270,7 +302,7 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
                 vus.add(p["queteId"]); ancetres_de(p["queteId"], vus)
         return vus
     # L'alignement a son ordre imposé (plus bas) : ce passage ne concerne que les Dofus.
-    for qs_enfant, crit in (criteres.items() if (aid or dofus_id == "frigost-quetes") else []):
+    for qs_enfant, crit in (criteres.items() if (chaine or dofus_id == "frigost-quetes") else []):
         parents = set()
         for m in re.finditer(r"Qa=(\d+)", crit):
             if int(m.group(1)) in ids_chaine: parents.add(ids_chaine[int(m.group(1))])
@@ -306,7 +338,7 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
             else:  # boucle dans les données : on garde l'ordre restant tel quel plutôt que de bloquer
                 sortie += restant; break
         return sortie
-    if aid or dofus_id == "frigost-quetes":
+    if chaine or dofus_id == "frigost-quetes":
         resultat = tri_topologique(resultat)
 
     # Alignement : le jeu impose l'ordre, une quête par niveau d'alignement, de 1 à 100. Les données ne relient pas
@@ -317,7 +349,7 @@ for dofus_id, pref, aid in DOFUS + [(a, p, None) for a, p, _ in ALIGNEMENT]:
         for k, r in enumerate(resultat):
             r["prerequis"] = [p for p in r["prerequis"] if not (p.get("type") == "quete" and p.get("queteId") in ids_serie)]
             if k > 0: r["prerequis"].insert(0, prereq_quete(resultat[k - 1]["id"]))
-    elif not aid and dofus_id != "frigost-quetes":
+    elif not chaine and dofus_id != "frigost-quetes":
         # Une quête par niveau d'alignement : la quête n° N se fait à l'alignement N − 1 (« Cliquetis fou » = n° 1, alignement 0).
         # À un même niveau, la quête de la chaîne est celle qui suit la précédente (« Qf ») ; les autres, et celles sans
         # niveau d'alignement, sont des quêtes annexes : facultatives, sans numéro, et rien n'en dépend.

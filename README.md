@@ -207,6 +207,7 @@ Restaurer (sur un ordinateur avec PostgreSQL et GnuPG) :
 gpg -d sauvegarde-AAAA-MM-JJ.tar.gz.gpg | tar xz
 psql "<chaîne de connexion>" -f sauvegarde/comptes.sql   # d'abord les comptes
 psql "<chaîne de connexion>" -f sauvegarde/public.sql    # puis le site
+psql "<chaîne de connexion>" -f sauvegarde/droits.sql    # puis les droits (sinon un projet neuf laisse tout modifiable)
 ```
 Sur la base actuelle, restaurer une table abîmée se fait plutôt table par table : demander de l'aide avant.
 

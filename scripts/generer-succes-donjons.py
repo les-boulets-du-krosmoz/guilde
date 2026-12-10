@@ -32,6 +32,13 @@ ach = {a["id"]: a for a in refs("achievements.json")}
 ch = {c["id"]: c for c in refs("challenges.json")}
 mon = {m["id"]: m for m in refs("monsters.json")}
 donjons_jeu = [d for d in refs("dungeons.json") if any(a in ach for a in d["achievements"]["Array"])]
+# Un même succès peut être listé par plusieurs donjons : la Tempête de l'Eliocalypse reprend ceux des quatre Cavaliers,
+# déjà dans leur propre donjon. Chaque succès ne reste que dans le donjon qui en liste le moins (celui de son boss),
+# sinon il apparaissait en double dans le tableau et comptait deux fois dans le total.
+proprietaire = {}
+for d in sorted(donjons_jeu, key=lambda d: len(d["achievements"]["Array"])):
+    for a in d["achievements"]["Array"]:
+        proprietaire.setdefault(a, d["id"])
 
 def nom_monstre(mid):
     m = mon.get(mid)
@@ -149,7 +156,7 @@ for d in donjons_jeu:
     # chaque série commençant par « Vaincre » : on en fait une ligne par boss.
     groupes, courant = [], []
     for aid in d["achievements"]["Array"]:
-        if aid not in ach:
+        if aid not in ach or proprietaire[aid] != d["id"]:
             continue
         est_victoire = not re.match(r"^.*? \(.+\)$", T(ach[aid]["nameId"]))
         # Nouveau boss seulement si le groupe en cours a déjà sa victoire : un donjon à un seul boss

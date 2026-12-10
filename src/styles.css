@@ -185,9 +185,45 @@ input, select {
 .quete > input { width: 22px; height: 22px; margin-top: 3px; flex-shrink: 0; accent-color: var(--vert); padding: 0; }
 .quete--faite { background: var(--fond-nav); opacity: 0.85; }
 .quete--actuelle { background: var(--carte-haute); border: 2px solid var(--or); opacity: 1; }
-.quete__corps { display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+/* Série de l'autre camp : une croix à la place de la case, la carte grisée (elle s'ouvre toujours pour lire). */
+.quete--bloquee { background: var(--fond-nav); }
+.quete--bloquee > .quete__corps { opacity: 0.55; }
+.quete__croix { margin-top: 3px; }
+/* Série de l'autre camp : la condition non respectée, en rouge au-dessus de la liste. */
+.encart.encart--condition strong { color: var(--rouge); }
+/* flex-basis 0 et min-width 0 : le corps reste toujours à côté de la case, même avec un long titre (sinon il passe dessous). */
+.quete__corps { display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
 .quete__titre { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .quete__titre label, .quete__nom { font-size: 17px; font-weight: 600; }
+/* Séries de boss : titre sur une ligne, le nom se coupe (…) plutôt que de faire grandir la carte. */
+.quete__titre--ligne { flex-wrap: nowrap; }
+.quete__titre--ligne > * { flex-shrink: 0; }
+.quete__titre--ligne > .quete__nom { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quete__niv { white-space: nowrap; }
+/* Séries de boss (Tour du monde, Emma) : la case est centrée sur la ligne du titre, à hauteur de l'icône du donjon. */
+.quete--boss > input, .quete--boss > .quete__croix { margin-top: 4px; }
+/* Une étiquette passe entière à la ligne suivante si elle peut ; trop longue pour la carte, elle se coupe entre deux
+   mots (jamais au milieu de coordonnées) au lieu de déborder et de forcer le téléphone à dézoomer. */
+.quete__titre .etiquette { max-width: 100%; overflow-wrap: anywhere; }
+.sans-coupure { white-space: nowrap; }
+/* Mobile, séries de boss : icône, nom (sur deux lignes au besoin, plus de « … ») et flèche sur la première ligne ;
+   niveau, donjon et badges dessous, sur toute la largeur de la carte. */
+@media (max-width: 640px) {
+  .quete--boss { padding: 16px 14px; gap: 12px; }
+  .quete__titre--ligne { flex-wrap: wrap; gap: 8px 10px; }
+  .quete__titre--ligne > * { order: 2; }
+  .quete__titre--ligne > .icone-donjon { order: 0; }
+  .quete__titre--ligne > .quete__nom { order: 0; flex: 1 1 0; min-width: 0; white-space: normal; overflow: visible; }
+  .quete__titre--ligne > .quete__deplier { order: 1; }
+  .quete__titre--ligne::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -8px; }
+  .quete__titre--ligne > .quete__niv { font-size: 13px; }
+  /* Autres cartes : nom et flèche sur la première ligne, indicateurs, niveau et badges dessous. Le ::after sert de
+     retour à la ligne entre les deux (il passe juste après la flèche). */
+  .quete__titre:not(.quete__titre--ligne) > * { order: 2; }
+  .quete__titre:not(.quete__titre--ligne) > .quete__nom { order: 0; flex: 1 1 0; min-width: 0; }
+  .quete__titre:not(.quete__titre--ligne) > .quete__deplier { order: 1; }
+  .quete__titre:not(.quete__titre--ligne)::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -8px; }
+}
 .etiquettes { display: flex; gap: 8px; flex-wrap: wrap; }
 .etiquette { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; }
 .etiquette--solo { background: var(--orange-fond); color: var(--or-clair); }
@@ -196,11 +232,15 @@ input, select {
 .prerequis { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .prerequis li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .prerequis__icone { font-weight: 700; width: 12px; }
+.prerequis__corps { flex: 1 1 0; min-width: 0; }
+.prerequis__corps > * + * { margin-left: 10px; }
+.prerequis__corps .etiquette { vertical-align: baseline; }
 .prerequis--ok .prerequis__icone { color: var(--vert-clair); }
 .prerequis--manque .prerequis__icone { color: var(--orange); }
 .prerequis--info .prerequis__icone { color: var(--discret); }
 .meme-stade { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: 220px; }
 .meme-stade .pastilles { justify-content: flex-end; gap: 10px; }
+@media (max-width: 640px) { .meme-stade { flex-basis: 100%; max-width: none; align-items: flex-start; padding-left: 38px; } .meme-stade .pastilles { justify-content: flex-start; } }
 
 /* ---------- Progression ---------- */
 .legende { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--texte-2); }
@@ -225,7 +265,7 @@ input, select {
   .panneau { position: static; }
 }
 
-/* ---------- Dofus cliquables et ressources ---------- */
+/* ---------- Dofus cliquables ---------- */
 .dofus { position: relative; }
 .dofus__texte { min-width: 0; flex-grow: 1; }
 .dofus__texte strong, .dofus__statut { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -241,12 +281,6 @@ input, select {
 .dofus--ok:hover { border-color: var(--dofus-accent); filter: brightness(1.08); }
 .encart { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--fond-nav); border: 1px solid var(--trait-fort); color: var(--texte-2); font-size: 14px; }
 .encart strong { color: var(--texte); }
-.ressources { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 10px; background: var(--fond-nav); border: 1px solid var(--trait-fort); }
-.ressources__entete { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
-.ressources ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.ressources li { display: flex; gap: 10px; align-items: center; min-height: 32px; font-size: 14px; flex-wrap: wrap; }
-.ressources input { width: 20px; height: 20px; padding: 0; accent-color: var(--vert); }
-.ressource--ok label { color: var(--discret); text-decoration: line-through; }
 .ou { display: inline-block; margin: 0 8px; padding: 1px 8px; border-radius: 6px; background: var(--carte-haute); color: var(--texte-2); font-size: 12px; font-weight: 600; text-decoration: none; }
 .discret-taille { font-size: 13px; }
 .etiquette--neutre { background: var(--carte-haute); color: var(--texte-2); }
@@ -256,8 +290,9 @@ input, select {
 .quete__detail { display: flex; flex-direction: column; gap: 10px; }
 .quete__titre { width: 100%; }
 .badge--alerte { background: var(--orange-fond); color: var(--orange); font-size: 12px; font-weight: 600; padding: 3px 10px; }
+/* Apprentissage d'ordre dans la série d'un camp. */
+.badge--ordre { background: var(--bleu-fond); color: var(--violet-libre); font-size: 12px; font-weight: 600; padding: 3px 10px; white-space: nowrap; }
 .serie { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.serie .ressources { align-self: stretch; }
 
 /* ---------- Badges des Dofus ---------- */
 .badges-dofus { display: flex; gap: 14px; flex-wrap: wrap; padding: 4px 0; }
@@ -369,6 +404,12 @@ input, select {
 @media (max-width: 640px) {
   .ligne-avis__recompense { min-width: 0; text-align: left; }
   .ligne-avis__detail, .ligne-avis__verrou { padding-left: 16px; }
+  /* La ligne passe sur deux rangs : case, image, nom et flèche en haut (la flèche reste au bout du nom),
+     protection, prérequis et récompense dessous. */
+  .ligne-avis__tete > * { order: 2; }
+  .ligne-avis__tete > input, .ligne-avis__tete > .image-avis, .ligne-avis__tete > .ligne-avis__nom { order: 0; }
+  .ligne-avis__tete > .ligne-avis__deplier { order: 1; }
+  .ligne-avis__nom { flex: 1 1 calc(100% - 22px - 32px - 44px - 3 * 14px); min-width: 0; }
 }
 
 /* ---------- Jauges du profil (avis, archimonstres) ---------- */
@@ -390,9 +431,11 @@ a.jauge__nom:hover { color: var(--or); }
   width: max-content; max-width: min(280px, 80vw); padding: 8px 12px; border-radius: 8px;
   background: #0f0e0b; border: 1px solid var(--trait-fort); color: var(--texte);
   font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; text-decoration: none;
-  visibility: hidden; opacity: 0; transition: opacity 0.12s; pointer-events: none;
+  display: none; pointer-events: none;
 }
-.etat:hover .etat__bulle, .etat:focus .etat__bulle { visibility: visible; opacity: 1; }
+/* Bulle cachée = retirée de la page (display) : cachée seulement (visibility), elle dépassait à droite sur mobile et
+   forçait le téléphone à dézoomer. */
+.etat:hover .etat__bulle, .etat:focus .etat__bulle { display: block; }
 .etiquette.etat { text-decoration: underline dotted; }
 
 /* Information non vérifiée en jeu : la fiche l'écrit avec « (à confirmer) ». */
@@ -475,7 +518,7 @@ a.jauge__nom:hover { color: var(--or); }
 .succes:disabled { cursor: default; }
 .succes { position: relative; }
 .succes--afaire { border-color: var(--rouge); color: var(--rouge); background: rgba(var(--rouge-rgb), 0.08); }
-.succes:hover .etat__bulle, .succes:focus-visible .etat__bulle { visibility: visible; opacity: 1; }
+.succes:hover .etat__bulle, .succes:focus-visible .etat__bulle { display: block; }
 .succes--fait { border-color: var(--vert); color: var(--vert); background: rgba(var(--vert-rgb), 0.10); }
 .succes__nb { min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--fond-nav); color: var(--texte); font-size: 11px; text-align: center; }
 .objectif__note { color: var(--orange); }
@@ -720,9 +763,6 @@ a.jauge__nom:hover { color: var(--or); }
 .carte--statut-indispo { border-color: var(--rouge); }
 
 /* Déroulé d'une quête (objectifs du jeu) */
-.quete__deroule { margin: 8px 0; }
-.quete__deroule summary { cursor: pointer; color: var(--texte-2); font-size: 14px; }
-.quete__deroule ol { margin: 6px 0 0; padding-left: 22px; font-size: 14px; color: var(--texte-2); }
 .quete__deroule li { margin: 2px 0; }
 
 /* Étapes indépendantes : pas cochées automatiquement par les étapes suivantes */
@@ -1007,7 +1047,7 @@ a.jauge__nom:hover { color: var(--or); }
 .quetes-liees { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
 .quetes-liees__titre { font-size: 13px; font-weight: 600; color: var(--texte-2); }
 .quetes-liees ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.quetes-liees li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.quetes-liees li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
 .quetes-liees__nom { font-size: 14px; }
 .quetes-liees--faite .quetes-liees__nom { color: var(--discret); text-decoration: line-through; }
 .tableau-succes__liees { font-size: 13px; white-space: nowrap; }
@@ -1198,6 +1238,8 @@ a.jauge__nom:hover { color: var(--or); }
 /* Montants en kamas : le nombre suivi du symbole du jeu (vectoriel) */
 .montant-kamas { display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; }
 .kamas { display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+/* Tête de mort des guides de boss : collée au nom du monstre qui peut tuer d'un coup */
+.tete-de-mort { display: inline-block; vertical-align: -0.15em; margin-left: 0.2em; flex-shrink: 0; }
 .vente__hdv.montant-kamas { text-decoration: line-through; }
 
 /* Accueil : la liste des recherches de groupe défile dans la carte au lieu de l'agrandir */
@@ -1256,7 +1298,7 @@ a.jauge__nom:hover { color: var(--or); }
 
 /* Quêtes liées non réalisables (alignement d'un autre camp) : une croix à la place de la case, en grisé */
 .quetes-liees--impossible { opacity: 0.5; }
-.quetes-liees--impossible .quetes-liees__nom { text-decoration: line-through; text-decoration-color: var(--discret); }
+/* Pas de texte barré : barré se lit « fait ». La croix et le gris suffisent. */
 .quetes-liees__croix { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; box-sizing: border-box; border-radius: 5px;
   border: 1px solid var(--trait-fort); color: var(--rouge); font-weight: 700; font-size: 13px; flex-shrink: 0; }
 
@@ -1387,7 +1429,10 @@ a.jauge__nom:hover { color: var(--or); }
 /* Page Donjons */
 .donjons__tete { padding-bottom: 0 !important; }
 .donjons__tete h1 { margin-bottom: 10px; }
-.guides-boss { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.guides-boss__outils { display: flex; flex-direction: column; gap: 10px; margin: 14px 0 4px; }
+.guides-boss__outils input[type="search"] { max-width: 480px; }
+.guides-boss__groupe h2 { margin: 22px 0 0; font-size: 18px; display: flex; align-items: baseline; gap: 8px; }
+.guides-boss { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .guides-boss__carte { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; }
 .guides-boss__carte:hover { border-color: var(--trait-fort); }
 .guides-boss__carte img { object-fit: contain; flex-shrink: 0; }
@@ -1396,9 +1441,49 @@ a.jauge__nom:hover { color: var(--or); }
 .fiche-boss__tete { display: flex; gap: 16px; align-items: flex-start; padding-right: 36px; }
 .fiche-boss__tete h2 { margin: 0; }
 .fiche-boss__tete p { margin: 2px 0 8px; }
-.fiche-boss__stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.fiche-boss__stats li { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--trait); font-size: 12px; }
+.fiche-boss__stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; }
+.fiche-boss__stats li { display: inline-flex; align-items: center; gap: 5px; }
 .fiche-boss__stats strong { font-size: 14px; }
+.fiche-boss__stats-nom { color: var(--texte-2); }
+.fiche-boss__res { gap: 12px !important; flex-wrap: wrap; }
+.fiche-boss__res > span { display: inline-flex; align-items: center; gap: 4px; }
+.fiche-boss__neutre { display: inline-block; width: 16px; height: 16px; margin: 1px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d8d2c6, #8f887c 60%, #5d584f); box-shadow: 0 0 0 1px #3d3a34; flex-shrink: 0; }
+.fiche-boss__encart { padding: 14px 16px; border: 1px solid var(--trait-fort); border-radius: 12px; background: var(--carte-haute); }
+.fiche-boss__encart ol { margin: 10px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.fiche-boss__tableau { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 14px; }
+.fiche-boss__tableau th, .fiche-boss__tableau td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--trait-fort); }
+.fiche-boss__tableau thead th { color: var(--texte-2); font-weight: 600; font-size: 13px; }
+.fiche-boss__tableau tbody th { font-weight: 600; white-space: nowrap; }
+.fiche-boss__schema { margin: 12px 0 4px; }
+.fiche-boss__schema img { display: block; width: 100%; max-width: 600px; height: auto; border-radius: 12px; }
+.fiche-boss__schema figcaption { margin-top: 6px; }
+.viseur { display: flex; flex-direction: column; gap: 10px; }
+.viseur__reglages { display: flex; flex-direction: column; gap: 8px; }
+.viseur__ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.viseur__deviation { margin-left: 8px; color: var(--or-clair); }
+.viseur__resultat { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--carte-haute); border: 1px solid var(--trait-fort); }
+/* couleurs de la salle du Comte en jeu : damier de sol, blocs marron foncé, trous blancs, neige autour */
+.viseur__carte { width: 100%; max-width: 760px; height: auto; display: block; background: #e9ecf2; border-radius: 12px; touch-action: manipulation; }
+.viseur__case { fill: #9a5a38; stroke: #6e3d22; stroke-width: 0.8; cursor: pointer; }
+.viseur__case--clair { fill: #bc7856; }
+.viseur__case:hover { stroke: #fff8e6; stroke-width: 2; }
+.viseur__case--mur { fill: #5e3018; stroke: #3b1d0c; stroke-width: 1.2; }
+.viseur__case--trou { fill: #f4f5f8; stroke: #b9bcc4; cursor: default; }
+.viseur__case--orange { fill: #d2511a; stroke: #8f3209; }
+.viseur__case--bleu { fill: #2e659d; stroke: #1b3f66; }
+.viseur__case--viser { fill: #ffd24a; stroke: #3a2a00; stroke-width: 2.2; }
+.viseur__case--bloquee { fill: #ff7a6b; stroke: #5a0a00; }
+.viseur__trait { stroke-width: 2; stroke-dasharray: 5 4; pointer-events: none; }
+.viseur__trait--viser { stroke: #ffe38a; }
+.viseur__trait--cible { stroke: #fff1ec; }
+.viseur__vous { fill: #4fa3e0; stroke: #ffffff; stroke-width: 2.5; }
+.viseur__allie { fill: #8fdcff; stroke: #0e2436; stroke-width: 2; }
+.viseur__monstre { fill: #c4222b; stroke: #ffffff; stroke-width: 2; }
+.viseur__monstre--cible { stroke: #ffd24a; stroke-width: 3.5; }
+.viseur__mire { fill: #3a2a00; stroke: #ffd24a; stroke-width: 1.5; }
+.fiche-boss__repli > summary { cursor: pointer; width: fit-content; }
+.fiche-boss__repli > summary h3 { display: inline; margin: 0; }
+.fiche-boss__repli[open] > summary { margin-bottom: 6px; }
 .fiche-boss__statut { margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(224, 178, 92, 0.1); font-size: 14px; }
 .fiche-boss__section h3 { margin: 0 0 6px; font-size: 15px; color: var(--or-clair); }
 .fiche-boss__section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; line-height: 1.55; }
@@ -1410,3 +1495,242 @@ a.jauge__nom:hover { color: var(--or); }
 .index-liees ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .fiche-boss__alerte { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 160, 80, 0.5); background: rgba(255, 140, 60, 0.1); color: var(--orange); font-size: 14px; }
 .fiche-boss__alerte p { margin: 0; }
+
+/* Mémo des guides de boss : l'essentiel avant le combat, toujours visible ; le reste est replié dans « Détails ». */
+.memo { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--trait-fort); border-radius: 12px; background: var(--carte-haute); }
+.memo__bloc { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; row-gap: 2px; }
+.memo__icone { grid-row: 1 / span 2; display: flex; justify-content: center; padding-top: 1px; }
+.memo__icone .tete-de-mort { margin-left: 0; vertical-align: 0; }
+.memo__bloc h3 { margin: 0; font-size: 15px; color: var(--or-clair); }
+.memo__bloc ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.55; }
+.memo__bloc li.memo__sous { margin-left: 18px; list-style-type: circle; }
+.icone-memo { display: block; flex-shrink: 0; }
+.icone-memo--savoir path, .icone-memo--savoir circle { fill: var(--rouge); }
+.fiche-boss__invu { display: inline-flex; align-items: center; margin-right: 6px; }
+.icone-memo__bouclier { fill: var(--vert); }
+.icone-memo__barre { stroke: var(--rouge); }
+.icone-memo--conseil > path:first-child { fill: var(--or); }
+.fiche-boss__details-corps { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+
+.etiquette--strat { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.etiquette--strat:hover { filter: brightness(1.15); }
+.etiquette--strat:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.etiquette__strat { padding-left: 8px; border-left: 1px solid currentColor; text-decoration: underline; text-underline-offset: 3px; }
+.combats-tactiques { display: flex; flex-direction: column; gap: 20px; margin-top: 18px; }
+.combats-tactiques h2 { margin: 0 0 8px; font-size: 16px; color: var(--or-clair); }
+.combats-tactiques ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.combats-tactiques li button { width: 100%; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; text-align: left; border: 1px solid var(--trait); border-radius: 10px; background: var(--carte-haute); color: var(--texte); font: inherit; cursor: pointer; }
+.combats-tactiques li button:hover { border-color: var(--trait-fort); }
+.combats-tactiques li button:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 2px; }
+.combats-tactiques li .discret { font-size: 13px; }
+.outil-memoire { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--trait); }
+.outil-memoire h3 { margin: 0; font-size: 15px; color: var(--or-clair); }
+.outil-memoire p { margin: 0; font-size: 14px; }
+.outil-memoire__palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.outil-memoire__palette .onglet { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; font-size: 14px; }
+.outil-memoire__palette kbd { font: inherit; font-size: 11px; opacity: 0.6; }
+.outil-memoire__pastille { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; flex: none; }
+.outil-memoire__pastille img { width: 22px; height: 22px; object-fit: contain; }
+.outil-memoire__pastille--occupee { border: 2px dashed var(--texte-2); }
+.outil-memoire__pastille--malzerb { background: rgba(111, 191, 90, 0.35); }
+.outil-memoire__pastille--malepik { background: rgba(217, 83, 79, 0.35); }
+.outil-memoire__pastille--maltrio { background: rgba(74, 144, 217, 0.35); }
+.outil-memoire__pastille--malbois { background: rgba(167, 123, 214, 0.4); }
+.outil-memoire__pastille--liberee { background: var(--carte-haute); border: 1px solid var(--trait-fort); }
+.outil-memoire__pastille--gomme { border: 1px solid var(--trait-fort); }
+.outil-memoire__bilan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.outil-memoire__stock { display: inline-flex; align-items: center; gap: 6px; color: var(--texte-2); }
+.outil-memoire__stock--pret { color: var(--texte); }
+.outil-memoire__stock strong { padding: 1px 8px; border-radius: 6px; background: var(--vert-fond); color: var(--vert-clair); font-size: 12px; font-weight: 600; }
+.outil-memoire__bilan .bouton { margin-left: auto; }
+.outil-memoire__carte { overflow-x: auto; border-radius: 10px; background: rgba(0, 0, 0, 0.25); padding: 8px; }
+.outil-memoire__carte svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.outil-memoire .case polygon { fill: rgba(232, 201, 160, 0.16); stroke: rgba(232, 201, 160, 0.32); stroke-width: 0.6; cursor: pointer; }
+.outil-memoire .case:hover polygon { fill: rgba(255, 255, 255, 0.12); }
+.outil-memoire .case--occupee polygon { fill: rgba(255, 255, 255, 0.14); }
+.outil-memoire .case--occupee circle { fill: var(--texte); pointer-events: none; }
+.outil-memoire .case--malzerb polygon { fill: #6fbf5a; }
+.outil-memoire .case--malepik polygon { fill: #d9534f; }
+.outil-memoire .case--maltrio polygon { fill: #4a90d9; }
+.outil-memoire .case--malbois polygon { fill: #a77bd6; }
+.outil-memoire .case--liberee polygon { fill: rgba(143, 224, 179, 0.14); }
+.outil-memoire .case--liberee path { fill: none; stroke: var(--vert-clair); stroke-width: 1.6; pointer-events: none; }
+.outil-memoire .case__reperage { pointer-events: none; }
+.outil-memoire .case__reperage circle { fill: rgba(0, 0, 0, 0.55); stroke: var(--or-clair); stroke-width: 1.2; }
+.outil-memoire .case__reperage text, .outil-memoire .case__depart { font-size: 7.5px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.outil-memoire .case__reperage text { fill: var(--or-clair); }
+.outil-memoire .case__depart { fill: var(--texte); }
+.outil-memoire .case--inefficace polygon { stroke: var(--or-clair); stroke-width: 1; stroke-dasharray: 2 1.5; }
+.outil-memoire__legende { font-size: 13px !important; }
+.outil-memoire .case__mur { fill: #7a3d10; stroke: #c06a24; stroke-width: 0.8; }
+.outil-memoire__ilots { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.outil-memoire__ilot { padding: 3px 10px; border: 1px solid var(--trait-fort); border-radius: 8px; color: var(--texte-2); }
+.outil-memoire__ilot strong { color: var(--texte); font-weight: 600; }
+.outil-memoire__ilot--complet { border-color: var(--vert); background: var(--vert-fond); color: var(--vert-clair); }
+.outil-memoire__ilot--trop { border-color: #d9534f; color: #f0a19e; }
+.outil-memoire__ilots .bouton { margin-left: auto; }
+.outil-memoire .case--vide polygon { fill: rgba(0, 0, 0, 0.45); stroke: rgba(232, 201, 160, 0.12); }
+/* En-tête d'un donjon : flèche, icône, nom et boss (le texte passe à la ligne sans pousser le reste), compteur à droite. */
+.index-liees summary.suivi-donjons__tete { display: flex; align-items: center; gap: 10px 12px; list-style: none; }
+.suivi-donjons__tete::-webkit-details-marker { display: none; }
+.suivi-donjons__tete::before { content: ""; flex-shrink: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; transition: transform 0.15s; }
+details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
+.suivi-donjons__titre { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.suivi-donjons__titre strong { font-size: 16px; }
+.onglet__compte { margin-left: 5px; }
+.suivi-donjons__quete--impossible { opacity: 0.55; }
+.suivi-donjons__quete--impossible .quetes-liees__croix { margin-right: 8px; }
+.suivi-donjons__compte { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; text-align: right; }
+.suivi-donjons__filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.suivi-donjons__filtres select { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--trait-fort); background: var(--carte-haute); color: var(--texte); font: inherit; }
+.suivi-donjons__categories { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.suivi-donjons__categories .onglet { min-height: 38px; padding: 0 12px; font-size: 14px; }
+.suivi-donjons__quetes { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.suivi-donjons__quetes > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 10px; border-left: 3px solid var(--trait-fort); border-radius: 6px; background: rgba(255, 255, 255, 0.02); }
+.suivi-donjons__nom { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.suivi-donjons__objectif { flex-basis: 100%; }
+.suivi-donjons__attente { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; }
+.repetables { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.repetables__zone h2 { margin: 6px 0; font-size: 16px; color: var(--or-clair); }
+.repetables__zone ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.repetables__zone li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.025); }
+.repetables__delai { font-size: 13px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--trait-fort); color: var(--texte-2); }
+.repetables__delai--jour { border-color: var(--vert); color: var(--vert-clair); }
+.suivi-donjons__quete--faite { border-left-color: var(--vert) !important; background: var(--vert-fond) !important; }
+.suivi-donjons__quete--faite .suivi-donjons__nom strong { color: var(--vert-clair); }
+.suivi-donjons__quete--en-cours { border-left-color: #e0913c !important; background: rgba(224, 145, 60, 0.1) !important; }
+.suivi-donjons__quete--en-cours .suivi-donjons__nom strong { color: #f0b46e; }
+.etat-quete { position: relative; flex: none; width: 24px; height: 24px; padding: 0; border-radius: 6px; border: 2px solid var(--trait-fort); background: transparent; cursor: pointer; }
+.etat-quete::after { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 700; line-height: 1; }
+.etat-quete--en-cours { border-color: #e0913c; background: rgba(224, 145, 60, 0.35); }
+.etat-quete--en-cours::after { content: "…"; color: #fff; }
+.etat-quete--faite { border-color: var(--vert); background: var(--vert); }
+.etat-quete--faite::after { content: "✓"; color: #0f1a14; }
+.etat-quete:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 2px; }
+.repetables__remise { margin: 0; font-size: 14px; color: var(--texte-2); }
+.repetables__pnj, .repetables__ressources { flex-basis: 100%; font-size: 13px; color: var(--texte-2); }
+.repetables__gains { flex-basis: 100%; font-size: 13px; color: var(--or-clair); }
+
+/* ---------- Statistiques (officiers) ---------- */
+.stats__periodes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.stats__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stats__liste--details { margin: 8px 0 0 16px; padding-left: 12px; border-left: 1px solid var(--trait-fort); gap: 6px; }
+.stats__liste--details .stats__nom { color: var(--texte-2); font-size: 0.92em; }
+.stats__ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+.stats__nom { min-width: 0; overflow-wrap: anywhere; }
+.stats__nombre { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.stats__barre { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--trait); overflow: hidden; }
+.stats__barre > span { display: block; height: 100%; border-radius: 3px; background: var(--or); }
+.stats__liste--details .stats__barre > span { background: rgba(var(--or-rgb), 0.55); }
+.stats__jamais { margin-top: 14px; }
+.stats__moi { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--trait-fort); border-radius: 10px; cursor: pointer; }
+.stats__moi input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--vert); flex: none; }
+.stats__moi > span { display: grid; gap: 2px; }
+
+/* Guides de boss sur mobile : une ligne par boss et un en-tête de fiche plus court */
+@media (max-width: 700px) {
+  .guides-boss__carte { flex-direction: row; padding: 10px 12px; gap: 12px; }
+  .guides-boss__carte img { width: 48px; height: 48px; }
+  .guides-boss__carte .etiquette { font-size: 11px; white-space: nowrap; }
+  .fiche-boss { padding: 18px 16px; }
+  /* mémo : l'icône reste devant le titre, la liste prend toute la largeur */
+  .memo { padding: 12px 12px; }
+  .memo__bloc { grid-template-columns: 22px 1fr; column-gap: 8px; }
+  .memo__icone { grid-row: auto; }
+  .memo__bloc ul { grid-column: 1 / -1; padding-left: 18px; }
+  /* les caractéristiques passent sous le portrait, sur toute la largeur : deux lignes au lieu de quatre */
+  .fiche-boss__tete { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; padding-right: 0; }
+  .fiche-boss__tete > div { display: contents; }
+  .fiche-boss__tete > img { width: 64px; height: 64px; grid-row: 1 / span 2; }
+  .fiche-boss__tete h2 { grid-column: 2; padding-right: 36px; }
+  .fiche-boss__tete > div > p { grid-column: 2; }
+  .fiche-boss__stats { grid-column: 1 / -1; margin-top: 6px; gap: 6px 12px; }
+  .fiche-boss__res { gap: 9px !important; }
+}
+
+/* Enregistrement des cases (succès, quêtes) : indicateur à côté des tableaux et notification d'échec. */
+.enregistrement { font-size: 0.85rem; white-space: nowrap; }
+.enregistrement--ok { color: var(--vert); }
+.enregistrement--encours { color: var(--discret); }
+.enregistrement--echec { color: var(--rouge); font-weight: 600; }
+.notification-echec {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; max-width: min(420px, calc(100vw - 32px));
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 12px 14px; border: 1px solid var(--rouge); border-radius: 8px;
+  background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.notification-echec .lien-bouton { flex-shrink: 0; }
+/* Fiche mise à jour en cochant une quête d'alignement (une à la fois, disparaît seule). Au-dessus d'un échec éventuel. */
+.notification-fiche {
+  position: fixed; right: 16px; bottom: 16px; z-index: 49; max-width: min(420px, calc(100vw - 32px));
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 14px; border: 1px solid var(--trait-fort); border-left: 3px solid var(--vert); border-radius: 8px;
+  background: var(--carte-haute); color: var(--texte); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); font-size: 0.92rem;
+}
+.notification-fiche .lien-bouton { flex-shrink: 0; }
+.notification-fiche + .notification-echec { bottom: 84px; }
+/* Boutons « Étape en cours » et « Choix des quêtes », en bas à droite sur les longues listes de quêtes.
+   Tant qu'ils sont là, les notifications du bas passent au-dessus d'eux. */
+.navigation-flottante { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; gap: 8px; }
+.navigation-flottante__bouton { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px;
+  background: var(--carte-haute); border: 1px solid var(--trait-fort); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+.avec-navigation-flottante .notification-fiche, .avec-navigation-flottante .notification-echec { bottom: 72px; }
+.avec-navigation-flottante .notification-fiche + .notification-echec { bottom: 140px; }
+@media (max-width: 600px) {
+  .navigation-flottante { left: 16px; right: 16px; justify-content: flex-end; }
+  .navigation-flottante__bouton { padding: 10px 12px; font-size: 0.9rem; }
+}
+
+/* Combat « Malédiction de Crâ » : terrain d'élémentaires et chemins (src/components/OutilCheminsCra.tsx). */
+.cra .outil-memoire__carte svg { min-width: 520px; }
+.cra .outil-memoire__palette { align-items: center; }
+.cra__case polygon { stroke: rgba(0, 0, 0, 0.45); stroke-width: 1; }
+.cra__case--feu polygon { fill: rgba(228, 104, 63, 0.55); }
+.cra__case--eau polygon { fill: rgba(79, 163, 224, 0.55); }
+.cra__case--terre polygon { fill: rgba(150, 102, 56, 0.7); }
+.cra__case--air polygon { fill: rgba(150, 214, 200, 0.45); }
+.cra__case text { font-size: 10px; font-weight: 700; text-anchor: middle; fill: rgba(255, 255, 255, 0.85); pointer-events: none; }
+.cra__case--cliquable { cursor: pointer; }
+.cra__case--cliquable:hover polygon { stroke: #fff; stroke-width: 1.6; }
+.cra__cadenas { pointer-events: none; }
+.cra__cadenas path { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.3; }
+.cra__cadenas rect { fill: rgba(255, 255, 255, 0.85); }
+.cra__trace { pointer-events: none; }
+.cra__trace polyline { fill: none; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
+.cra__trace circle { stroke: #fff; stroke-width: 1.5; }
+.cra__trace--perso polyline { stroke-dasharray: 7 5; }
+.cra__trace--feu polyline { stroke: #ff5a36; } .cra__trace--feu circle { fill: #ff5a36; }
+.cra__trace--eau polyline { stroke: #2f9bff; } .cra__trace--eau circle { fill: #2f9bff; }
+.cra__trace--terre polyline { stroke: #d39a5c; } .cra__trace--terre circle { fill: #d39a5c; }
+.cra__trace--air polyline { stroke: #9be86a; } .cra__trace--air circle { fill: #9be86a; }
+.cra__pastille { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.cra__pastille--feu { background: #ff5a36; } .cra__pastille--eau { background: #2f9bff; }
+.cra__pastille--terre { background: #d39a5c; } .cra__pastille--air { background: #9be86a; }
+.cra__repere { font-size: 10px; fill: var(--texte-2); text-anchor: middle; }
+.cra__export { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.cra__export pre { margin: 0; flex: 1 1 260px; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.3); font-size: 13px; white-space: pre-wrap; }
+.cra__rail polygon { fill: rgba(255, 255, 255, 0.03); stroke: rgba(232, 201, 160, 0.35); stroke-width: 1; stroke-dasharray: 3 2; cursor: pointer; }
+.cra__rail:hover polygon { fill: rgba(255, 255, 255, 0.1); }
+.cra__rail--attente polygon { stroke: var(--or-clair); stroke-width: 1.4; }
+.cra__rail--ici polygon { fill: rgba(232, 201, 160, 0.18); stroke-dasharray: none; }
+.cra__rail text { font-size: 8px; font-weight: 700; text-anchor: middle; fill: var(--texte); pointer-events: none; }
+.cra__oeil { pointer-events: none; }
+.cra__oeil path { fill: #f3efe4; stroke: #2a1d10; stroke-width: 1.2; }
+.cra__oeil circle { fill: #8a2a1a; }
+.cra__case--hors-portee { opacity: 0.35; }
+.cra__case--face polygon { stroke: #fff; stroke-width: 2.4; }
+.cra__case--alignee polygon { stroke: var(--or-clair); stroke-width: 1.6; }
+.cra__utile { fill: none; stroke: #fff; stroke-width: 2.2; stroke-dasharray: 4 3; pointer-events: none; }
+.cra__element { display: inline-flex; align-items: center; gap: 6px; }
+.cra__element .lien-bouton { font-size: 13px; }
+.cra__combat { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.25); }
+.cra__combat p { flex: 1 1 320px; margin: 0; font-size: 14px; }
+.cra__combat-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cra__case--neutre polygon { fill: rgba(140, 140, 140, 0.35); }
+.cra__case--neutre text { fill: rgba(255, 255, 255, 0.5); }
+.cra__sans-perte { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.6; stroke-dasharray: 2 3; pointer-events: none; }
+.cra__conseils { flex: 1 1 320px; }
+.cra__conseils ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.cra__conseils li + li { margin-top: 2px; }
+.cra__rail--suivant polygon { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.4; stroke-dasharray: 2 2; }
+.cra__utile--premier { stroke-width: 3.4; stroke-dasharray: none; }
