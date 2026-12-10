@@ -47,8 +47,25 @@ const entete = version ? `**Nouveautés du site — version ${version}** (${date
 const pied = process.env.SITE_URL ? `\n${process.env.SITE_URL}` : "";
 const messages = [];
 let courant = entete;
-for (const l of lignes) {
-  const puce = `\n• ${l}`;
+// Une ligne plus longue qu'un message (Discord refuserait l'envoi au milieu de l'annonce) est coupée entre deux
+// phrases, ou à défaut entre deux mots ; la suite garde un retrait pour se lire comme la même puce.
+const MAX_LIGNE = LIMITE_DISCORD - 80;
+function morceaux(l) {
+  if (l.length <= MAX_LIGNE) return [l];
+  const sortie = [];
+  let reste = l;
+  while (reste.length > MAX_LIGNE) {
+    const zone = reste.slice(0, MAX_LIGNE);
+    let coupe = Math.max(zone.lastIndexOf(". "), zone.lastIndexOf(" ; "));
+    coupe = coupe > MAX_LIGNE / 3 ? coupe + 1 : zone.lastIndexOf(" ");
+    if (coupe <= 0) coupe = MAX_LIGNE;
+    sortie.push(reste.slice(0, coupe).trim());
+    reste = reste.slice(coupe).trim();
+  }
+  return [...sortie, reste];
+}
+for (const [i, l] of lignes.flatMap((x) => morceaux(x).map((m, j) => [j, m]))) {
+  const puce = i === 0 ? `\n• ${l}` : `\n   ${l}`;
   if (courant.length + puce.length > LIMITE_DISCORD) {
     messages.push(courant);
     courant = version ? `**Version ${version} (suite)**` : `**Nouveautés du site (suite)**`;
