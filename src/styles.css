@@ -202,8 +202,10 @@ input, select {
 .quete__niv { white-space: nowrap; }
 /* Séries de boss (Tour du monde, Emma) : la case est centrée sur la ligne du titre, à hauteur de l'icône du donjon. */
 .quete--boss > input, .quete--boss > .quete__croix { margin-top: 4px; }
-/* Une étiquette ne se coupe jamais en deux lignes : elle passe entière à la ligne suivante. */
-.quete__titre .etiquette { white-space: nowrap; }
+/* Une étiquette passe entière à la ligne suivante si elle peut ; trop longue pour la carte, elle se coupe entre deux
+   mots (jamais au milieu de coordonnées) au lieu de déborder et de forcer le téléphone à dézoomer. */
+.quete__titre .etiquette { max-width: 100%; overflow-wrap: anywhere; }
+.sans-coupure { white-space: nowrap; }
 /* Mobile, séries de boss : icône, nom (sur deux lignes au besoin, plus de « … ») et flèche sur la première ligne ;
    niveau, donjon et badges dessous, sur toute la largeur de la carte. */
 @media (max-width: 640px) {
@@ -429,9 +431,11 @@ a.jauge__nom:hover { color: var(--or); }
   width: max-content; max-width: min(280px, 80vw); padding: 8px 12px; border-radius: 8px;
   background: #0f0e0b; border: 1px solid var(--trait-fort); color: var(--texte);
   font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; text-decoration: none;
-  visibility: hidden; opacity: 0; transition: opacity 0.12s; pointer-events: none;
+  display: none; pointer-events: none;
 }
-.etat:hover .etat__bulle, .etat:focus .etat__bulle { visibility: visible; opacity: 1; }
+/* Bulle cachée = retirée de la page (display) : cachée seulement (visibility), elle dépassait à droite sur mobile et
+   forçait le téléphone à dézoomer. */
+.etat:hover .etat__bulle, .etat:focus .etat__bulle { display: block; }
 .etiquette.etat { text-decoration: underline dotted; }
 
 /* Information non vérifiée en jeu : la fiche l'écrit avec « (à confirmer) ». */
@@ -514,7 +518,7 @@ a.jauge__nom:hover { color: var(--or); }
 .succes:disabled { cursor: default; }
 .succes { position: relative; }
 .succes--afaire { border-color: var(--rouge); color: var(--rouge); background: rgba(var(--rouge-rgb), 0.08); }
-.succes:hover .etat__bulle, .succes:focus-visible .etat__bulle { visibility: visible; opacity: 1; }
+.succes:hover .etat__bulle, .succes:focus-visible .etat__bulle { display: block; }
 .succes--fait { border-color: var(--vert); color: var(--vert); background: rgba(var(--vert-rgb), 0.10); }
 .succes__nb { min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--fond-nav); color: var(--texte); font-size: 11px; text-align: center; }
 .objectif__note { color: var(--orange); }

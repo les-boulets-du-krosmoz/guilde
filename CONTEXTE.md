@@ -80,10 +80,13 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   (membre et persos) et données de la page lus en parallèle, morceau JS de la page demandée chargé dès l'ouverture
   (App.tsx), ancêtres des quêtes gardés en cache (lib/quetes.ts). Reste incompressible : 2 allers-retours (session,
   puis données de la page) et la région du projet Supabase.
-- Page Quêtes, chargement en deux temps : une fois par perso (perso, ses quêtes de toutes les séries, guilde,
-  souhaits, succès) ; par série (quêtes de la guilde pour « au même stade », aides), gardé en mémoire par préfixe.
-  Les cases, le compteur, les quêtes liées et les prérequis d'autres séries viennent tous des quêtes du perso :
-  changer de série ne fait plus attendre le serveur.
+- Page Quêtes, chargement en trois temps : à l'ouverture, le perso, ses quêtes de la série affichée, la guilde, les
+  souhaits et les succès ; aussitôt en arrière-plan, ses quêtes de toutes les séries (fusionnées sans écraser les
+  cases touchées entre-temps : ref `touchees`) ; par série, les quêtes de la guilde (« au même stade ») et les aides,
+  gardées en mémoire par préfixe. Série pas encore lue : « Chargement… » au lieu d'une liste décochée. Les cases, le
+  compteur, les quêtes liées et les prérequis d'autres séries viennent des quêtes du perso.
+- Mobile : une bulle d'aide cachée est en display: none (cachée en visibility, elle élargissait la page et forçait
+  à dézoomer). Vérifier la largeur de page à 360 px après tout ajout d'étiquette.
 
 ## Déploiement
 - Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 à 028 passées en production le 9 décembre (vérification toute à « oui »). Reste : relancer la 028 juste après la fusion dans main (elle ne fait que monter les fiches), puis la vérification.

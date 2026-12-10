@@ -22,7 +22,8 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 - Chargement : le site et la page Quêtes s'ouvrent plus vite (moins d'allers-retours avec le serveur à l'ouverture).
 - Quêtes et succès : « À jour depuis 15:32 », qui donnait l'heure d'ouverture de la page, devient « Modifié hier à 18:42 » : la dernière case cochée, puis l'heure de chaque enregistrement (comme la date des métiers).
 - Alignement : cocher une quête enregistre la fiche et les cases en même temps, donc plus vite.
-- Quêtes : en changeant de série, les cases et le compteur sont justes tout de suite. Avant, la liste s'affichait décochée puis se cochait toute seule environ 2 s plus tard, le temps de tout relire. « Au même stade » et les aides arrivent juste après, et une série déjà ouverte est gardée.
+- Quêtes : en changeant de série, les cases et le compteur sont justes tout de suite. Avant, la liste s'affichait décochée puis se cochait toute seule environ 2 s plus tard, le temps de tout relire. À l'ouverture, seule la série affichée est lue ; les autres le sont juste après, en arrière-plan. Si on change de série avant, « Chargement… » s'affiche le temps de la lire, au lieu d'une liste décochée.
+- Tour du monde et Emma Tom Pouce sur mobile : un nom de donjon trop long passe à la ligne au lieu de déborder (les coordonnées restent entières), et les bulles d'aide cachées ne dépassent plus de l'écran : le téléphone n'a plus besoin de dézoomer.
 - Persos : nouvelle classe Bellaphone (arrivée en jeu avec la mise à jour 3.8).
 - Tour du monde et Emma Tom Pouce sur mobile : la case est alignée sur l'icône et le nom, le nom passe sur deux lignes au lieu d'être coupé, et le donjon et le niveau ont leur propre ligne sur toute la largeur de la carte. Une étiquette ne se coupe plus en deux.
 - Quêtes liées : le niveau est aligné sur le nom de la quête.
