@@ -664,6 +664,14 @@ export const DOFUS: Dofus[] = [
   { id: "dokoko", nom: "Dokoko", succes: "Koko Boy", couleur: "#7b4a2a", accent: "#c49a6c", quetes: QUETES_JEU.dokoko },
   { id: "glaces", nom: "Glaces", succes: "Œuf à la neige", couleur: "#8fd3f0", quetes: QUETES_JEU.glaces },
   { id: "sylvestre", nom: "Sylvestre", succes: "En attendant le printemps", couleur: "#5a9e4b", accent: "#8fcf7e", quetes: QUETES_JEU.sylvestre },
+  { id: "forgelave", nom: "Forgelave", succes: "Entre le marteau et l'enclume", couleur: "#8f5032", accent: "#e5b03b", quetes: QUETES_JEU.forgelave ?? [] },
+  { id: "abyssal", nom: "Abyssal", succes: "Abysses", couleur: "#4c98a7", accent: "#72e1ca", quetes: QUETES_JEU.abyssal ?? [] },
+  { id: "nebuleux", nom: "Nébuleux", succes: "Je rêvais d'un autre monde", couleur: "#7c8ad2", accent: "#c0cded", quetes: QUETES_JEU.nebuleux ?? [] },
+  { id: "cauchemar", nom: "Cauchemar", succes: "Eliocalypse : Réminiscence", couleur: "#6f3b28", accent: "#b0dfb0", quetes: QUETES_JEU.cauchemar ?? [] },
+  { id: "dofoozbz", nom: "Dofoozbz", succes: "Question d'équilibre", couleur: "#db6d35", accent: "#f0ac71", quetes: QUETES_JEU.dofoozbz ?? [] },
+  { id: "dokille", nom: "Dokille", succes: "Trophée de chasse", couleur: "#588fc4", accent: "#92c7f0", quetes: QUETES_JEU.dokille ?? [] },
+  // Aucun succès du jeu ne regroupe ces quêtes : « Le nouveau gardien » fait créer le Dofus (liste dans le script d'import).
+  { id: "source", nom: "Source", succes: "", couleur: "#6fc2a8", accent: "#e8d97e", quetes: QUETES_JEU.source ?? [] },
 ];
 
 // La liste de toutes les quêtes (Dofus et autres séries) est dans series.ts.

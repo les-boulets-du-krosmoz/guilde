@@ -53,10 +53,14 @@ METIERS_SITE = {"Alchimiste", "Bûcheron", "Chasseur", "Mineur", "Paysan", "Pêc
 DOFUS = [  # id du site, préfixe, succès du jeu qui donne le Dofus
     ("veilleurs", "ve", 1187), ("dorigami", "dg", 3078), ("cawotte", "cw", 992), ("argente", "ag", 1679),
     ("vulbis", "vu", 2198), ("tachete", "ta", 3082), ("dokoko", "dko", 1397), ("glaces", "gl", 922), ("sylvestre", "sy", 7761),
+    # Ajoutés en décembre 2026 (données 3.8).
+    ("forgelave", "fl", 1656), ("abyssal", "aby", 1498), ("nebuleux", "neb", 1188), ("cauchemar", "cau", 5162),
+    ("dofoozbz", "dzb", 8855), ("dokille", "dki", 980),
 ]
 # Séries sans succès du jeu qui les regroupe : quêtes données à la main (id du site -> préfixe, quêtes du jeu).
 # Argenté Scintillant : « Le silence est d'Aure » donne le Dofus et demande « Dans la gueule du Dragon ».
-LISTES = {"argente-scintillant": ("asc", [2048, 2051])}
+# Source (3.8) : la chaîne de la zone de la Source, de « Open Source » à « Le nouveau gardien » qui fait créer le Dofus.
+LISTES = {"argente-scintillant": ("asc", [2048, 2051]), "source": ("so", [2551, 2552, 2568, 2569, 2570, 2571, 2572, 2573, 2574])}
 # Quêtes déjà suivies sur le site sous un autre identifiant (quêtes liées aux donjons) : on le garde, les cases cochées restent valables.
 IDS_FIXES = {2051: "dql-2051"}
 # Pour ces séries, les conditions « avoir le succès » (OA) et « posséder l'objet » (PO) deviennent des prérequis.

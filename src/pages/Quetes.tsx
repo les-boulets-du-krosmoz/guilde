@@ -31,6 +31,7 @@ import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type QueteTerminee, type SuccesDonjon } from "../lib/types";
 import { Chargement } from "./Acces";
 import { NavigationFlottante } from "../components/NavigationFlottante";
+import { CarteSerie, CatalogueSeries, ChoixSerie, Oeuf, type Progres } from "../components/CatalogueSeries";
 
 type AuMemeStade = { perso: Personnage; dispo: boolean }[];
 
@@ -71,7 +72,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   // et des membres de Brâkmar cochaient des quêtes de Bonta sans le voir).
   const campConnu = mesPersos.find((p) => p.id === persoId)?.alignement;
   const serieParDefaut = categorie.id === "alignement" ? disponibles.find((d) => d.id === (campConnu === "Brâkmar" ? "align-brakmar" : "align-bonta")) : undefined;
-  const dofusBrut = disponibles.find((d) => d.id === params.get("dofus")) ?? serieParDefaut ?? disponibles[0];
+  // Sans série dans l'adresse : la dernière ouverte dans cette catégorie (on en suit souvent plusieurs à la fois).
+  // Pas pour l'alignement : la dernière vue peut être celle de l'autre camp, on ouvre toujours celle du perso.
+  const demandee = disponibles.find((d) => d.id === params.get("dofus"));
+  const derniere = categorie.id === "alignement" ? undefined : disponibles.find((d) => d.id === lireDerniereSerie(categorie.id));
+  const dofusBrut = demandee ?? derniere ?? serieParDefaut ?? disponibles[0];
+  // Catalogue des séries (cartes avec l'avancée) : demandé par la flèche du titre, ou au premier passage dans la catégorie.
+  const vueCatalogue = !estSucces && disponibles.length > 1 && !demandee && (params.get("vue") === "catalogue" || (!derniere && !serieParDefaut));
   const [perso, setPerso] = useState<Personnage | null>(null);
   // Série d'un camp : avec les apprentissages de l'ordre du perso (ou les trois premiers, s'il n'en a pas encore).
   const ordreVu = ordreDe(perso ?? mesPersos.find((p) => p.id === persoId));
@@ -81,12 +88,16 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const prefixe = campSerie ? PREFIXE_ALIGNEMENT : prefixeDofus(dofusBrut.quetes.map((q) => q.id));
   const setDofus = (d: Dofus) => setParams({ cat: categorie.id, dofus: d.id }, { replace: true });
   const setCategorie = (c: Categorie) => setParams({ cat: c.id }, { replace: true });
+  const versCatalogue = () => setParams({ cat: categorie.id, vue: "catalogue" }, { replace: true });
   const vueTactiques = !categorieImposee && params.get("cat") === "tactiques";
   const vueJournalieres = !categorieImposee && params.get("cat") === "journalieres";
   const extras = [
     { nom: "Combats tactiques", actif: vueTactiques, onChoix: () => setParams({ cat: "tactiques" }, { replace: true }) },
     { nom: "Quêtes journalières", actif: vueJournalieres, onChoix: () => setParams({ cat: "journalieres" }, { replace: true }) },
   ];
+  useEffect(() => {
+    if (!vueCatalogue && !vueTactiques && !vueJournalieres && !estSucces && disponibles.length > 1) noterDerniereSerie(categorie.id, dofusBrut.id);
+  }, [vueCatalogue, vueTactiques, vueJournalieres, estSucces, disponibles.length, categorie.id, dofusBrut.id]);
   const [souhaits, setSouhaits] = useState<Set<string>>(new Set());
   const [metiers, setMetiers] = useState<MetierMembre[]>([]);
   const [faites, setFaites] = useState<Set<string>>(new Set());
@@ -329,6 +340,16 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const autreCamp = !!campSerie && !!campPerso && campSerie !== campPerso;
   const etape = etapeActuelle(dofus, faites);
   const [terminees, total] = avancement(dofus, faites);
+  // Avancée du perso dans une autre série (catalogue, liste déroulante du titre) : ses quêtes de toutes les séries
+  // arrivent en arrière-plan juste après l'ouverture ; d'ici là, un indicateur de chargement.
+  const progresDe = (d: Dofus): Progres => {
+    const camp = campDeLaSerie(d.id);
+    if (!lus.has("*") && !lus.has((camp ? PREFIXE_ALIGNEMENT : prefixeDofus(d.quetes.map((q) => q.id))) ?? "")) return null;
+    if (camp && campPerso && camp !== campPerso) return "autre-camp";
+    const [fait, total] = avancement(camp ? serieDuCamp(d, ordreVu) : d, faites);
+    return { fait, total };
+  };
+  const choisirSerie = (d: Dofus) => { setDofus(d); setAideMasse(false); window.scrollTo({ top: 0 }); };
 
   async function validerAide() {
     if (!saisieAide || !perso) return;
@@ -481,13 +502,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (vueJournalieres) {
     return (
       <main className="page">
+        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+        <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             <h1>Quêtes journalières</h1>
           </div>
         </div>
-        <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <QuetesRepetables niveau={perso.niveau} nomPerso={perso.nom} />
       </main>
     );
@@ -495,14 +516,14 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (vueTactiques) {
     return (
       <main className="page">
+        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+        <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             <h1>Combats tactiques</h1>
             <p className="discret">Les strats des combats tactiques des quêtes, par Dofus.</p>
           </div>
         </div>
-        <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <ListeCombatsTactiques />
       </main>
     );
@@ -515,13 +536,60 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     setTimeout(() => document.getElementById(`etape-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   };
 
+  const dePerso = modifiable || !perso.nom ? "" : ` de ${perso.nom}`;
+  if (vueCatalogue) {
+    const avancees = disponibles.map(progresDe);
+    const finies = avancees.filter((p) => p && p !== "autre-camp" && p.total > 0 && p.fait === p.total).length;
+    // Kaliptus : pas de quête, il suffit de finir le donjon du Skeunk (succès « Vaincre » coché = obtenu).
+    const kaliptusObtenu = succes.some((x) => x.personnage_id === perso.id && x.succes_id === "ach:69" && x.statut === "fait");
+    return (
+      <main className="page">
+        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+        {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
+        <div className="entete">
+          <div>
+            <h1>{categorie.estDofus ? "Dofus" : categorie.nom}{dePerso}</h1>
+            <p className="discret">
+              {disponibles.length} {categorie.estDofus ? "Dofus" : "séries"}
+              {avancees.every((p) => p !== null) && ` · ${finies} ${categorie.estDofus ? `obtenu${finies > 1 ? "s" : ""}` : `terminée${finies > 1 ? "s" : ""}`}`}
+            </p>
+          </div>
+        </div>
+        <CatalogueSeries
+          series={disponibles}
+          progres={progresDe}
+          estDofus={categorie.estDofus}
+          onChoix={choisirSerie}
+          fin={categorie.estDofus && (
+            <CarteSerie serie={{ nom: "Kaliptus", couleur: "#94bc7c", accent: "#f6f6ac" }} estDofus lien="/donjons?onglet=succes&recherche=Skeunk"
+              detail="Finir le donjon du Skeunk · 6 à 30 PP" progres={kaliptusObtenu ? { fait: 1, total: 1 } : undefined} />
+          )}
+        />
+      </main>
+    );
+  }
+
   return (
     <main className="page">
       <span id="haut-des-quetes" />
+      <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+      {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
       <div className="entete">
         <div>
-          <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
-          <h1>{modifiable || !perso.nom ? titreSerie(categorie, dofus) : `${titreSerie(categorie, dofus)} de ${perso.nom}`}</h1>
+          <div className="serie-entete">
+            {disponibles.length > 1 && (
+              <button type="button" className="serie-entete__retour" onClick={versCatalogue}
+                aria-label={categorie.estDofus ? "Tous les Dofus" : `Toutes les séries : ${categorie.nom}`} title={categorie.estDofus ? "Tous les Dofus" : "Toutes les séries"}>←</button>
+            )}
+            <span className="serie-entete__titre">
+              <Oeuf serie={dofusBrut} taille={22} />
+              <h1>{titreSerie(categorie, dofus)}{dePerso}</h1>
+              {disponibles.length > 1 && (
+                <ChoixSerie series={disponibles} actif={dofusBrut} progres={progresDe} estDofus={categorie.estDofus} onChoix={choisirSerie}
+                  libelle={categorie.estDofus ? "Changer de Dofus" : "Changer de série"} />
+              )}
+            </span>
+          </div>
           <p className="discret">
             {dofus.succes && <>Succès « {dofus.succes} », </>}{total} {dofus.unite ?? "quêtes"}
             {(() => {
@@ -545,11 +613,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
         </div>
       </div>
 
-      {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
-
-      {ongletsSeries.length > 1 && (
-        <OngletsSeries series={ongletsSeries} actif={dofus} onChoix={(d) => { setDofus(d); setAideMasse(false); }} libelle={categorie.estDofus ? "Choix du Dofus" : "Choix de la zone"} />
-      )}
 
       {filtrable && (
         <label className="case filtre-aide">
@@ -899,8 +962,16 @@ export function BarreCategories({ actif, onChoix, exclure = [], extras = [] }: {
   /** Page Quêtes seulement : boutons de vues à part (combats tactiques, quêtes journalières). */
   extras?: { nom: string; actif: boolean; onChoix: () => void }[];
 }) {
+  // Sur mobile, la barre défile : la catégorie choisie reste visible.
+  const barre = useRef<HTMLDivElement>(null);
+  const extraActif = extras.find((e) => e.actif)?.nom;
+  useEffect(() => {
+    const b = barre.current;
+    const a = b?.querySelector<HTMLElement>(".onglet--actif");
+    if (b && a && b.scrollWidth > b.clientWidth) b.scrollLeft = a.offsetLeft - b.offsetLeft - 20;
+  }, [actif.id, extraActif]);
   return (
-    <div className="onglets onglets--categories" role="group" aria-label="Catégorie de quêtes">
+    <div ref={barre} className="onglets onglets--categories" role="group" aria-label="Catégorie de quêtes">
       {CATEGORIES.filter((c) => !exclure.includes(c.id)).map((c) =>
         aDesQuetes(c) ? (
           <button key={c.id} type="button" className={`onglet ${c.id === actif.id && !extras.some((e) => e.actif) ? "onglet--actif" : ""}`} aria-pressed={c.id === actif.id && !extras.some((e) => e.actif)} onClick={() => onChoix(c)}>
@@ -915,6 +986,15 @@ export function BarreCategories({ actif, onChoix, exclure = [], extras = [] }: {
       ))}
     </div>
   );
+}
+
+// Dernière série ouverte par catégorie, sur cet appareil (navigation privée : rien n'est gardé, sans erreur).
+const cleDerniereSerie = (categorie: string) => `quetes:derniere-serie:${categorie}`;
+function lireDerniereSerie(categorie: string): string | null {
+  try { return localStorage.getItem(cleDerniereSerie(categorie)); } catch { return null; }
+}
+function noterDerniereSerie(categorie: string, serie: string) {
+  try { localStorage.setItem(cleDerniereSerie(categorie), serie); } catch { /* stockage indisponible */ }
 }
 
 function titreSerie(c: Categorie, s: Dofus): string {

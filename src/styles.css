@@ -1734,3 +1734,40 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 .cra__conseils li + li { margin-top: 2px; }
 .cra__rail--suivant polygon { stroke: rgba(255, 255, 255, 0.7); stroke-width: 1.4; stroke-dasharray: 2 2; }
 .cra__utile--premier { stroke-width: 3.4; stroke-dasharray: none; }
+
+/* ---------- Page Quêtes : catalogue des séries et en-tête compact ---------- */
+.retour-perso { margin: 0 0 -12px; }
+.serie-entete { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.serie-entete__retour { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--trait-fort); background: transparent; color: var(--texte-2); font: inherit; font-size: 20px; cursor: pointer; }
+.serie-entete__retour:hover { border-color: var(--or); color: var(--texte); }
+.serie-entete__titre { position: relative; display: inline-flex; align-items: center; gap: 10px; min-width: 0; border-radius: 8px; }
+.serie-entete__titre h1 { margin: 0; overflow-wrap: anywhere; }
+.serie-entete__titre:focus-within { outline: 2px solid var(--or); outline-offset: 4px; }
+.serie-entete__titre:hover h1 { color: var(--or-clair); }
+.choix-serie__fleche { color: var(--or); font-size: 18px; }
+/* La liste déroulante du système, transparente, couvre tout le titre : un appui dessus l'ouvre. */
+.choix-serie select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.oeuf { flex: none; }
+.catalogue { display: flex; flex-direction: column; gap: 20px; }
+.catalogue__groupe { margin: 0 0 8px; font-family: var(--corps); font-size: 13px; font-weight: 600; color: var(--discret); }
+.catalogue__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.carte-serie { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait-fort); background: var(--carte); color: var(--texte); font: inherit; text-align: left; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+.carte-serie:hover { border-color: var(--or); background: var(--carte-haute); }
+.carte-serie:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.carte-serie__texte { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.carte-serie__nom { font-weight: 600; overflow-wrap: anywhere; }
+.carte-serie__avancee { font-size: 13px; color: var(--texte-2); }
+.carte-serie__detail { font-size: 12px; color: var(--discret); }
+.carte-serie__barre { display: block; height: 4px; border-radius: 2px; background: var(--trait); overflow: hidden; }
+.carte-serie__barre > span { display: block; height: 100%; background: var(--vert); }
+.mini-chargement { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--trait-fort); border-top-color: var(--or); animation: tourner 0.8s linear infinite; vertical-align: middle; }
+@keyframes tourner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mini-chargement { animation-duration: 2.4s; } }
+@media (max-width: 640px) {
+  /* Les catégories sur une ligne qui défile, de bord à bord, au lieu de deux ou trois lignes de boutons. */
+  .onglets--categories { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 2px; }
+  .onglets--categories::-webkit-scrollbar { display: none; }
+  .onglets--categories .onglet { flex: none; min-height: 40px; padding: 0 14px; }
+  .catalogue__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .carte-serie { padding: 8px 10px; gap: 8px; }
+}

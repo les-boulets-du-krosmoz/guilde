@@ -439,7 +439,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Parler à Virgil pour entrer dans la salle du trône du Maître Corbac · salle du boss"
   },
   {
-   "id": "dql-2122",
+   "id": "cau-2122",
    "nom": "Les quatre volontés",
    "niveau": 200,
    "objectif": "Parler au responsable chargé d'organiser les visites du labyrinthe du Maître Corbac · salle du boss ; Rejoindre Hiboukin dans l'une des salles au centre de la bibliothèque du Maître Corbac"
@@ -680,7 +680,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Kanigroula · salle du boss"
   },
   {
-   "id": "dql-2121",
+   "id": "cau-2121",
    "nom": "Les sentiers de la guerre",
    "niveau": 200,
    "objectif": "Vaincre les deux gardes d'élite de la Matriarche · sortie ; Parler à Kanigroula · sortie"
@@ -1474,7 +1474,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Merkator · salle du boss"
   },
   {
-   "id": "dql-1443",
+   "id": "aby-1443",
    "nom": "Prise de notes",
    "niveau": 200,
    "objectif": "Récupérer des notes dans la Salle du Bathyscaphe ; Récupérer des notes dans la Salle des Bulles ; Récupérer des notes dans la Salle des Globes ; Récupérer des notes dans la Salle du Périscope ; Récupérer des notes dans la Salle des Trésors"
@@ -1680,7 +1680,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Escorter Nabrisa jusqu'à la Pyramide d'Ombre ; Vaincre Ombre · salle du boss ; Parler à Nabrisa · sortie ; Capturer l'âme d'Ombre avec l'aide de Nabrisa · sortie ; Parler à Kalisthe · sortie ; Parler à Mériana · sortie"
   },
   {
-   "id": "dql-1559",
+   "id": "neb-1559",
    "nom": "Courir après des ombres",
    "niveau": 200,
    "objectif": "Chercher les voleurs d'ombre · salle du boss ; Écouter les voleurs d'ombre · salle du boss"
@@ -1700,13 +1700,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Mesurer le taux d'orichor devant la Galerie du Phossile · sortie"
   },
   {
-   "id": "dql-1497",
+   "id": "neb-1497",
    "nom": "La meilleure défense, c'est l'attaque",
    "niveau": 150,
    "objectif": "Amener les défenses de phorreur à Dyane Phossé · sortie"
   },
   {
-   "id": "dql-1500",
+   "id": "neb-1500",
    "nom": "La pelle de la Phorrée",
    "niveau": 150,
    "objectif": "Vaincre Phossile · salle du boss ; Parler à Dyane Phossé à l'intérieur de la galerie du Phossile · sortie"
@@ -1718,7 +1718,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Phossile · salle du boss"
   },
   {
-   "id": "dql-1494",
+   "id": "neb-1494",
    "nom": "Tout ce qui brille n'est pas or",
    "niveau": 200,
    "objectif": "Contrôler un tonneau de kamas à l'entrée de la galerie du Phossile · sortie"
@@ -1738,7 +1738,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Roi Nidas · salle du boss"
   },
   {
-   "id": "dql-1514",
+   "id": "neb-1514",
    "nom": "Coiffeur de génie",
    "niveau": 200,
    "objectif": "Vaincre Roi Nidas · salle du boss ; Aller jusqu'à cette salle · sortie ; Parler à Roi Nidas · sortie"
@@ -1756,7 +1756,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Obtenir le sigil de Sumens · sortie"
   },
   {
-   "id": "dql-1495",
+   "id": "neb-1495",
    "nom": "Un morceau de roi",
    "niveau": 200,
    "objectif": "Prélever de façon violente un poil de nez sur le roi Nidas · salle des coffres ; Vaincre Roi Nidas pour récupérer 1 × Poil de Nez du Roi Nidas · salle du boss"
@@ -1770,13 +1770,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Malléfisk pour récupérer 1 × Diamant Dimensionnel · salle du boss"
   },
   {
-   "id": "dql-1506",
+   "id": "neb-1506",
    "nom": "Malladie",
    "niveau": 100,
    "objectif": "Parler à Malléfisk · sortie ; Parler à Krosmoglob du Professeur Maximilio · sortie"
   },
   {
-   "id": "dql-1513",
+   "id": "neb-1513",
    "nom": "Malle des profondeurs",
    "niveau": 200,
    "objectif": "Parler à Malléfisk · sortie ; Vaincre Âme de Malléfisk · sortie"
@@ -1790,7 +1790,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Capitaine Ekarlatte · salle du boss"
   },
   {
-   "id": "dql-1543",
+   "id": "neb-1543",
    "nom": "Un ring pour les gouverner tous",
    "niveau": 130,
    "objectif": "Vaincre Capitaine Ekarlatte · salle du boss"
@@ -1804,7 +1804,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Toxoliath pour récupérer 1 × Diamant Dimensionnel · salle du boss"
   },
   {
-   "id": "dql-1547",
+   "id": "neb-1547",
    "nom": "L'art me ment",
    "niveau": 180,
    "objectif": "Vaincre Toxoliath · salle du boss ; Aller jusqu'à cette salle · sortie ; Parler à Starchy Tropeur · sortie"
@@ -1824,7 +1824,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Récupérer l'objet détenu par la Reine des Voleurs · traversée"
   },
   {
-   "id": "dql-1552",
+   "id": "neb-1552",
    "nom": "La cour des miracles",
    "niveau": 200,
    "objectif": "Vaincre Reine des Voleurs · salle du boss"
@@ -1852,13 +1852,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Œil de Vortex": [
   {
-   "id": "dql-1582",
+   "id": "neb-1582",
    "nom": "La vérité est au fond du puits",
    "niveau": 200,
    "objectif": "Vaincre Vortex · salle du boss ; Parler à Vortex · sortie"
   },
   {
-   "id": "dql-1601",
+   "id": "neb-1601",
    "nom": "Les sables du temps",
    "niveau": 200,
    "objectif": "Aller jusqu'à cette salle · sortie"
@@ -1870,7 +1870,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Arracher un éclat de destin brisé à Vortex · salle des heures perdues ; Vaincre Vortex pour récupérer 1 × Destin brisé de Vortex · salle du boss"
   },
   {
-   "id": "dql-1945",
+   "id": "fl-1945",
    "nom": "Toucher le fond",
    "niveau": 200,
    "objectif": "Emprunter le vortex sous-marin · salle du boss"
@@ -1884,7 +1884,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre XLII pour récupérer 1 × Diamant Dimensionnel · salle du boss"
   },
   {
-   "id": "dql-1586",
+   "id": "neb-1586",
    "nom": "La Vie, l'Hormonde et le Reste",
    "niveau": 170,
    "objectif": "Vaincre XLII · salle du boss"
@@ -1892,7 +1892,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Mégalithe de Fraktale": [
   {
-   "id": "dql-2062",
+   "id": "cau-2062",
    "nom": "Chaque chose en son temps",
    "niveau": 50,
    "objectif": "Entrer dans le Mégalithe et voir comment Fraktale réagit en présence du pixel perpétuel · sortie ; Parler à Entropix · sortie"
@@ -1910,7 +1910,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Fraktale · salle du boss ; Vaincre Fraktale pour récupérer 1 × Temps fracassé · salle du boss"
   },
   {
-   "id": "dql-1593",
+   "id": "neb-1593",
    "nom": "Prisonniers du temps",
    "niveau": 120,
    "objectif": "Vaincre Fraktale · salle du boss ; Aller jusqu'à cette salle · sortie ; Utiliser le détecteur portable · sortie"
@@ -1918,7 +1918,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Cache de Kankreblath": [
   {
-   "id": "dql-1607",
+   "id": "fl-1607",
    "nom": "Aventure miniature",
    "niveau": 40,
    "objectif": "Parler à Kankreblath · sortie ; Réduire la taille de la croquette pour l'emporter avec vous · sortie"
@@ -2018,13 +2018,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Vaisseau du Capitaine Meno": [
   {
-   "id": "dql-1735",
+   "id": "aby-1735",
    "nom": "Piège de crystal",
    "niveau": 200,
    "objectif": "Entrer dans le vaisseau du Capitaine Meno ; Vaincre Capitaine Meno · salle du boss ; Parler à Capitaine Meno · sortie"
   },
   {
-   "id": "dql-1736",
+   "id": "aby-1736",
    "nom": "Son nom est Personne",
    "niveau": 200,
    "objectif": "Rapporter 1 × Partition pour orgue · sortie"
@@ -2044,13 +2044,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Entrer dans le palais de Dantinéa ; Vaincre Dantinéa · salle du boss ; Parler à Lisette la Greuvette · sortie"
   },
   {
-   "id": "dql-1738",
+   "id": "aby-1738",
    "nom": "Rançon nage",
    "niveau": 200,
    "objectif": "Rapporter 3 × Bijoux de la rançon · sortie ; Rapporter 1 × Caisse de Perles des Profondeurs · sortie"
   },
   {
-   "id": "dql-1737",
+   "id": "aby-1737",
    "nom": "Reine de beauté",
    "niveau": 200,
    "objectif": "Vaincre Dantinéa · salle du boss ; Parler à Dantinéa · sortie"
@@ -2058,7 +2058,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Temple de Koutoulou": [
   {
-   "id": "dql-1759",
+   "id": "aby-1759",
    "nom": "De mal en impie",
    "niveau": 200,
    "objectif": "Entrer dans le temple de Koutoulou ; Vaincre Larve de Koutoulou · salle du boss ; Parler à Capitaine Skaille · sortie ; Vaincre Prêtre en jaune · sortie ; Parler à Pollie Perkine · sortie"
@@ -2195,7 +2195,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Retourner voir Filco Norse dans la dimension de Guerre · salle du boss"
   },
   {
-   "id": "dql-1940",
+   "id": "fl-1940",
    "nom": "La guerre des Marches",
    "niveau": 200,
    "objectif": "Lire l'ouvrage sur la guerre des marches · salle du boss"
@@ -2219,13 +2219,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre les Généraux de Guerre · salle du boss ; Vaincre Guerre · salle du boss ; Parler à nouveau avec Guerre · sortie"
   },
   {
-   "id": "dql-2122",
+   "id": "cau-2122",
    "nom": "Les quatre volontés",
    "niveau": 200,
    "objectif": "Empêcher Guerre de mettre le Krosmoz à feu et à sang · salle du boss"
   },
   {
-   "id": "dql-2138",
+   "id": "cau-2138",
    "nom": "Prise de conscience",
    "niveau": 200,
    "objectif": "Empêcher la guerre de Cania d'éclater · salle du boss"
@@ -2239,13 +2239,13 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Tour de Bethel": [
   {
-   "id": "dql-1954",
+   "id": "fl-1954",
    "nom": "Les cœurs livides",
    "niveau": 200,
    "objectif": "Entrer dans la Tour de Bethel ; Vaincre Bethel Akarna · salle du boss ; Aller jusqu'à cette salle · salle du cœur livide ; Se concentrer sur les battements du cœur des Submergés · salle du cœur livide ; Parler à Raval le Terrible · salle du cœur livide"
   },
   {
-   "id": "dql-1945",
+   "id": "fl-1945",
    "nom": "Toucher le fond",
    "niveau": 200,
    "objectif": "Chercher une sortie"
@@ -2259,7 +2259,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Tour de Solar": [
   {
-   "id": "dql-1954",
+   "id": "fl-1954",
    "nom": "Les cœurs livides",
    "niveau": 200,
    "objectif": "Entrer dans la Tour de Solar ; Vaincre Solar · salle du boss ; Aller jusqu'à cette salle · salle du cœur livide ; Se concentrer sur les battements du cœur des Calcinés · salle du cœur livide ; Parler à Dieu Sram · salle du cœur livide"
@@ -2408,7 +2408,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Tenter de détruire la première chaine de Servitude · salle du boss ; Tenter de détruire la deuxième chaine de Servitude · salle du boss ; Tenter de détruire la troisième chaine de Servitude · salle du boss ; Tenter de détruire la quatrième chaine de Servitude · salle du boss ; Tenter de détruire la cinquième chaine de Servitude · salle du boss ; Vaincre Servitude · salle du boss"
   },
   {
-   "id": "dql-2122",
+   "id": "cau-2122",
    "nom": "Les quatre volontés",
    "niveau": 200,
    "objectif": "Contrecarrer les plans de Servitude · salle du boss"
@@ -2440,7 +2440,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Interroger les habitants du désert de Misère pour trouver un moyen d'entrer dans l'enceinte de l'Oasis · salle du boss"
   },
   {
-   "id": "dql-2122",
+   "id": "cau-2122",
    "nom": "Les quatre volontés",
    "niveau": 200,
    "objectif": "Découvrir ce que cache Misère · salle du boss"
@@ -2460,7 +2460,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Entrer dans le domaine de Corruption en utilisant le portail · salle du boss"
   },
   {
-   "id": "dql-2122",
+   "id": "cau-2122",
    "nom": "Les quatre volontés",
    "niveau": 200,
    "objectif": "Déjouer les noirs desseins de Corruption · salle du boss"
@@ -2596,7 +2596,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Rituel de Kabahal": [
   {
-   "id": "dql-2421",
+   "id": "cau-2421",
    "nom": "La danse de la dissonance",
    "niveau": 200,
    "objectif": "Parler à Kabahal · sortie"
@@ -2616,7 +2616,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Bataille de l'Aurore Pourpre": [
   {
-   "id": "dql-2421",
+   "id": "cau-2421",
    "nom": "La danse de la dissonance",
    "niveau": 200,
    "objectif": "Survivre à l'Éternel Conflit · salle du boss"
@@ -2740,7 +2740,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Vénérable Endormi · salle du boss ; Parler à Vénérable somnolent · sortie ; Se défendre contre l'attaque provoquée par la garde-chasse · sortie ; Parler à Arctalante · sortie"
   },
   {
-   "id": "dql-2517",
+   "id": "dzb-2517",
    "nom": "La proie des vérités",
    "niveau": 200,
    "objectif": "Pousser le Vénérable à croquer dans la pomme bleue · sortie ; Parler à Déesse Crâ · sortie ; Assister à la discussion entre Crâ et l'esprit animal · sortie ; Parler à Kroketh · sortie ; Se soumettre à l'ordalie demandée par le dieu Kroketh · sortie"
@@ -2748,7 +2748,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Temple de Gargandyas": [
   {
-   "id": "dql-2519",
+   "id": "dzb-2519",
    "nom": "Destructeur de mondes",
    "niveau": 200,
    "objectif": "Aller jusqu'à cette salle · salle des offrandes ; Parler à Félindrama · salle des offrandes ; Vaincre ou affaiblir suffisamment Gargandyas · salle du Graogarm ; Se confronter au parasite d'Osavora · sortie"
@@ -2784,37 +2784,37 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Échos Hiératiques (Aventure)": [
   {
-   "id": "dql-2570",
+   "id": "so-2570",
    "nom": "En quête de ses racines",
    "niveau": 10,
    "objectif": "Confronter le champion avec Tiama · salle du boss ; Parler à Tiama · salle du boss"
   },
   {
-   "id": "dql-2552",
+   "id": "so-2552",
    "nom": "La Bellaphone endormie",
    "niveau": 10,
    "objectif": "Assister à l'affrontement entre Tiama et ses soeurs · salle du boss"
   },
   {
-   "id": "dql-2568",
+   "id": "so-2568",
    "nom": "La fureur de la protectrice",
    "niveau": 10,
    "objectif": "Discuter avec Tiama, puis avec Joris · salle du boss ; Retourner voir Tiama et Joris · salle du boss ; Parler à Tiama · salle du boss"
   },
   {
-   "id": "dql-2573",
+   "id": "so-2573",
    "nom": "La mémoire de l'eau",
    "niveau": 10,
    "objectif": "Vaincre les créatures de Tiama · salle du boss ; Vaincre Tiama · salle du boss ; Être témoin des conséquences de la défaite de Tiama · salle du boss"
   },
   {
-   "id": "dql-2571",
+   "id": "so-2571",
    "nom": "Les fleurs du mal",
    "niveau": 10,
    "objectif": "Parler à Tiama · salle du boss"
   },
   {
-   "id": "dql-2569",
+   "id": "so-2569",
    "nom": "Un vent de liberté",
    "niveau": 10,
    "objectif": "Parler à Tiama · salle du boss"
@@ -2822,7 +2822,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Arène Vitrifiée (Aventure)": [
   {
-   "id": "dql-2568",
+   "id": "so-2568",
    "nom": "La fureur de la protectrice",
    "niveau": 10,
    "objectif": "Vaincre la Colère de la Protectrice · lice de la Colère"
@@ -2830,31 +2830,31 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Pinacle du Temple (Aventure)": [
   {
-   "id": "dql-2570",
+   "id": "so-2570",
    "nom": "En quête de ses racines",
    "niveau": 10,
    "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul"
   },
   {
-   "id": "dql-2568",
+   "id": "so-2568",
    "nom": "La fureur de la protectrice",
    "niveau": 10,
    "objectif": "Purifier Zuhul, le gardien de la Source, avec l'aide de Joris · terrasse de Zuhul"
   },
   {
-   "id": "dql-2572",
+   "id": "so-2572",
    "nom": "La justice est aveugle",
    "niveau": 10,
    "objectif": "Affronter Zuhul · terrasse de Zuhul"
   },
   {
-   "id": "dql-2571",
+   "id": "so-2571",
    "nom": "Les fleurs du mal",
    "niveau": 10,
    "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul ; Discuter avec Joris au sommet du temple bellaphone · terrasse de Zuhul"
   },
   {
-   "id": "dql-2569",
+   "id": "so-2569",
    "nom": "Un vent de liberté",
    "niveau": 10,
    "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul"
@@ -2862,7 +2862,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Cachette du Vent Voyageur (Aventure)": [
   {
-   "id": "dql-2569",
+   "id": "so-2569",
    "nom": "Un vent de liberté",
    "niveau": 10,
    "objectif": "Vaincre la Mélancolie de la Vagabonde · trésors de la Mélancolie"
@@ -2870,7 +2870,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Archives d'Écorce (Aventure)": [
   {
-   "id": "dql-2570",
+   "id": "so-2570",
    "nom": "En quête de ses racines",
    "niveau": 10,
    "objectif": "Vaincre le Fardeau de l'Historienne · arbre du Fardeau"
@@ -2878,7 +2878,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Puits des Ombrâmes (Aventure)": [
   {
-   "id": "dql-2571",
+   "id": "so-2571",
    "nom": "Les fleurs du mal",
    "niveau": 10,
    "objectif": "Vaincre l'Amertume de la Psychopompe · noirceur de l'Amertume"
@@ -2886,7 +2886,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Ordalie des Justes (Aventure)": [
   {
-   "id": "dql-2572",
+   "id": "so-2572",
    "nom": "La justice est aveugle",
    "niveau": 10,
    "objectif": "Vaincre le Déni de la Juge · cour du Déni"
@@ -2894,7 +2894,7 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Échos Hiératiques": [
   {
-   "id": "dql-2573",
+   "id": "so-2573",
    "nom": "La mémoire de l'eau",
    "niveau": 10,
    "objectif": "Se rendre dans les échos hiératiques"

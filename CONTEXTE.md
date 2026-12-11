@@ -249,6 +249,23 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
     Maison, les succès portent enfin le nom de leur donjon). Les cases sont rangées par identifiant de succès : rien à migrer ;
   - les 116 recettes d'alchimiste « Essence de <boss> » ont disparu du jeu ; aucun équipement retiré du catalogue ;
   - items.json 3.8 : « effectId » renommé « actionId » dans les effets (generer-objets.py lit les deux).
+  - Dofus de la Source : série « source » (préfixe so-), les 9 quêtes de la catégorie La Source données à la main dans
+    LISTES (aucun succès du jeu ne les regroupe) ; « Le nouveau gardien » fait créer le Dofus. Ces quêtes partagent leur
+    identifiant avec l'onglet Quêtes liées des donjons (les anciens dql-25xx n'ont jamais été en production).
+  - 6 Dofus tirés d'un succès du jeu (liste DOFUS du générateur) : Forgelave (fl-, 1656), Abyssal (aby-, 1498),
+    Nébuleux (neb-, 1188), Cauchemar (cau-, 5162), Dofoozbz (dzb-, 8855), Dokille (dki-, 980). Aucune quête en commun avec
+    une autre série ; des prérequis « externes » de Vulbis et Sylvestre pointent désormais vers des quêtes du Cauchemar.
+    Kaliptus : pas de quête (finir le donjon du Skeunk, 6 à 30 PP) → carte du catalogue vers /donjons?onglet=succes&recherche=Skeunk,
+    « Obtenu » si le succès ach:69 (Vaincre Skeunk) est coché. Dofawa écarté (inutile). Cacao, Dolmanax : pas suivis.
+- Page Quêtes, navigation (décembre 2026) : catalogue des séries (components/CatalogueSeries.tsx) pour les catégories à
+  plusieurs séries, groupes « En cours » (commencée, pas finie ; on en suit souvent plusieurs quand une étape bloque),
+  puis Primordiaux / Autres Dofus (ou les groupes de la catégorie). En-tête de série sur une ligne : ← catalogue (?vue=catalogue),
+  œuf, titre avec une liste déroulante du système en transparence (changer de série sans revenir). Dernière série ouverte
+  gardée par catégorie dans localStorage (quetes:derniere-serie:<cat>), sauf l'alignement (toujours le camp du perso).
+  Avancée des cartes = quêtes du perso, déjà lues en arrière-plan après l'ouverture : indicateur de chargement en attendant,
+  aucune requête de plus. Pas de compteur stocké en base (deux sources de vérité, et la base ne connaît pas les séries).
+  Pas d'avancée de la guilde sur les cartes (elle demanderait de tout charger à l'ouverture) : elle reste dans la vue série.
+  Mobile : barre des catégories sur une ligne qui défile. La page Progression garde ses onglets de séries (à revoir).
   Depuis le 19 novembre : caractéristiques au grade 1 = combat à 4 personnages (grade 5 = 8 ; vérifié sur le Maître
   Corbac, 4 500 PV « butin 4 » / 6 600 « butin 8 »). Seuls les PV changent, sauf les résistances de XLII. Les Cavaliers
   de l'Éliocalypse ont 10 grades (deux barèmes de 5) : avant, la fiche montrait le grade 10, qui n'est pas celui à 8.

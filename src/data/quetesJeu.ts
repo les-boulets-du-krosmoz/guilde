@@ -2579,8 +2579,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "prerequis": [
     {
      "type": "quete",
-     "queteId": "externe:ce-sera-mieux-avant",
-     "libelle": "Ce sera mieux avant",
+     "queteId": "cau-2064",
      "verifie": true
     },
     {
@@ -4862,14 +4861,12 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     },
     {
      "type": "quete",
-     "queteId": "externe:prise-de-conscience",
-     "libelle": "Prise de conscience",
+     "queteId": "cau-2138",
      "verifie": true
     },
     {
      "type": "quete",
-     "queteId": "externe:descendre-aux-cendres",
-     "libelle": "Descendre aux cendres",
+     "queteId": "cau-2422",
      "verifie": true
     },
     {
@@ -5159,8 +5156,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     },
     {
      "type": "quete",
-     "queteId": "externe:un-h-ritage-tourment-",
-     "libelle": "Un héritage tourmenté",
+     "queteId": "cau-2423",
      "verifie": true
     },
     {
@@ -5254,6 +5250,6210 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "contenu": [],
    "deroule": [
     "Parler à Silvosse : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  }
+ ],
+ "forgelave": [
+  {
+   "id": "fl-classe",
+   "nom": "Quête de ta classe",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 50,
+     "verifie": true
+    },
+    {
+     "type": "texte",
+     "description": "Une quête différente selon la classe. Féca : « La colère des dieux »",
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "fl-1939",
+   "nom": "L'arme fatale",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-classe",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1939-r1",
+     "texte": "5 × Écume de mer",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r2",
+     "texte": "5 × Salikrone",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r3",
+     "texte": "5 × Patelle",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r4",
+     "texte": "5 × Bois d'Aquajou",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r5",
+     "texte": "5 × Quisnoa",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r6",
+     "texte": "3 × Pierre Angulaire",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r7",
+     "texte": "3 × Sel de Baleine",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    },
+    {
+     "id": "fl-1939-r8",
+     "texte": "2 × Étoffe de la Cour Sombre",
+     "note": "à rapporter à Prêtresse de Sadida",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Récupérer un bloc de nécronyx brut",
+    "Terminer la confection de la poupée en donnant de sa personne",
+    "Sacrifier des Armutins à la poupée de nécronyx",
+    "Sacrifier des Goules à la poupée de nécronyx",
+    "Sacrifier des Maudits à la poupée de nécronyx",
+    "Sacrifier des Brûlâmes à la poupée de nécronyx"
+   ]
+  },
+  {
+   "id": "fl-1954",
+   "nom": "Les cœurs livides",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-classe",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Tour de Solar (Solar)"
+    },
+    {
+     "type": "donjon",
+     "nom": "Tour de Bethel (Bethel Akarna)"
+    }
+   ],
+   "deroule": [
+    "Remplir la mission confiée par la prêtresse d'Ouginak",
+    "Confirmer le lien entre les forces élémentaires et les cœurs livides",
+    "Faire battre le cœur d'un craqueleur ancestral",
+    "Entrer dans la Tour de Solar",
+    "Se concentrer sur les battements du cœur des Calcinés",
+    "Entrer dans la Tour de Bethel",
+    "Se concentrer sur les battements du cœur des Submergés"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1940",
+   "nom": "La guerre des Marches",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-classe",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au bibliothécaire de Brâkmar",
+    "Lire l'ouvrage sur la guerre des marches",
+    "Lire le premier panneau du parcours des Marches Magmatiques",
+    "Lire le deuxième panneau du parcours des Marches Magmatiques",
+    "Lire le troisième panneau du parcours des Marches Magmatiques",
+    "Lire le quatrième panneau du parcours des Marches Magmatiques",
+    "Examiner l'œil vitrifié",
+    "Enquêter du côté du temple démoniaque",
+    "En apprendre davantage sur le Tueur de mort",
+    "Trouver comment éveiller le démon du puits",
+    "Faire l'offrande à l'arbre pour obtenir du sang",
+    "Vider le sang dans le puits",
+    "Prier devant le tombeau du tueur de mort",
+    "Vaincre le démon du puits"
+   ]
+  },
+  {
+   "id": "fl-1955",
+   "nom": "La quête sous l'eau",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-classe",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Colère de l'océan"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1956",
+   "nom": "Craquements de cœur",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-classe",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Craqueleur ancestral"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Escorter le craqueleur jusqu'au pied de la tour brisée",
+    "Protéger le craqueleur pendant le rituel",
+    "Emmener le craqueleur en haut de la tour",
+    "Escorter le craqueleur dans les profondeurs de la tour",
+    "Assister à la fin du rituel"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1948",
+   "nom": "Cœur de pierre",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1939",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Rogg"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Scryde"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Espionner l'activité du groupe de Brâkmariens",
+    "Continuer l'espionnage du groupe de Brâkmariens",
+    "Entrer en contact avec le groupe de Brâkmariens",
+    "Discuter avec les Brâkmariens",
+    "Écouter la conversation",
+    "Prendre l'individu discret en filature",
+    "Fouiller le repaire"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1949",
+   "nom": "Les pierres à feu",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1939",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Combattre les Calcinés",
+    "Occuper les cibles",
+    "Vaincre les brigands"
+   ]
+  },
+  {
+   "id": "fl-1950",
+   "nom": "Du feu de dieu",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1949",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "3 × Trépavois"
+     ],
+     "origine": "zone"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "3 × Hacharné"
+     ],
+     "origine": "zone"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "3 × Moribombe"
+     ],
+     "origine": "zone"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "3 × Halbardent"
+     ],
+     "origine": "zone"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Ys"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "fl-1950-r1",
+     "texte": "4 × Saucisse Fumée",
+     "note": "à rapporter à Falaine, craftable par un Chasseur niveau 200",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Chercher des traces des Pagneuls disparus",
+    "Chercher des survivants",
+    "Utiliser le sifflet",
+    "Vaincre Claude M'Sé"
+   ],
+   "aide": [
+    "combat",
+    "objet à crafter (Chasseur)"
+   ]
+  },
+  {
+   "id": "fl-1951",
+   "nom": "Plantes contre Trépamorts",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1939",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1951-r1",
+     "texte": "4 × Cristal",
+     "note": "à rapporter à Hugues Lindien, craftable par un Mineur niveau 40",
+     "verifie": true
+    },
+    {
+     "id": "fl-1951-r2",
+     "texte": "1 × Diamant",
+     "note": "à rapporter à Elanna Obraïane, craftable par un Mineur niveau 50",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Récupérer des objets de rebut",
+    "Installer le premier relais",
+    "Installer le deuxième relais",
+    "Installer le troisième relais",
+    "Installer le quatrième relais"
+   ],
+   "aide": [
+    "objet à crafter (Mineur)"
+   ]
+  },
+  {
+   "id": "fl-1952",
+   "nom": "Le héros de Plantes contre Trépamorts",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1951",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer cinq objets éthérés dans la caserne du Jour sans fin",
+    "Utiliser le talisman de Hugues Lindien avec huit cendres de Brûlâmes",
+    "Vaincre les assaillants Calcinés"
+   ]
+  },
+  {
+   "id": "fl-1953",
+   "nom": "Battre le fer tant qu'il est chaud",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1953-r1",
+     "texte": "2 × Pain de Frostiz",
+     "note": "à rapporter à Berklé, craftable par un Paysan niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1953-r2",
+     "texte": "2 × Poisskaille en Fricassée",
+     "note": "à rapporter à Berklé, craftable par un Pêcheur niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1953-r3",
+     "texte": "2 × Saucisse Fumée",
+     "note": "à rapporter à Berklé, craftable par un Chasseur niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1953-r4",
+     "texte": "2 × Potion Torboyo",
+     "note": "à rapporter à Berklé, craftable par un Alchimiste niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1953-r5",
+     "texte": "10 × Bière du Chabrûlé",
+     "note": "à rapporter à Berklé",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Fouiller le lieu indiqué",
+    "Continuer à fouiller à proximité du minerai"
+   ],
+   "aide": [
+    "objet à crafter (Paysan)",
+    "objet à crafter (Pêcheur)",
+    "objet à crafter (Chasseur)",
+    "objet à crafter (Alchimiste)"
+   ]
+  },
+  {
+   "id": "fl-1942",
+   "nom": "Algue au rythme",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1942-r1",
+     "texte": "3 × Écume de mer",
+     "note": "pour fabriquer Gants de Zrid",
+     "verifie": true
+    },
+    {
+     "id": "fl-1942-r2",
+     "texte": "3 × Quisnoa",
+     "note": "pour fabriquer Gants de Zrid",
+     "verifie": true
+    },
+    {
+     "id": "fl-1942-r3",
+     "texte": "3 × Salikrone",
+     "note": "pour fabriquer Gants de Zrid",
+     "verifie": true
+    },
+    {
+     "id": "fl-1942-r4",
+     "texte": "5 × Potion Torboyo",
+     "note": "à rapporter à Albert Paisse, craftable par un Alchimiste niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1942-r5",
+     "texte": "3 × Patelle",
+     "note": "à rapporter à Albert Paisse",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Chercher comment récupérer des parasites sur les Submergés",
+    "Chasser les importuns",
+    "Donner des parasites de Submergés à Zrid Rahys",
+    "Donner des parasites de Submergés à Albert Paisse"
+   ],
+   "aide": [
+    "fabrication",
+    "objet à crafter (Alchimiste)"
+   ]
+  },
+  {
+   "id": "fl-1943",
+   "nom": "Au-delà de la Côte",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1943-r1",
+     "texte": "3 × Ardonite",
+     "note": "à rapporter à Ilnya Padkoi, craftable par un Mineur niveau 200",
+     "verifie": true
+    },
+    {
+     "id": "fl-1943-r2",
+     "texte": "20 × Eau calme",
+     "note": "à rapporter à Ilnya Padkoi",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Capturer un Submergé",
+    "Vaincre la horde de Submergés",
+    "Parler aux Steamers"
+   ],
+   "aide": [
+    "objet à crafter (Mineur)"
+   ]
+  },
+  {
+   "id": "fl-1944",
+   "nom": "La croisière, ça m'use",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1943",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Sœur Sourire"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Explorer l'épave",
+    "Poursuivre l'exploration de l'épave"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1945",
+   "nom": "Toucher le fond",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1944",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Monolithe ébréché"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "fl-1945-r1",
+     "texte": "70 × Bois de Chêne",
+     "note": "à rapporter à Albert Paisse",
+     "verifie": true
+    },
+    {
+     "id": "fl-1945-r2",
+     "texte": "45 × Belladone",
+     "note": "à rapporter à Albert Paisse",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Fouiller l'épave",
+    "Interroger les Steamers",
+    "Emprunter le vortex sous-marin",
+    "Fouiller la grotte",
+    "Emprunter le passage souterrain",
+    "Chercher une sortie"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1946",
+   "nom": "La mort de ma vie",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1944",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "fl-1939",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1946-r1",
+     "texte": "1 × Clarisse",
+     "note": "à rapporter à Talmon",
+     "verifie": true
+    },
+    {
+     "id": "fl-1946-r2",
+     "texte": "3 × Bois d'Aquajou",
+     "note": "à rapporter à Zrid Rahys",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Délivrer Clarisse",
+    "Récupérer des éclats de nécronyx",
+    "Réduire le nécronyx en poudre",
+    "Trouver une perle d'éternité et la montrer à Zrid Rahys",
+    "Absorber l'âme d'un fantôme",
+    "Cueillir un Iris d'Os",
+    "Vaincre Clarisse"
+   ]
+  },
+  {
+   "id": "fl-1947",
+   "nom": "Krobe en bourg",
+   "dofus": "forgelave",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1942",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "fl-1945",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "fl-1946",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1947-r1",
+     "texte": "1 × Pain de Frostiz",
+     "note": "à rapporter à Jean-Pierre Pekno, craftable par un Paysan niveau 200",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Chercher des informations sur les Krobes",
+    "Chercher les Krobes",
+    "Vaincre les Nékrobes"
+   ],
+   "aide": [
+    "objet à crafter (Paysan)"
+   ]
+  },
+  {
+   "id": "fl-1607",
+   "nom": "Aventure miniature",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 30,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Ecatchit"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Réduire la taille de la croquette pour l'emporter avec vous"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1845",
+   "nom": "Ne tirez pas sur le messager",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1607",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 30,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Gérard Barbak"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Voir si le talisman de Kerubim va vous porter chance",
+    "Lire le message trouvé dans la bouteille",
+    "Se rendre sur l'île mentionnée dans le message",
+    "Montrer le message à Coqueline et en apprendre plus sur l'île",
+    "Fouiller le camp des chasseurs",
+    "Trouver un stratagème pour tromper Bébert",
+    "Récupérer de la peinture",
+    "Récupérer de la laine",
+    "Récupérer une fausse tête de bouftou",
+    "Récupérer des pierres plates pour faire les sabots du bouftou",
+    "Trouver un atelier et fabriquer la peluche",
+    "Montrer à Bébert le bouftou arc-en-ciel que vous avez fabr... capturé",
+    "Trouver l'auteur du message",
+    "Libérer le kaskargo",
+    "Libérer la mouette",
+    "Libérer le scarafeuille",
+    "Escorter l'alchimiste jusqu'à Coqueline"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1853",
+   "nom": "À la rescousse des magypus",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1845",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Obtenir plus d'informations sur l'endroit où ont été envoyés les deux magypus",
+    "Trouver l'Enutrof qui a signé le bon de livraison",
+    "Apprendre le nom du client qui a acheté les magypus",
+    "Obtenir des explications de la part de Nevark",
+    "Identifier le faussaire qui a imité la signature de Nevark",
+    "Trouver les magypus",
+    "Parler aux ruffians",
+    "Vaincre les ruffians",
+    "Ramener les magypus en sécurité sur Nimotopia"
+   ]
+  },
+  {
+   "id": "fl-1867",
+   "nom": "Dernier contact",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1853",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Rencontrer le nécromancien ouginak",
+    "Obtenir des informations concernant Azrim chez les Mériens",
+    "Récupérer un souvenir d'Azrim dans la grotte où le shaman méditait",
+    "Trouver les maraudeurs mulous",
+    "Vaincre les maraudeurs mulous",
+    "Escorter le nécromancien jusqu'au temple d'Ouginak",
+    "Assister le nécromancien"
+   ]
+  },
+  {
+   "id": "fl-1868",
+   "nom": "La voix des morts",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1867",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se rendre au camp des Bradors",
+    "Aider Kalidar",
+    "Se rendre au camp des Bermanes",
+    "Se rendre au camp des Maciens",
+    "Se rendre au camp des Pagneuls",
+    "Trouver le partisan d'Imaguni",
+    "Donner de l'eau au partisan",
+    "Se rendre au camp des Shibaks",
+    "Rencontrer Imaguni",
+    "Utiliser le sifflet enchanté pour appeler Nosya",
+    "Vaincre Imaguni et ses serviteurs"
+   ]
+  },
+  {
+   "id": "fl-1869",
+   "nom": "Le fléau de Burin",
+   "dofus": "forgelave",
+   "niveauConseille": 40,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1868",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Chasseuse de Srambad"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Explorer la mine abandonnée",
+    "Trouver un moyen d'entrer dans la fournaise",
+    "Rencontrer le forgeron",
+    "Parler à un ami de Brumen",
+    "Trouver la chasseuse de Srambad"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "fl-1934",
+   "nom": "Le gang des Toxines",
+   "dofus": "forgelave",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1869",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 50,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Passer le portail vers Srambad",
+    "Rencontrer Incognita",
+    "Trouver un Désosseur ouginak",
+    "Se débarrasser des sbires du chef des Désosseurs",
+    "Parler au chef des Désosseurs",
+    "Gagner le combat contre les Toxines",
+    "S'échapper et identifier le chef du gang des Toxines",
+    "S'enfuir avec l'aide d'Incognita"
+   ]
+  },
+  {
+   "id": "fl-1935",
+   "nom": "Sombres desseins",
+   "dofus": "forgelave",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1934",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "fl-1935-r1",
+     "texte": "50 × Trèfle à 5 feuilles",
+     "note": "à rapporter à Prim",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Se rendre au lieu de rendez-vous mentionné par Mori Arty",
+    "Vaincre les Matougarous",
+    "Examiner le parchemin trouvé sur les Matougarous",
+    "Trouver un moyen de se faire passer pour un Matougarou d'Ecaflipus",
+    "Se rendre au phare de Madrestam déguisé en Matougarou",
+    "Lire le message destiné à Toxine",
+    "Trouver un imprimeur expert en encre invisible",
+    "Montrer le message à Kerubim Crépin"
+   ]
+  },
+  {
+   "id": "fl-1936",
+   "nom": "Le jour des assassins",
+   "dofus": "forgelave",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1935",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer des poils de magypus",
+    "Apprendre à endormir un magypus",
+    "Patrouiller dans les environs de votre temple avec le molosk de garde",
+    "Vaincre l'assassin envoyé par Toxine",
+    "Annoncer votre victoire à Chalcas"
+   ]
+  },
+  {
+   "id": "fl-1937",
+   "nom": "Le piège se referme",
+   "dofus": "forgelave",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1936",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger Imaguni",
+    "Trouver Mystigrize ou l'un de ses complices",
+    "Entrer dans la grotte d'Azrim",
+    "Faire semblant de méditer près du feu éteint pendant un court instant",
+    "Vaincre Toxine"
+   ]
+  },
+  {
+   "id": "fl-fin-5246",
+   "nom": "Parler à Volkaragnar",
+   "dofus": "forgelave",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "fl-1937",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler à Volkaragnar : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  }
+ ],
+ "abyssal": [
+  {
+   "id": "aby-1731",
+   "nom": "La pêche aux infos",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre Pollie Perkine",
+    "Escorter Pollie Perkine jusqu'à Sufokia"
+   ]
+  },
+  {
+   "id": "aby-1733",
+   "nom": "Il y a de l'électricité dans l'eau",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1731",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Mantaze Survoltée"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Contrôler les installations"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1734",
+   "nom": "Topo le petit robot",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1733",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Utiliser le sceau sur l'ascenseur de l'Ancienne Sufokia",
+    "Escorter Topo jusqu'au premier site",
+    "Assurer la sécurité de Topo pendant qu'il fait ses relevés",
+    "Escorter Topo jusqu'au deuxième site",
+    "Escorter Topo jusqu'au troisième site",
+    "Escorter Topo jusqu'au quatrième site",
+    "Retrouver Topo dans l'Ancienne Sufokia",
+    "Explorer les lieux",
+    "Ramener Topo à Prosper Meraimée"
+   ]
+  },
+  {
+   "id": "aby-1735",
+   "nom": "Piège de crystal",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1734",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Vaisseau du Capitaine Meno (Capitaine Meno)"
+    }
+   ],
+   "deroule": [
+    "Rejoindre Deks dans la ville submergée",
+    "Tirer Deks de sa torpeur",
+    "Entrer dans le vaisseau du Capitaine Meno"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1736",
+   "nom": "Son nom est Personne",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1735",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Inconnu aux aguets"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1743",
+   "nom": "La clef de l'énigme",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1736",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Entrer dans le temple des Eliotropes",
+    "Obtenir des informations sur le sable de Wakfu",
+    "Utiliser un volant hydraulique pour actionner l'ascenseur menant aux vestiges engloutis"
+   ]
+  },
+  {
+   "id": "aby-1744",
+   "nom": "Une porte vers le passé",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1743",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Gardien de Leanor"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Annihilateur de volonté"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Franchir la grille magique du sanctuaire de Leanor",
+    "Explorer le sanctuaire de Leanor"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1737",
+   "nom": "Reine de beauté",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1731",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Palais de Dantinéa (Dantinéa)"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1738",
+   "nom": "Rançon nage",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1737",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Trafiquant Porcos"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Tryde Embusqué"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher les cambrioleurs dans le Territoire des Porcos",
+    "Récupérer le coffre auprès du trafiquant",
+    "Accompagner Dame Askina au campement"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1739",
+   "nom": "Stratégie en Trithon Réel",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1738",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Vaincre un duo de Trithons",
+    "Vaincre un quatuor de Trithons"
+   ]
+  },
+  {
+   "id": "aby-1740",
+   "nom": "Sur fond de crise",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1739",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Grofond Géant"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher Stim Power dans la base abyssale",
+    "Explorer la faille des Trithons"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1741",
+   "nom": "Risquer un œil",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1740",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher Poulpallas dans la faille des Trithons",
+    "Apporter 5 Échantillons d'algues à Poulpallas",
+    "Vaincre le Chapelain d'Ansôh pour lui dérober l'œil"
+   ]
+  },
+  {
+   "id": "aby-1742",
+   "nom": "La gueule de l'enfer",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1741",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Loton"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "aby-1742-r1",
+     "texte": "5 × Saucisse Fumée",
+     "note": "à rapporter à Rita Byrla, craftable par un Chasseur niveau 200",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Vaincre la première vague puis parler au Lieutenant Trenne",
+    "Vaincre la deuxième vague puis parler au Lieutenant Trenne",
+    "Vaincre la troisième vague puis parler au Lieutenant Trenne"
+   ],
+   "aide": [
+    "objet à crafter (Chasseur)",
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1745",
+   "nom": "Celle qui glougloutait dans les ténèbres",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1731",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Justine Smousse"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Celle qui fut Justine Smousse"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Parler à un spécialiste des livres illisibles",
+    "Lire un extrait des œuvres de Lavecroft",
+    "Trouver la maison de Justine Smousse",
+    "Ouvrir la porte de la maison de Justine Smousse",
+    "Fouiller la maison",
+    "Trouver quelqu'un qui vous indiquera le moyen de vaincre votre peur des eaux profondes",
+    "Descendre dans le bassin en se protégeant avec un attrape-peur"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1746",
+   "nom": "L'affaire Pollie Perkine",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1745",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger un client de la taverne du Ripate",
+    "Interroger la responsable du chantier de fouilles",
+    "Interroger le gestionnaire du chantier de fouilles",
+    "Vaincre les adeptes des profondeurs"
+   ]
+  },
+  {
+   "id": "aby-1747",
+   "nom": "Trop Pollie pour être honnête",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1746",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Li-Fo affamé"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Shokkoth mystificateur"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Discuter avec les autres prisonniers pour passer le temps"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1756",
+   "nom": "Quand les astres seront propices",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1747",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Collectionneur Li-Fo"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Consulter les archives de Sufokia",
+    "Interroger Ayuto la sorcière",
+    "Interroger le maître du temple des Osamodas",
+    "Trouver où vivait le sorcier osamodas",
+    "Explorer les profondeurs de la maison",
+    "Déverrouiller la dalle",
+    "Trouver quelqu'un qui vous indiquera comment éviter le mal des abîmes",
+    "Descendre sous la dalle en se protégeant avec une statuette de Snedon",
+    "Tenter de communiquer avec l'un des cerveaux"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1758",
+   "nom": "Il suffira d'un signe",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1756",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Étoile de Mer Vénérable"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Aider Nomis à créer le Signe des Très Vieux Anciens"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1759",
+   "nom": "De mal en impie",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1758",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Temple de Koutoulou (Larve de Koutoulou)"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Prêtre en jaune"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Entrer dans le temple de Koutoulou"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1760",
+   "nom": "Le héros de Sufokia",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1744",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "aby-1742",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "aby-1759",
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1764",
+   "nom": "Le vieux gob et la mer",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Vieux Muldo"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Cacher les appâts"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1765",
+   "nom": "Fhtagn !",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Bloubloup R'lyugluglu mglw'nogl",
+    "Bloubloup R'lyugluglu ph'neglb",
+    "Bloubloup R'lyugluglu wgah'ptiph",
+    "Plogplob gnk'tgeblap",
+    "Plogplob shk'golonakph",
+    "Plogplob dhol'chtitaq",
+    "Cloolooth P'Koutoulou Ch'ton",
+    "Cloolooth P'Koutoulou Zothoth",
+    "Cloolooth P'Koutoulou Glaakiph",
+    "Fhtagn ?"
+   ]
+  },
+  {
+   "id": "aby-1748",
+   "nom": "Les sept Mercemers",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Affronter les saboteurs et veiller à ce qu'ils soient arrêtés"
+   ]
+  },
+  {
+   "id": "aby-1755",
+   "nom": "Nos chairs voisines",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1752",
+   "nom": "Concurrence déloyale",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Sharky"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1750",
+   "nom": "Qui a la plus grosse ?",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher un Steamer prêt à aider un Trithon",
+    "Escorter l'assistant de Deks jusqu'à la machine",
+    "Récupérer des morceaux de tôle",
+    "Protéger l'assistant de Deks pendant qu'il répare la machine"
+   ]
+  },
+  {
+   "id": "aby-1753",
+   "nom": "Droit de cuissage",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1732",
+   "nom": "La musique de Rykke Zane",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Sassine la Sourdine"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Kalfath"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher Rykke Zane dans les environs de Sufokia",
+    "Trouver la Sram",
+    "Retrouver Sered à R'lyugluglu",
+    "Entrer en contact avec l'âme de Rykke Zane",
+    "Utiliser la fée d'artifice pour prévenir Sered",
+    "Vaincre le joueur de flûte avec l'aide de Sered",
+    "Parler une dernière fois à Sered"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1749",
+   "nom": "Mémoires d'un amnésique",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Discuter avec les Steamers du camp",
+    "Inspecter le gouffre de Yug à la recherche de minerai de toklium",
+    "Vaincre les gardiens du minerai de toklium",
+    "Prendre le minerai de toklium",
+    "Obtenir 8 cerveaux de Trithons et les déposer dans la grotte des déments",
+    "Interroger les habitués",
+    "Escorter Narouto Hicsixikse jusqu'à Mi-To",
+    "Accompagner Markaris au camp des archéologues",
+    "Protéger le siphon"
+   ]
+  },
+  {
+   "id": "aby-1757",
+   "nom": "Demain, j'arête",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1748",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "aby-1749",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Plongeuse Agressive"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Rilur Intrigant"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1766",
+   "nom": "L'effet Paula Rice",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1757",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "aby-1766-r1",
+     "texte": "1 × Tentacule de Grofond",
+     "note": "pour fabriquer Mixture Indicible",
+     "verifie": true
+    },
+    {
+     "id": "aby-1766-r2",
+     "texte": "1 × Tentacule de N'Yalg",
+     "note": "pour fabriquer Mixture Indicible",
+     "verifie": true
+    },
+    {
+     "id": "aby-1766-r3",
+     "texte": "1 × Œil de Shokkoth",
+     "note": "pour fabriquer Mixture Indicible",
+     "verifie": true
+    },
+    {
+     "id": "aby-1766-r4",
+     "texte": "1 × Peau de Trithon",
+     "note": "pour fabriquer Mixture Indicible",
+     "verifie": true
+    },
+    {
+     "id": "aby-1766-r5",
+     "texte": "1 × Parasite Aquatique",
+     "note": "pour fabriquer Mixture Indicible",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Emmener la plongeuse jusqu'à l'entrée du temple de Koutoulou",
+    "Appâter une mite de Koutoulou",
+    "Se protéger contre les gardes",
+    "Sauver Markaris des griffes de Paula Rice"
+   ],
+   "aide": [
+    "fabrication"
+   ]
+  },
+  {
+   "id": "aby-1751",
+   "nom": "L'odeur devant le seuil",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "aby-1751-r1",
+     "texte": "3 × Bois d'Aquajou",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r2",
+     "texte": "3 × Salikrone",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r3",
+     "texte": "3 × Quisnoa",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r4",
+     "texte": "3 × Patelle",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r5",
+     "texte": "3 × Écume de mer",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r6",
+     "texte": "3 × Viande Goûtue",
+     "note": "pour fabriquer Globes Iridescents",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r7",
+     "texte": "1 × Lanterne de Tourthon",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r8",
+     "texte": "1 × Encre de Poulpée",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r9",
+     "texte": "1 × Trident de Tryde",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r10",
+     "texte": "1 × Bave de Mol Usk",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r11",
+     "texte": "1 × Pince de Crabe Yoloniste",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r12",
+     "texte": "1 × Écaille de Gambaf",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r13",
+     "texte": "1 × Tentacule de Grofond",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    },
+    {
+     "id": "aby-1751-r14",
+     "texte": "1 × Œil de Shokkoth",
+     "note": "pour fabriquer Chair Protoplasmique",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Récupérer l'Anneau de Pierres"
+   ],
+   "aide": [
+    "fabrication"
+   ]
+  },
+  {
+   "id": "aby-1754",
+   "nom": "Aux grands mots les grands remèdes",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1751",
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1433",
+   "nom": "L'ivresse des profondeurs",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1438",
+   "nom": "Les Mercemers sont bien outillés",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1439",
+   "nom": "Pêche aux krabouilleurs",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1441",
+   "nom": "À bas Kralab Rah",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Kralab Rah"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1440",
+   "nom": "KO pour Bosko Tho",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Bosko Tho"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "aby-1442",
+   "nom": "Relevez les niveaux",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "aby-1443",
+   "nom": "Prise de notes",
+   "dofus": "abyssal",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "aby-1442",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer des notes dans la Salle du Bathyscaphe",
+    "Récupérer des notes dans la Salle des Bulles",
+    "Récupérer des notes dans la Salle des Globes",
+    "Récupérer des notes dans la Salle du Périscope",
+    "Récupérer des notes dans la Salle des Trésors"
+   ]
+  }
+ ],
+ "nebuleux": [
+  {
+   "id": "neb-1501",
+   "nom": "Pompe à fric",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Kohmer Sial puis lui parler à nouveau.",
+    "Récupérer 1 Morceau de Koffrefor"
+   ]
+  },
+  {
+   "id": "neb-1504",
+   "nom": "Koffrologie",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Utiliser le Sifflet de Koffrefor",
+    "Tenter de voler un sac de kamas",
+    "Agresser un mannequin Enutrofor"
+   ]
+  },
+  {
+   "id": "neb-1505",
+   "nom": "Trésorphelinat",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1504",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Koffromage"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "neb-1505-r1",
+     "texte": "1 × Mimikmatti",
+     "note": "à rapporter à Ribériche",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Simuler une noyade dans des kamas mouvants"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1506",
+   "nom": "Malladie",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1505",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1502",
+   "nom": "Déphorrestation",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1501",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Sart puis lui parler à nouveau",
+    "Récupérer 4 paquetages dans la carrière aurifère",
+    "Apporter 4 Paquetages des Voyageurs à l'Agent Sart",
+    "Poser un piège à Phorreur aveuglant",
+    "Poser un piège à Phorreur incendiaire",
+    "Poser un piège à Phorreur empoisonné"
+   ]
+  },
+  {
+   "id": "neb-1497",
+   "nom": "La meilleure défense, c'est l'attaque",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1506",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Braconnier Solitaire"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "3 × Braconnier en Famille"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "5 × Braconnier en Bande Organisée"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Amener les défenses de phorreur à Dyane Phossé"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1498",
+   "nom": "Phorreurs dans la brume",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1497",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Vaporiser de la sueur de prespic sur une phorreuse amoureuse"
+   ]
+  },
+  {
+   "id": "neb-1499",
+   "nom": "Le phormidiable au corps",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1498",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Grand Phormidiable"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Trouver la tanière du phormidiable"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1500",
+   "nom": "La pelle de la Phorrée",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1499",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Galerie du Phossile (Phossile)"
+    }
+   ],
+   "deroule": [
+    "Parler à Dyane Phossé à l'intérieur de la galerie du Phossile"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1507",
+   "nom": "Les grandes galeries",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "neb-1507-r1",
+     "texte": "1 × Phorreurs apprivoisés",
+     "note": "à rapporter à Grabergue",
+     "verifie": true
+    }
+   ]
+  },
+  {
+   "id": "neb-1508",
+   "nom": "Un cœur d'or",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1507",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Phormidiable blessé"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher quelqu'un à aider dans la carrière aurifère",
+    "S'occuper des excréments dans la carrière aurifère",
+    "Compter les kamas",
+    "Vérifier l'authenticité des kamas",
+    "Remettre les kamas à leur place"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1509",
+   "nom": "Maudite générosité",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1508",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver une pierre plus précieuse que les autres",
+    "Trouver une cache pour la pierre précieuse",
+    "Vaincre seul et à mains nues un Phozami agressif",
+    "Fabriquer une gaufren or"
+   ]
+  },
+  {
+   "id": "neb-1492",
+   "nom": "On ne prête qu'à Richard",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1500",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "2 × Garde de la Banque Royale"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Demander à rencontrer Richard le Trésorier",
+    "Parler à nouveau au guichetier d'Enutrosor",
+    "Trouver Richard le Trésorier"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1493",
+   "nom": "Pour quelques kamas de plus",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1492",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Djo Lyndien"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Tox le Mansot"
+     ],
+     "origine": "quete"
+    },
+    {
+     "type": "combat",
+     "adversaires": [
+      "Colonel Mortimort"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Prendre contact avec les voleurs de Koffrefor",
+    "Se rendre au point de rendez-vous",
+    "Récupérer l'objet gardé par le Koffrefor Traumatisé"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1494",
+   "nom": "Tout ce qui brille n'est pas or",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1493",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Contrôler un tonneau de kamas dans le Creuset des fortunés",
+    "Contrôler un tonneau de kamas à l'entrée de la fabrique de Malléfisk",
+    "Contrôler un tonneau de kamas à l'entrée de la galerie du Phossile",
+    "Contrôler un tonneau de kamas dans la carrière Aurifère",
+    "Contrôler un tonneau de kamas dans la Retraite des Éternels"
+   ]
+  },
+  {
+   "id": "neb-1495",
+   "nom": "Un morceau de roi",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1494",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Prélever de façon violente un poil de nez sur le roi Nidas"
+   ]
+  },
+  {
+   "id": "neb-1496",
+   "nom": "Prime de Lèche-Majesté",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1495",
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1514",
+   "nom": "Coiffeur de génie",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Palais du roi Nidas (Roi Nidas)"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "neb-1514-r1",
+     "texte": "1 × Corne de Kamasterisk",
+     "note": "à rapporter à Léonard",
+     "verifie": true
+    },
+    {
+     "id": "neb-1514-r2",
+     "texte": "1 × Sourcil de Barbétoal",
+     "note": "à rapporter à Léonard",
+     "verifie": true
+    },
+    {
+     "id": "neb-1514-r3",
+     "texte": "1 × Dent de Lévitrof",
+     "note": "à rapporter à Léonard",
+     "verifie": true
+    },
+    {
+     "id": "neb-1514-r4",
+     "texte": "1 × Morceau de clef de Paspartou",
+     "note": "à rapporter à Léonard",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Récupérer 1 Cristal bleu",
+    "Récupérer 1 Pépite dorée",
+    "Récupérer 1 Sac"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1503",
+   "nom": "Le silence est d'or",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1502",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Trousse à outils"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Défendre l'Agent Pruneaude puis lui parler à nouveau",
+    "Récupérer une Trousse à outils Enutrofor"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1510",
+   "nom": "Espionnage industriel",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1506",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1507",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Gardien Paspartou"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Fouiller le bâtiment à la recherche d'indices",
+    "Apporter les indices à Pépénible",
+    "Chercher René dans le bâtiment"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1511",
+   "nom": "Prise d'otages",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1510",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "René"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Trouver un démineur",
+    "Vaincre les Enutrofors voulant lyncher l'Orpailleur clandestin"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1512",
+   "nom": "La grève de la fin",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1511",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Convaincre Vieunuque de vous prendre au sérieux",
+    "Convaincre Vieurêka de vous prendre au sérieux",
+    "Convaincre Fripépé de vous prendre au sérieux"
+   ]
+  },
+  {
+   "id": "neb-1513",
+   "nom": "Malle des profondeurs",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1512",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Âme de Malléfisk"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1515",
+   "nom": "Reconnaissance de dette",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Vaincre les confrères d'Amaradin",
+    "Vérifier le paiement"
+   ]
+  },
+  {
+   "id": "neb-1516",
+   "nom": "Laissé en plan",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1506",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1513",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Méchanteur"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Récupérer des morceaux de Koffrefors dans la carrière aurifère et le creuset des fortunés",
+    "Récupérer des gemmes enchantées dans la carrière aurifère et le creuset des fortunés"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1538",
+   "nom": "Fanfouille",
+   "dofus": "nebuleux",
+   "niveauConseille": 130,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 110,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Gklung puis lui parler à nouveau",
+    "Emprunter des kamas aux habitants de Srambad pour une durée indéterminée",
+    "Soudoyer la milice de Srambad"
+   ]
+  },
+  {
+   "id": "neb-1541",
+   "nom": "La seinoise",
+   "dofus": "nebuleux",
+   "niveauConseille": 130,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 110,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger les habitants de Srambad",
+    "Trouver puis interroger le crâne témoin de la scène",
+    "Chercher un moyen de faire pression sur Bonnie Menteuse",
+    "Découvrir la cachette du butin de Bonnie Menteuse"
+   ]
+  },
+  {
+   "id": "neb-1542",
+   "nom": "Ça se katche",
+   "dofus": "nebuleux",
+   "niveauConseille": 130,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1541",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Sramouraï soupe-au-lailait"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher les Malveilleurs impliqués dans la mort des Voyageurs",
+    "Parler aux Malveilleurs",
+    "Utiliser le déguisement de Milimaître",
+    "Écouter les conversations des Malveilleurs",
+    "Vaincre El Rumo puis l'interroger"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1543",
+   "nom": "Un ring pour les gouverner tous",
+   "dofus": "nebuleux",
+   "niveauConseille": 130,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1542",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Ring du Capitaine Ekarlatte (Capitaine Ekarlatte)"
+    }
+   ],
+   "deroule": [
+    "Parler aux videurs du ring"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1539",
+   "nom": "Les troupiers",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1538",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher les agents dans les Catacombres",
+    "Défendre l'Agent Jayne Pato puis lui parler à nouveau",
+    "Vaincre la nuée de Scoliopodes puis donner le Krosmoglob à l'Agent Jayne Pato"
+   ]
+  },
+  {
+   "id": "neb-1544",
+   "nom": "Épidémiologie",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1539",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1543",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Effectuer des prélèvements sur des œufs de Nécrotiques",
+    "Apporter les prélèvements d'œufs de Nécrotiques à Kathy Brennan",
+    "Se servir du combustible pour éloigner les Nécrotiques"
+   ]
+  },
+  {
+   "id": "neb-1545",
+   "nom": "Tique attaque",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1544",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Rejoindre le membre d'Hyrda au point de rendez-vous",
+    "Prélever un échantillon de Nécrotique agressive puis parler à Serpentine des Fosses 12",
+    "Prélever des échantillons de nourriture dans les Catacombres"
+   ]
+  },
+  {
+   "id": "neb-1546",
+   "nom": "Sa Majesté des Nécrotiques",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1545",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Explorer les Catacombres",
+    "Vaincre Merridiou"
+   ]
+  },
+  {
+   "id": "neb-1547",
+   "nom": "L'art me ment",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1546",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Cave du Toxoliath (Toxoliath)"
+    }
+   ],
+   "deroule": [
+    "Vaincre la Serpentine des Fosses 110 et ses hommes de main"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1553",
+   "nom": "Viande fraîche",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Enquêter auprès des crânes",
+    "Enquêter dans les ruelles des Eaux-Suaires",
+    "Continuer l'enquête dans les ruelles des Eaux-Suaires",
+    "Enquêter dans les Catacombres",
+    "Vaincre Le Bouché et lui parler à nouveau"
+   ]
+  },
+  {
+   "id": "neb-1554",
+   "nom": "La morte Adèle",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer 1 Cendres mortuaires",
+    "Récupérer 1 Ossement dans les Catacombres",
+    "Apporter les ingrédients à Euph"
+   ]
+  },
+  {
+   "id": "neb-1555",
+   "nom": "Comme un poison dans l'eau",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Prélever de l'eau",
+    "Chercher des indices sur l'empoisonnement des eaux",
+    "Chercher le passage caché vers l'Os-Pisse"
+   ]
+  },
+  {
+   "id": "neb-1548",
+   "nom": "Les sentiers de la perdition",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1547",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Vaincre Dance Rance et son escorte"
+   ]
+  },
+  {
+   "id": "neb-1549",
+   "nom": "Le Bazar du Bizarre",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1548",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Rencontrer Chacha Témou",
+    "Rencontrer Simon Spartan"
+   ]
+  },
+  {
+   "id": "neb-1550",
+   "nom": "Un Chafer dans le placard",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1549",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Flèche Mauve"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Interroger les marchands du bazar",
+    "Chercher Kochmardouk"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1551",
+   "nom": "Bouchées à la reine",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1550",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher les agents disparus dans les Hauts Ténébreux",
+    "Détruire les bombes puis aider Flèche Mauve"
+   ]
+  },
+  {
+   "id": "neb-1552",
+   "nom": "La cour des miracles",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1551",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Trône de la Cour Sombre (Reine des Voleurs)"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1562",
+   "nom": "Os sitôt dit, aussitôt fait",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1555",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer des explosifs dans Srambad",
+    "Utiliser les explosifs"
+   ]
+  },
+  {
+   "id": "neb-1540",
+   "nom": "Balance la sauce",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1539",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Ray Seuc puis lui parler à nouveau",
+    "Chercher les documents cachés",
+    "Tabasser Fingar Neuman pour récupérer les documents"
+   ]
+  },
+  {
+   "id": "neb-1556",
+   "nom": "La chapelle noire",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver un endroit où vous cacher",
+    "Vaincre la bande de Vauriens pour les interroger"
+   ]
+  },
+  {
+   "id": "neb-1557",
+   "nom": "Présumé coupable",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1556",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher l'enquêteur"
+   ]
+  },
+  {
+   "id": "neb-1558",
+   "nom": "Depuis l'enfer",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1557",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Jacques le ventru"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "ressources": [
+    {
+     "id": "neb-1558-r1",
+     "texte": "1 × Jacques le ventru",
+     "note": "à rapporter à Trebor Sonderan",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Utiliser le déguisement en se plaçant devant le panneau",
+    "Attendre la visite du tueur"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1559",
+   "nom": "Courir après des ombres",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Chercher des informations au bazar",
+    "Déambuler dans les Hauts Ténébreux",
+    "Créer un Déguisement d'Obscurantus",
+    "Chercher les voleurs d'ombre",
+    "Écouter les voleurs d'ombre",
+    "Interrompre le rituel"
+   ]
+  },
+  {
+   "id": "neb-1560",
+   "nom": "Sortir de l'ombre",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1559",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Rechercher Chii Nohaz dans Srambad",
+    "Vaincre les cambrioleurs"
+   ]
+  },
+  {
+   "id": "neb-1561",
+   "nom": "La grosse commission",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1547",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Terristocrate Brutal"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Récupérer la cargaison",
+    "Trouver un arrangement avec Arrimeur louche",
+    "Interroger les habitants du quartier",
+    "Continuer à interroger les habitants du quartier"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1588",
+   "nom": "Anomalies temporelles",
+   "dofus": "nebuleux",
+   "niveauConseille": 120,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Nick Couteau puis lui parler à nouveau",
+    "Trouver un moyen de se débarrasser de Grozilla du passé",
+    "Fabriquer une savonnette géante",
+    "Placer une savonnette géante sur le chemin de Grozilla du passé",
+    "Trouver un moyen de se débarrasser de Primeval",
+    "Récupérer des herbes loin de Primeval",
+    "Placer les herbes sur un arbre",
+    "Attirer Primeval jusqu'à l'arbre",
+    "Renvoyer Primeval à son époque"
+   ]
+  },
+  {
+   "id": "neb-1591",
+   "nom": "C'est ton destin",
+   "dofus": "nebuleux",
+   "niveauConseille": 120,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1592",
+   "nom": "Retour vers le présent",
+   "dofus": "nebuleux",
+   "niveauConseille": 120,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1591",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1593",
+   "nom": "Prisonniers du temps",
+   "dofus": "nebuleux",
+   "niveauConseille": 120,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1592",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1588",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Mégalithe de Fraktale (Fraktale)"
+    }
+   ],
+   "deroule": [
+    "Récupérer la Lame de Légende",
+    "Utiliser le détecteur portable"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1583",
+   "nom": "Les démons de midi",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1593",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger un Hordémon Seith",
+    "Interroger un Hordémon Trezz",
+    "Interroger un Hordémon Vindeux",
+    "Interroger un Hordémon Trantroa"
+   ]
+  },
+  {
+   "id": "neb-1584",
+   "nom": "Aux origines du mal",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1583",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Lire le Compendium dans le Muséum",
+    "Trouver le lieu cité dans le compendium",
+    "Examiner la déchirure temporelle"
+   ]
+  },
+  {
+   "id": "neb-1585",
+   "nom": "De fil en aiguille",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1584",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "neb-1585-r1",
+     "texte": "1 × Trame Dimensionnelle",
+     "note": "à rapporter à Henual",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Trouver le surveillant du temps",
+    "Récupérer des feuilles d'Éphémûrier",
+    "Repousser la vague d'Hordémons"
+   ]
+  },
+  {
+   "id": "neb-1586",
+   "nom": "La Vie, l'Hormonde et le Reste",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1585",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Horologium de XLII (XLII)"
+    }
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1589",
+   "nom": "Failles spatio-temporelles",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1588",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Défendre l'Agent Valérien puis lui parler à nouveau",
+    "Chercher l'Agent Dauredine dans le jour présent",
+    "Apporter 7 Pièces technomagiques endommagées différentes à l'Agent Dauredine"
+   ]
+  },
+  {
+   "id": "neb-1594",
+   "nom": "C'est quoi ton 06 ?",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Trezz énamouré dupliqué"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Réfléchir à comment éduquer un Hordémon amoureux puis parler à Trezz énamouré",
+    "Ramasser des fleurs exotiques dans les chemins d'hier",
+    "Ramasser des fleurs exotiques dans les lendemains incertains"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1595",
+   "nom": "Aujourd'hui à jamais",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Vérifier l'état des prototypes d'armement",
+    "Chercher un moyen de sortir de prison",
+    "Passer la tête dans le portail"
+   ]
+  },
+  {
+   "id": "neb-1596",
+   "nom": "Tout ce qu'il te faut, c'est tuer",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1595",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger les gardes de l'entrepôt",
+    "Interroger les agents aux alentours",
+    "Continuer à interroger les agents aux alentours",
+    "Se rendre aux cuisines",
+    "Poursuivre la silhouette",
+    "Chercher des traces du passage de la silhouette pour retrouver sa piste",
+    "Reprendre la traque",
+    "Traquer la silhouette"
+   ]
+  },
+  {
+   "id": "neb-1579",
+   "nom": "Juste une illusion",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1586",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se faire passer pour un Égaré afin d'approcher le Docteur Blême",
+    "Apporter 5 Racines du Lendemain au Docteur Blême"
+   ]
+  },
+  {
+   "id": "neb-1580",
+   "nom": "Maboul de cristal",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1579",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Égaré Enragé"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Se déguiser en Méjaire et retourner voir le Docteur Blême"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1581",
+   "nom": "L'armée des 12 dingues",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1580",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Neutraliser l'Égaré Apathique",
+    "Neutraliser l'Égarée Maniaque",
+    "Neutraliser l'Égaré Dofusophobe",
+    "Neutraliser l'Égaré Suicidaire",
+    "Neutraliser l'Égarée Anxieuse",
+    "Neutraliser l'Égaré Paranoïaque",
+    "Neutraliser l'Égarée Claustrophobe",
+    "Neutraliser l'Égaré Xélomorphobe",
+    "Neutraliser l'Égaré Hypocondriaque",
+    "Neutraliser l'Égaré Psychopathe",
+    "Neutraliser l'Égarée Araknophobe",
+    "Neutraliser l'Égaré Érotomane"
+   ]
+  },
+  {
+   "id": "neb-1582",
+   "nom": "La vérité est au fond du puits",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1581",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "donjon",
+     "nom": "Œil de Vortex (Vortex)"
+    }
+   ],
+   "deroule": [
+    "Sauter dans le puits des âmes"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1601",
+   "nom": "Les sables du temps",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1596",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Elvis Irr"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Infiltrer un bâtiment des Égarés",
+    "Trouver un moyen de se débarrasser des gardes",
+    "Chercher la Dague du temps",
+    "Semer les Voyageurs",
+    "Trouver une cachette",
+    "Attendre la fin de l'affrontement",
+    "Écouter le rapport des Égarés"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1590",
+   "nom": "Déchirures temporelles",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1589",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Combattre aux côtés du sergent Zetroc puis lui parler à nouveau",
+    "Récupérer un Cristal de bois dans les lendemains incertains",
+    "Récupérer une Flamme temporelle dans les lendemains incertains",
+    "Traquer les créatures d'autre-temps",
+    "Renvoyer les créatures d'autre-temps à leur époque"
+   ]
+  },
+  {
+   "id": "neb-1597",
+   "nom": "Futur antérieur",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1589",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger les agents autour de l'entrepôt",
+    "Continuer à interroger les agents",
+    "Interroger d'autres agents",
+    "Conduire l'agent Daniels au Doc Emiette Borgne",
+    "Empêcher les Égarés d‘enlever le Doc Emiette Borgne"
+   ]
+  },
+  {
+   "id": "neb-1598",
+   "nom": "Guerre temporelle",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1597",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Enquêter sur les lieux de l'agression",
+    "Escorter Vindeux extralucide dans les lendemains incertains",
+    "Défendre Vindeux extralucide contre les Égarés.",
+    "Accompagner Vindeux extralucide à l'avant-poste des Voyageurs",
+    "Accompagner Vindeux extralucide jusqu'à Hibuspokus",
+    "Accompagner Vindeux extralucide jusqu'à Trantroa Huissansix"
+   ]
+  },
+  {
+   "id": "neb-1599",
+   "nom": "L'étendue Gödelique",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1598",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Prendre les matériaux",
+    "Fabriquer un explosif temporel et l'utiliser dans les lendemains incertains",
+    "Vaincre les gardiens Xélomorphes puis activer le détonateur"
+   ]
+  },
+  {
+   "id": "neb-1600",
+   "nom": "Les visiteurs du futur",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "8 × Chafer zombifié"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Chercher des traces du passage d'Haël"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1602",
+   "nom": "Demain ne meurt jamais",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1594",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Crapaud temporel"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Empêcher les Hordémons de dévorer le Crapaud temporel"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1484",
+   "nom": "Voyage, voyage",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1488",
+   "nom": "Crache Test",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Tester le cracheur sur un Jeune Phorrêveur et noter les résultats",
+    "Tester le cracheur sur un Phozami Mature et noter les résultats",
+    "Tester le cracheur sur un Vieux Métaphorreur et noter les résultats"
+   ]
+  },
+  {
+   "id": "neb-1490",
+   "nom": "La quatrième dimension",
+   "dofus": "nebuleux",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 130,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Utiliser l'holodateur sur un cristal de la carrière Aurifère"
+   ]
+  },
+  {
+   "id": "neb-1489",
+   "nom": "Touchez pas à Grisebigle",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Activer le détecteur de balise à l'entrée de la Retraite des Éternels",
+    "Rejoindre la position indiquée par le détecteur",
+    "Trouver l'Agent Grisebigle",
+    "Se débarrasser des Enutrofors qui en veulent à Grisebigle",
+    "Escorter Grisebigle jusqu'à l'avant-poste d'Enutrosor"
+   ]
+  },
+  {
+   "id": "neb-1491",
+   "nom": "Échantillonnage",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1533",
+   "nom": "Ça katche ou ça casse",
+   "dofus": "nebuleux",
+   "niveauConseille": 130,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 110,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Aider l'Agent Durhan à vaincre Leny le Lenald",
+    "Aider l'Agent Durhan à vaincre El Troolito",
+    "Aider l'Agent Durhan à vaincre Dédé le Géant",
+    "Retourner à l'avant-poste de Srambad et parler à l'Agent Durhan"
+   ]
+  },
+  {
+   "id": "neb-1534",
+   "nom": "Nécrotiques, tiques, tiques",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Capturer un scoliopode affaibli et le ramener à l'avant-poste",
+    "Capturer un lucrane affaibli et le ramener à l'avant-poste",
+    "Capturer une puceronde affaiblie et la ramener à l'avant-poste",
+    "Capturer une éperfide affaiblie et la ramener à l'avant-poste"
+   ]
+  },
+  {
+   "id": "neb-1535",
+   "nom": "Faux-semblants",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Chasseur de primes"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Tester l'appareil de camouflage sur la place marchande de Srambad",
+    "Tester l'appareil de camouflage sur une terrasse des Hauts Ténébreux",
+    "Tester l'appareil de camouflage au cœur des Catacombres",
+    "Donner le Générateur Eidolonique au Sergent Raskzac"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1537",
+   "nom": "Mémoires d'outre-tombe",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "neb-1537-r1",
+     "texte": "1 × Crâne magique de Magouille",
+     "note": "à rapporter à Euph le Nécromant",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Interroger un crâne parlant près de l'avant-poste des Voyageurs",
+    "Interroger un crâne parlant près de la prison de Srambad",
+    "Interroger un crâne parlant sur une corniche des Hauts Ténébreux",
+    "Interroger un crâne parlant sur le pont des Frissons",
+    "Trouver le maître des crânes parlants"
+   ]
+  },
+  {
+   "id": "neb-1575",
+   "nom": "Les voleurs de couleurs",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1537",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1485",
+   "nom": "La porte d'Enutrosor",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1575",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1537",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Obtenir l'accès à la dimension Enutrosor et se présenter devant le portail"
+   ]
+  },
+  {
+   "id": "neb-1487",
+   "nom": "Elle va finir par se faire coffrer",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1575",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1537",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1485",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 80,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Escorter l'Agent Tiyette jusqu'en Enutrosor",
+    "Aider l'Agent Tiyette à vaincre un Koffrefor Esseulé",
+    "Aider l'Agent Tiyette à vaincre un petit groupe de Koffrefors",
+    "Aider l'Agent Tiyette à vaincre une colonne de Koffrefors",
+    "Retourner à l'avant-poste d'Enutrosor et parler à l'Agent Tiyette"
+   ]
+  },
+  {
+   "id": "neb-1536",
+   "nom": "La pêche au poison",
+   "dofus": "nebuleux",
+   "niveauConseille": 180,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1575",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1537",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1487",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1485",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 160,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  },
+  {
+   "id": "neb-1577",
+   "nom": "Terminutor : le jugement de la machine",
+   "dofus": "nebuleux",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1575",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1537",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1535",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1536",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1534",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1533",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1491",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1489",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1490",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1488",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1487",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1484",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1485",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Terminutor"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Trouver le Terminutor"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1486",
+   "nom": "Orichomania",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1577",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1536",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1487",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1485",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Berserkoffre Affectueux"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Mesurer le taux d'orichor devant la Fabrique de Malléfisk",
+    "Mesurer le taux d'orichor devant la Galerie du Phossile",
+    "Mesurer le taux d'orichor dans la banque du Palais du roi Nidas",
+    "Mesurer le taux d'orichor devant le panorama de la carrière Aurifère",
+    "Mesurer le taux d'orichor devant le panorama de la Retraite des Éternels",
+    "Trouver le caporal Gobdon"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1530",
+   "nom": "La cité de l'indicible mal",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1486",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se rendre au lieu de rendez-vous",
+    "Obtenir l'accès à la dimension Srambad et se présenter devant le portail"
+   ]
+  },
+  {
+   "id": "neb-1531",
+   "nom": "Messager clandestin",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1530",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au Bouché"
+   ]
+  },
+  {
+   "id": "neb-1532",
+   "nom": "La voix de son maître",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1531",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Crocheter la porte de la maison de l'impasse des Comploteurs",
+    "Ouvrir le coffre de la maison de l'impasse des Comploteurs",
+    "Sortir de la prison de Srambad",
+    "Parler au Coupe-Gorge"
+   ]
+  },
+  {
+   "id": "neb-1571",
+   "nom": "Le maître des zaaps",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1532",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Retrouver le maître près du zaap des Routes Rocailleuses",
+    "Présenter le Maître des zaaps au Major Qiu",
+    "Obtenir l'accès à la dimension Xélorium et se présenter devant le portail"
+   ]
+  },
+  {
+   "id": "neb-1572",
+   "nom": "Énergie renouvelable",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1571",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver l'endroit indiqué par l'orichomètre",
+    "Ouvrir le coffre",
+    "Prendre l'orichor instable dans le coffre",
+    "Escorter le maître des zaaps jusqu'au temple du temps",
+    "Aider le maître à fabriquer la batterie",
+    "Chercher de l'aide à l'avant-poste du Xélorium"
+   ]
+  },
+  {
+   "id": "neb-1573",
+   "nom": "Traitement de choc",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1572",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Utiliser l'électrofoudre sur le Maître des zaaps",
+    "Contacter le Doc Emiette Borgne via son Krosmoglob",
+    "Dissiper les doubles à coup de marteau",
+    "Taper sur la tête du maître des zaaps"
+   ]
+  },
+  {
+   "id": "neb-1608",
+   "nom": "Le disparu de Sufokia",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1573",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Marie Ride"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Fouiller l'endroit où travaillait Vardo",
+    "Lire la page du journal de Vardo",
+    "Obtenir des informations sur Vardo et sur l'Hyperscampe",
+    "Trouver des contrebandiers le long du rivage sufokien",
+    "Battre le groupe de contrebandiers",
+    "Franchir les portes de pierre",
+    "Escorter Vardo jusqu'à Sufokia"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1609",
+   "nom": "Rendez-vous avec la mort",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1608",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Se rendre au temple de Sram",
+    "Trouver la personne qui vous a donné rendez-vous",
+    "Réunir des preuves contre Écho et les montrer à Gein"
+   ]
+  },
+  {
+   "id": "neb-1610",
+   "nom": "Secret de fabrication",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1608",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger les Voyageurs de la tour",
+    "Activer le Krosmoglob de l'agent Bloude dans la prison",
+    "Se servir de l'alambic dans le laboratoire",
+    "Utiliser la Potion de transparence totale pour emprunter le portail en toute discrétion",
+    "Chercher les traces du passage du convoi",
+    "Essayer d'entrer dans la raffinerie",
+    "Chercher où le code a été caché",
+    "Essayer le code pour entrer dans la raffinerie",
+    "Découvrir où a été transporté l'orichor",
+    "Dérober de l'orichor raffiné"
+   ]
+  },
+  {
+   "id": "neb-1611",
+   "nom": "S'emparer des commandes",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1608",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Enquêter sur la récente présence de Gein à Srambad",
+    "Acheter une Potion de transformation en sirène au marché de Srambad",
+    "Chercher des traces du passage de Gein",
+    "Chercher un témoin du vol des documents dans la prison de Srambad",
+    "Chercher les hommes de main d'Al Capote récemment sortis de la prison de Srambad",
+    "Interroger les commerçants du marché de Srambad",
+    "Apporter 1 Anneau du Bandit ou 100000 kamas à Grima Fandanga",
+    "Chercher le Râtelier Gris dans les Catacombres",
+    "Chercher des traces du passage du Râtelier Gris",
+    "Chercher un moyen de passer à travers les grilles",
+    "Écouter la conversation entre le Râtelier Gris et Morora",
+    "Vaincre les Milirats et fouiller leurs cadavres",
+    "Retourner au marché pour retrouver la piste du Râtelier Gris",
+    "Chercher la personne qui vous attend"
+   ]
+  },
+  {
+   "id": "neb-1612",
+   "nom": "C'est dans la boîte",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1608",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Dévoreur de livres"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Lire l'Historibus Compendium",
+    "Trouver l'hordémon qui a vandalisé le livre",
+    "Interroger le dévoreur de livres",
+    "Rejoindre l'avant-poste des Voyageurs et se renseigner sur Olivie Frange",
+    "Récupérer 4 Bouts de Temps",
+    "Parler de nouveau à Olivie Frange"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "neb-1613",
+   "nom": "Crise d'identité",
+   "dofus": "nebuleux",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1612",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1611",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1610",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "neb-1609",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Aider Gein à vaincre Écho"
+   ]
+  },
+  {
+   "id": "neb-1614",
+   "nom": "La quête de l'oiseau du temps",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1613",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver Khelebragon",
+    "Combattre l'Oiseau du Temps pour libérer Khelebragon",
+    "Rencontrer le dieu Xélor"
+   ]
+  },
+  {
+   "id": "neb-fin-3380",
+   "nom": "Parler au dieu Enutrof",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-1614",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au dieu Enutrof : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  },
+  {
+   "id": "neb-fin-3432",
+   "nom": "Parler au dieu Sram",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-fin-3380",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au dieu Sram : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  },
+  {
+   "id": "neb-fin-3547",
+   "nom": "Parler au dieu Xélor",
+   "dofus": "nebuleux",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "neb-fin-3432",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au dieu Xélor : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  }
+ ],
+ "cauchemar": [
+  {
+   "id": "cau-2062",
+   "nom": "Chaque chose en son temps",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 50,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Affronter des créatures affectées par une anomalie et montrer ce que vous avez découvert à l'Envoyée de Xélor",
+    "Se rendre dans la dimension du Xélorium",
+    "Se rendre devant l'entrée du Mégalithe",
+    "Combattre les Xélomorphes perturbés",
+    "Entrer dans le Mégalithe et voir comment Fraktale réagit en présence du pixel perpétuel",
+    "Retourner au camp des Voyageurs avec Entropix",
+    "Présenter Entropix à Emiette Borgne"
+   ]
+  },
+  {
+   "id": "cau-2063",
+   "nom": "Aux frontières du réel",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2062",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver des traces des sectateurs xélors dans la Tour des Ordres de Brâkmar",
+    "Lire le livre aux pages ensanglantées",
+    "Récupérer un sablier sacré",
+    "Lire l'incantation du Déchronomicon et briser le sablier pour entrer dans la distorsion",
+    "Vaincre les gobelins de l'Aurore Pourpre",
+    "Trouver et lire le rapport de l'agent spécial du FBA",
+    "Se rendre à la tour des Voyageurs Dimensionnels pour rencontrer Krashtète Deumy",
+    "Repérer l'endroit où a été installé le portail expérimental",
+    "Examiner le portail",
+    "Régler le problème de Krashtète",
+    "Traverser le portail expérimental",
+    "Libérer l'agent du FBA"
+   ]
+  },
+  {
+   "id": "cau-2064",
+   "nom": "Ce sera mieux avant",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2063",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Escorter Entropix jusqu'au portail de Tainéla",
+    "Entrer dans l'anomalie du passé en étant équipé du scaphandre",
+    "Détruire le gardien de l'anomalie pour libérer le Veilleur"
+   ]
+  },
+  {
+   "id": "cau-2097",
+   "nom": "Cauchemars prémonitoires",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2064",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Entrer dans le cauchemar du chef des Pagneuls",
+    "Libérer les esclaves ouginaks",
+    "Entrer dans le cauchemar de la forgeuse du clan Ventrepierre",
+    "Veiller à ce que le fils de Valdi parvienne sain et sauf aux portes du camp des Bworks",
+    "Entrer dans le cauchemar du réfugié maudit",
+    "Neutraliser les Troolgrodytes pour que les réfugiés puissent traverser le canyon",
+    "Entrer dans le cauchemar du Protecteur d'aperirel",
+    "Soigner les familiers malades",
+    "Montrer les pierres de cauchemar à Draconiros",
+    "Mélanger les poudres des pierres dans le creuset onirique",
+    "Tenter de communiquer avec la sinistre apparition et rester en vie"
+   ]
+  },
+  {
+   "id": "cau-2098",
+   "nom": "Partie de chasse",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2097",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver le disciple de Krûnsh",
+    "Trouver comment se procurer une nouvelle peluche à la foire du Trool",
+    "Donner une collection complète de douze poupées maléfiques à Hinss Hairt",
+    "Se débarrasser du cauchemar de Pleur Nycheuz",
+    "Chercher le cauchemar dans la Forêt Maléfique",
+    "Chercher le cauchemar dans la Forêt Sombre",
+    "Chercher le cauchemar dans le Cimetière des Torturés",
+    "Chercher le cauchemar sur l'île de Grobe",
+    "Chercher le cauchemar dans la carrière d'Astrub",
+    "Vaincre le chasseur devenu fou",
+    "Tenter de détruire le Horlemar"
+   ]
+  },
+  {
+   "id": "cau-2099",
+   "nom": "Quatre contre un",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2098",
+     "verifie": true
+    },
+    {
+     "type": "metier",
+     "metier": "Sculpteur",
+     "niveau": 10,
+     "personnel": true,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "cau-2099-r1",
+     "texte": "20 × Bois de Noyer",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r2",
+     "texte": "6 × Fil de Soie",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r3",
+     "texte": "1 × Pierre de Rubis",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r4",
+     "texte": "1 × Pierre de Cristal",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r5",
+     "texte": "1 × Pouvoir de Draconiros",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r6",
+     "texte": "1 × Pierre d'Émeraude",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r7",
+     "texte": "1 × Pierre de Saphir",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    },
+    {
+     "id": "cau-2099-r8",
+     "texte": "100 × Pépite",
+     "note": "pour fabriquer Attrape-Cauchemar",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Rencontrer l'adepte d'Eiwech",
+    "Poser une marque de cauchemar là où rêve un roi",
+    "Poser une marque de cauchemar là où un dieu fait la sieste",
+    "Poser une marque de cauchemar là où dort un alchimiste",
+    "Poser une marque de cauchemar là où songe une prisonnière du temps",
+    "Capturer le premier Horlemar",
+    "Capturer le deuxième Horlemar",
+    "Capturer le troisième Horlemar",
+    "Capturer le dernier Horlemar",
+    "Interroger Draconiros sur la vision apparue dans la fumée du creuset"
+   ],
+   "aide": [
+    "fabrication"
+   ]
+  },
+  {
+   "id": "cau-2120",
+   "nom": "Rêves translucides",
+   "dofus": "cauchemar",
+   "niveauConseille": 50,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2099",
+     "verifie": true
+    },
+    {
+     "type": "metier",
+     "metier": "Alchimiste",
+     "niveau": 20,
+     "personnel": true,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "cau-2120-r1",
+     "texte": "2 × Huile de Koode",
+     "note": "pour fabriquer Encre d'ancrage",
+     "verifie": true
+    },
+    {
+     "id": "cau-2120-r2",
+     "texte": "8 × Charbon",
+     "note": "pour fabriquer Encre d'ancrage",
+     "verifie": true
+    },
+    {
+     "id": "cau-2120-r3",
+     "texte": "2 × Galet Saisonnier",
+     "note": "pour fabriquer Encre d'ancrage",
+     "verifie": true
+    },
+    {
+     "id": "cau-2120-r4",
+     "texte": "4 × Eau Potable",
+     "note": "pour fabriquer Encre d'ancrage",
+     "verifie": true
+    },
+    {
+     "id": "cau-2120-r5",
+     "texte": "10 × Sauge",
+     "note": "pour fabriquer Encre d'ancrage",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Se rendre au temple des Eliotropes",
+    "Examiner un premier document dans la bibliothèque eliotrope",
+    "Examiner un deuxième document dans la bibliothèque eliotrope",
+    "Examiner un troisième document dans la bibliothèque eliotrope",
+    "Examiner un quatrième document dans la bibliothèque eliotrope",
+    "Relire le document sur l'Eliocalypse pour prendre des notes",
+    "Rencontrer le bibliomancien sur Pandala",
+    "Vaincre les Eliotropes",
+    "Aider Hiboukin à lancer le sortilège de bibliomancie",
+    "Lire la transcription de la prophétie eliotrope",
+    "Retrouver Maisial près du zaap oublié au large d'Astrub",
+    "Traverser l'arche de Vili",
+    "Lire le manuscrit du sanctuaire pour en apprendre davantage sur le conseil"
+   ],
+   "aide": [
+    "fabrication"
+   ]
+  },
+  {
+   "id": "cau-2121",
+   "nom": "Les sentiers de la guerre",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2120",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Rencontrer la Matriarche des Kanigs après avoir montré que vous avez du cran",
+    "Vaincre les deux gardes d'élite de la Matriarche",
+    "Retrouver Maisial là où le futur peut être prédit",
+    "Passer le test de Yova Etna",
+    "Se concentrer sur la boule de cristal",
+    "Parler avec les Kanigs qui travaillent dans le bois",
+    "Identifier la source de la maladie touchant les Kanigs",
+    "Se concentrer à nouveau sur la boule de cristal",
+    "Comprendre le drame qui se noue dans les champs de Cania",
+    "Tenter d'empêcher le lynchage du Kanig",
+    "Se concentrer une fois de plus sur la boule de cristal",
+    "Rencontrer les forces en présence",
+    "Survivre à la bataille entre les Bworks et les Kanigs",
+    "Se concentrer une dernière fois sur la boule de cristal",
+    "Explorer le camp de prisonniers",
+    "Trouver le moyen de vous libérer de la vision"
+   ]
+  },
+  {
+   "id": "cau-2122",
+   "nom": "Les quatre volontés",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2121",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Trouver des informations sur les mondes des Cavaliers dans le sanctuaire",
+    "Empêcher Guerre de mettre le Krosmoz à feu et à sang",
+    "Déjouer les noirs desseins de Corruption",
+    "Découvrir ce que cache Misère",
+    "Contrecarrer les plans de Servitude",
+    "Montrer les quatre volontés à Maisial",
+    "Lire la transcription de la prophétie",
+    "Parler au responsable chargé d'organiser les visites du labyrinthe du Maître Corbac",
+    "Rejoindre Hiboukin dans l'une des salles au centre de la bibliothèque du Maître Corbac",
+    "Se débarrasser des aventuriers qui importunent Maître Hiboukin",
+    "Trouver l'information mentionnée dans l'Opuscule du Crépuscule",
+    "Retrouver Maisial près de la tour des Chants Pétrifiés",
+    "Partager la vision de Maisial"
+   ]
+  },
+  {
+   "id": "cau-2138",
+   "nom": "Prise de conscience",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2122",
+     "verifie": true
+    }
+   ],
+   "contenu": [
+    {
+     "type": "combat",
+     "adversaires": [
+      "Tourment Eliocalyptique"
+     ],
+     "origine": "quete"
+    }
+   ],
+   "deroule": [
+    "Rejoindre Maisial à l'entrée de l'horloge de Xélor",
+    "Convaincre Thanatena de ne pas s'allier aux Cavaliers",
+    "Empêcher la guerre de Cania d'éclater",
+    "Faire le point avec Maisial",
+    "Accéder à l'horloge et s'entretenir avec Xélor",
+    "Lire les dernières notes de Pandora",
+    "Parler à Martalo après avoir franchi le portail temporel",
+    "Plonger votre regard dans le Feu Primordial et entamer votre voyage",
+    "Vaincre les quatre Cavaliers",
+    "Réaliser un dernier saut dans le temps et accéder à la caverne de la conscience",
+    "Chercher des traces du rituel ayant créé le pacte des Cavaliers",
+    "Rencontrer Septange et écouter ses explications",
+    "Retourner à l'Âge des Dofus et interroger Draconiros",
+    "Endormir la méfiance du Gardien",
+    "Faire une offrande à l'esprit pour le faire apparaître",
+    "Évoquer le futur qui attend le Monde des Douze et le pacte des Cavaliers",
+    "Retourner voir Septange au sanctuaire du dernier espoir",
+    "Approcher le fragment de conscience de l'orbe de la caverne",
+    "Semer la discorde entre les Cavaliers",
+    "Utiliser le pouvoir du fragment de conscience pour briser le pacte",
+    "Éveiller l'esprit du Monde des Douze",
+    "Évoquer un nouvel espoir pour le monde avec l'esprit",
+    "Trouver quelqu'un capable de vous renseigner sur la pierre tourmentée"
+   ],
+   "aide": [
+    "combat"
+   ]
+  },
+  {
+   "id": "cau-2421",
+   "nom": "La danse de la dissonance",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "externe:le-d-but-de-la-fin",
+     "libelle": "Le début de la fin",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Entrer dans le cauchemar",
+    "Parler aux Huppermages envoyés par Rimanda",
+    "Réveiller des Douziens pris dans le conflit entre les deux cités",
+    "Combattre les Ravageurs qui hantent les lieux",
+    "Se confronter à des esprits cauchemardesques",
+    "Permettre aux défunts de reposer en paix",
+    "Examiner le tracé incomplet de la rune",
+    "Survivre à l'Éternel Conflit",
+    "Trouver l'accès menant à la source de pouvoir du cauchemar",
+    "Voler des offrandes aux démons nourriciers",
+    "Nourrir le cauchemar",
+    "Tenter de contrôler la source de pouvoir"
+   ]
+  },
+  {
+   "id": "cau-2422",
+   "nom": "Descendre aux cendres",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2421",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Retourner dans le sanctuaire de la baleine de Grobe",
+    "Traverser l'Océan Gris jusqu'à l'archipel des Ravageurs",
+    "Monter à bord du navire démoniaque",
+    "Pousser la Mère à se manifester",
+    "Vaincre les peurs venues du passé",
+    "Endurer le froid du Long Descendre",
+    "Écouter l'offre de la Mère des Ravageurs"
+   ]
+  },
+  {
+   "id": "cau-2423",
+   "nom": "Un héritage tourmenté",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2422",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "cau-2138",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "cau-2423-r1",
+     "texte": "4 × Métaria Mage bleue",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r2",
+     "texte": "4 × Métaria Mage jaune",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r3",
+     "texte": "4 × Métaria Mage rouge",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r4",
+     "texte": "4 × Métaria Mage verte",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r5",
+     "texte": "200 × Pépite",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r6",
+     "texte": "2 × Rune astrale majeure",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r7",
+     "texte": "1 × Harmonie",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    },
+    {
+     "id": "cau-2423-r8",
+     "texte": "1 × Vertu d'harmonie suprême",
+     "note": "pour fabriquer Rune d'harmonie",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Parler au premier Huppermage",
+    "Utiliser la rune d'harmonie sur les pyramides prismatiques de Bonta",
+    "Retrouver Kro'Li le démonologiste",
+    "Obtenir la formule du sortilège transcrit dans le grimoire de Rewona",
+    "Prononcer le sortilège dans la gueule du cauchemar",
+    "Parler aux Cavaliers",
+    "Neutraliser les Cavaliers avec l'aide d'Entropix et d'un allié providentiel",
+    "Terminer le rituel pour prendre le contrôle du Dofus",
+    "Parler à la Mère des Ravageurs et briser la barrière",
+    "Écouter la sentence de Draconiros",
+    "Rendre Entropix au temps du rêve"
+   ],
+   "aide": [
+    "fabrication"
+   ]
+  },
+  {
+   "id": "cau-2425",
+   "nom": "Les totems de Maïmane",
+   "dofus": "cauchemar",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "cau-2138",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "cau-2422",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": []
+  }
+ ],
+ "dofoozbz": [
+  {
+   "id": "dzb-2520",
+   "nom": "Un problème de taille",
+   "dofus": "dofoozbz",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Tester le réducteur dimensionnel devant Gobastol",
+    "Se débarrasser de l'eidolon résiduel et retourner voir Gobastol",
+    "Faire un relevé topographique du premier nid",
+    "Faire un relevé topographique du deuxième nid",
+    "Faire un relevé topographique du troisième nid",
+    "Attraper un Balebz dans l'Osavane et le ramener à Gobastol",
+    "Attraper un Toubibz dans l'Osavane et le ramener à Gobastol",
+    "Attraper un Kamikabz dans l'Osavane et le ramener à Gobastol",
+    "Attraper un Quadrabz dans l'Osavane et le ramener à Gobastol",
+    "Examiner le compilateur défaillant",
+    "Réparer le compilateur à micro-ondes"
+   ]
+  },
+  {
+   "id": "dzb-2515",
+   "nom": "Ça barde là-haut",
+   "dofus": "dofoozbz",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "ve-1",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler au Capitaine Blair après être entré dans la dimension Osavora",
+    "Rapporter à la prêtresse : x3 {{item,31480::[Lait nourricier]}} avant la fin de la saison de la Naissance",
+    "Rapporter à la prêtresse : x3 {{item,31481::[Sang brûlant]}} avant la fin de la saison de la Chasse",
+    "Rapporter à la prêtresse : x3 {{item,31482::[Lymphe régénérante]}} avant la fin de la saison du Repos",
+    "Écouter la voix du dieu Osamodas"
+   ]
+  },
+  {
+   "id": "dzb-2516",
+   "nom": "Le vol des bourdons",
+   "dofus": "dofoozbz",
+   "niveauConseille": 170,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dzb-2515",
+     "verifie": true
+    },
+    {
+     "type": "quete",
+     "queteId": "dzb-2520",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 150,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Entrer dans un nid de Kabombz",
+    "Explorer le plus grand nid à la recherche d'un élément perturbateur",
+    "Tenter de communiquer avec le Quadrabz curieux",
+    "Apprendre le langage des Kabombz",
+    "Discuter avec le Quadrabz curieux",
+    "Retourner à l'avant-poste pour tirer les choses au clair",
+    "Couper le champ protecteur de la thermosonde",
+    "Identifier l'origine du bourdonnement",
+    "Affronter les gardes Kabombz",
+    "Convaincre les reines des Kabombz du danger potentiel représenté par la machine",
+    "Neutraliser la machine bourdonnante",
+    "Discuter avec le caporal Gobastol par l'intermédiaire de son Krosmoglob",
+    "En apprendre plus sur les constructeurs de la machine",
+    "Mettre fin aux agissements de la secte dans la dimension"
+   ]
+  },
+  {
+   "id": "dzb-2517",
+   "nom": "La proie des vérités",
+   "dofus": "dofoozbz",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dzb-2516",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Étudier le comportement des différentes espèces de zarbivores",
+    "Continuer à chercher la cause du changement chez les zarbivores",
+    "Parler à l'esprit animal",
+    "Aller voir le Nimbos à l'avant-poste",
+    "Se procurer une pomme bleue",
+    "Montrer le trognon de pomme à l'esprit animal en espérant qu'il pourra en faire quelque chose",
+    "Prier pour qu'un miracle se produise",
+    "Pousser le Vénérable à croquer dans la pomme bleue",
+    "Assister à la discussion entre Crâ et l'esprit animal",
+    "Se soumettre à l'ordalie demandée par le dieu Kroketh"
+   ]
+  },
+  {
+   "id": "dzb-2518",
+   "nom": "Trois cœurs, un roi",
+   "dofus": "dofoozbz",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dzb-2517",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Gravir la montée puis se présenter officiellement à l'entrée du village",
+    "Affronter les deux gardes lors d'un duel amical mais brutal",
+    "Se voir accorder l'hospitalité après avoir versé le sang",
+    "Apprendre les coutumes des Rhoarims pour obtenir une audience avec le roi",
+    "Parler au roi Lhéoden et à son conseiller",
+    "Déranger la chamane des Rhoarims malgré l'avis de Grimaslan",
+    "Renouer les liens spirituels entre les Rhoarims et les autres créatures d'Osavora",
+    "Retourner voir le roi et la chamane pour la dernière offrande aux esprits",
+    "Assister à la discussion entre Grimaslan, Lhéoden et Sekismeth",
+    "Relever le défi imposé par Grimaslan",
+    "Parler à Grimaslan après l'avoir vaincu",
+    "Parler au roi et à la chamane"
+   ]
+  },
+  {
+   "id": "dzb-2519",
+   "nom": "Destructeur de mondes",
+   "dofus": "dofoozbz",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dzb-2518",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 180,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Interroger le Méryde des parasites",
+    "Vaincre ou affaiblir suffisamment Gargandyas",
+    "Se confronter au parasite d'Osavora",
+    "Faire le bilan avec la voix d'Osamodas"
+   ]
+  },
+  {
+   "id": "dzb-fin-17796",
+   "nom": "Parler aux reines des Kabombz",
+   "dofus": "dofoozbz",
+   "niveauConseille": 200,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dzb-2519",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler aux reines des Kabombz : étape du succès, à faire une fois les quêtes précédentes terminées pour obtenir le Dofus."
+   ]
+  }
+ ],
+ "dokille": [
+  {
+   "id": "dki-724",
+   "nom": "Premier Contact",
+   "dofus": "dokille",
+   "niveauConseille": 1,
+   "prerequis": [],
+   "contenu": []
+  },
+  {
+   "id": "dki-742",
+   "nom": "Chasse aux Krokilles",
+   "dofus": "dokille",
+   "niveauConseille": 1,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dki-724",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Récupérer 30 langues de krokilles et les apporter à Nevark le Chasseur"
+   ]
+  },
+  {
+   "id": "dki-737",
+   "nom": "Le Safari des âmes moniaques",
+   "dofus": "dokille",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dki-742",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "dki-737-r1",
+     "texte": "1 × Âme de Krokette la Croustillante",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-737-r2",
+     "texte": "1 × Âme de Krokillage la Marine",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-737-r3",
+     "texte": "1 × Âme de Krokcinelle la Tâchetée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-737-r4",
+     "texte": "1 × Âme de Krokikrisp la Céréalière",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-737-r5",
+     "texte": "1 × Âme de Krokis l'Esquissée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    }
+   ]
+  },
+  {
+   "id": "dki-738",
+   "nom": "Le Safari des âmes hygdales",
+   "dofus": "dokille",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dki-742",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "dki-738-r1",
+     "texte": "1 × Âme de Krokenjambe la Tombeuse",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-738-r2",
+     "texte": "1 × Âme de Kroktail la Désaltérante",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-738-r3",
+     "texte": "1 × Âme de Krokotte la Minutée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-738-r4",
+     "texte": "1 × Âme de Krokée l'Entamée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-738-r5",
+     "texte": "1 × Âme de Krokblanche l'Immaculée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    }
+   ]
+  },
+  {
+   "id": "dki-739",
+   "nom": "Le Safari des âmes andalires",
+   "dofus": "dokille",
+   "niveauConseille": 100,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dki-742",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "dki-739-r1",
+     "texte": "1 × Âme de Krokrodaille la Mordante",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-739-r2",
+     "texte": "1 × Âme de Kroknemboure la Mousseuse",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-739-r3",
+     "texte": "1 × Âme de Krokine l'Allumeuse",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-739-r4",
+     "texte": "1 × Âme de Krokue la Trompée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-739-r5",
+     "texte": "1 × Âme de Krokpit la Pilotée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    }
+   ]
+  },
+  {
+   "id": "dki-740",
+   "nom": "Le Safari des âmes nésiques",
+   "dofus": "dokille",
+   "niveauConseille": 150,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "dki-742",
+     "verifie": true
+    },
+    {
+     "type": "niveau",
+     "niveau": 100,
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "ressources": [
+    {
+     "id": "dki-740-r1",
+     "texte": "1 × Âme de Krokage la Vorace",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-740-r2",
+     "texte": "1 × Âme de Krokillagée la Sage",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-740-r3",
+     "texte": "1 × Âme de Krokuite la Calcinée",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-740-r4",
+     "texte": "1 × Âme de Krokobure la Maudite",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    },
+    {
+     "id": "dki-740-r5",
+     "texte": "1 × Âme de Krokrane la Distordue",
+     "note": "à capturer avec une pierre d'âme",
+     "verifie": true
+    }
+   ],
+   "deroule": [
+    "Apporter un éklat de krokille de chaque krokille juvénile rare à Nevark le Chasseur.",
+    "Apporter un éklat de krokille de chaque krokille novice rare à Nevark le Chasseur.",
+    "Apporter un éklat de krokille de chaque krokille mature rare à Nevark le Chasseur.",
+    "Apporter un éklat de krokille de chaque krokille vénérable rare à Nevark le Chasseur."
    ]
   }
  ],
@@ -5421,6 +11621,246 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Guider Aure jusqu'à Rathrosk",
     "Assister aux retrouvailles entre Aure et Rathrosk",
     "Observer la réaction de Rathrosk"
+   ]
+  }
+ ],
+ "source": [
+  {
+   "id": "so-2551",
+   "nom": "Open Source",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [],
+   "contenu": [],
+   "deroule": [
+    "Retrouver Joris de l'autre côté du portail",
+    "Rejoindre votre compagnon et examiner les environs",
+    "Suivre Joris jusqu'à la prochaine fresque",
+    "Explorer les environs à la recherche d'autres fresques",
+    "Retrouver Joris et lui faire part de vos découvertes",
+    "Chercher dans les environs de quoi déverrouiller l'accès",
+    "Franchir le seuil du temple",
+    "Convaincre le gardien",
+    "Parler à la nouvelle voix",
+    "Rencontrer la Bellaphone endormie"
+   ]
+  },
+  {
+   "id": "so-2552",
+   "nom": "La Bellaphone endormie",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2551",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Braver les flammes de Guira",
+    "Quitter le souvenir de Guira",
+    "Libérer Elil de ses chaînes",
+    "Quitter le souvenir d'Elil",
+    "Révéler le secret de Ninma",
+    "Quitter le souvenir de Ninma",
+    "Illuminer les ombres d'Eresh",
+    "Quitter le souvenir d'Eresh",
+    "Fouiller la chambre d'Utu",
+    "Quitter le souvenir d'Utu",
+    "Assister à l'affrontement entre Tiama et ses soeurs",
+    "Faire le point avec Joris"
+   ]
+  },
+  {
+   "id": "so-2568",
+   "nom": "La fureur de la protectrice",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2552",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Discuter avec Tiama, puis avec Joris",
+    "Passer la porte des Écailles Pourpres",
+    "Jeter de la chair de charbosaure dans le chaudron, puis ouvrir l'accès à l'Arène",
+    "Vaincre la Colère de la Protectrice",
+    "Récupérer le cœur du golem pourpre",
+    "Détruire le premier barrage",
+    "Communiquer avec l'esprit de Guira",
+    "Retourner voir Tiama et Joris",
+    "Purifier Zuhul, le gardien de la Source, avec l'aide de Joris",
+    "Parler à Tiama"
+   ]
+  },
+  {
+   "id": "so-2569",
+   "nom": "Un vent de liberté",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2568",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Passer la porte du Mont Émeraude",
+    "Rassembler six pensées d'Elil pour découvrir la Cachette",
+    "Vaincre la Mélancolie de la Vagabonde",
+    "Récupérer le cœur du golem émeraude",
+    "Détruire le deuxième barrage",
+    "Communiquer avec l'esprit d'Elil",
+    "Poursuivre la purification de Zuhul avec l'aide de Joris",
+    "Parler à Tiama"
+   ]
+  },
+  {
+   "id": "so-2570",
+   "nom": "En quête de ses racines",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2569",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Passer la porte du Jardin Ocre",
+    "Trouver un moyen d'entrer dans les Archives",
+    "Vaincre le Fardeau de l'Historienne",
+    "Récupérer le cœur du golem ocre",
+    "Examiner la grande pierre noire",
+    "Détruire le troisième barrage",
+    "Communiquer avec l'esprit de Ninma",
+    "Confronter le champion avec Tiama",
+    "Poursuivre la purification de Zuhul avec l'aide de Joris",
+    "Parler à Tiama"
+   ]
+  },
+  {
+   "id": "so-2571",
+   "nom": "Les fleurs du mal",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2570",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Passer la porte de la Nécropole Ébène",
+    "Se rendre à l'entrée du Puits des Âmes",
+    "Lire la stèle indiquée par l'esprit",
+    "Rendre hommage à une illustre Bellaphone Pourpre",
+    "Rendre hommage à une illustre Bellaphone Émeraude",
+    "Rendre hommage à une illustre Bellaphone Ocre",
+    "Rendre hommage à une illustre Bellaphone Ébène",
+    "Rendre hommage à une illustre Bellaphone Ivoire",
+    "Rendre hommage à une illustre Bellaphone Turquoise",
+    "Briser la barrière bloquant le Puits des Âmes",
+    "Vaincre l'Amertume de la Psychopompe",
+    "Récupérer le cœur du golem ébène",
+    "Détruire le quatrième barrage",
+    "Communiquer avec l'esprit d'Eresh",
+    "Poursuivre la purification de Zuhul avec l'aide de Joris",
+    "Discuter avec Joris au sommet du temple bellaphone",
+    "Parler à Tiama"
+   ]
+  },
+  {
+   "id": "so-2572",
+   "nom": "La justice est aveugle",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2571",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Passer la porte de la Tour d'Ivoire",
+    "Se rendre à l'entrée de l'ordalie",
+    "Obtenir une mélodie du fantôme coquet",
+    "Obtenir une mélodie du fantôme désemparé",
+    "Obtenir une mélodie du fantôme méticuleux",
+    "Obtenir une mélodie du fantôme désœuvré",
+    "Obtenir une mélodie du fantôme narcissique",
+    "Obtenir une mélodie des fantômes joueurs",
+    "Jouer la mélodie complète pour ouvrir le passage",
+    "Vaincre le Déni de la Juge",
+    "Récupérer le cœur du golem ivoire",
+    "Détruire le dernier barrage",
+    "Communiquer avec l'esprit d'Utu",
+    "Affronter Zuhul",
+    "Retourner près des statues des sœurs",
+    "Communiquer avec les esprits des sœurs",
+    "Parler à Joris",
+    "Participer à la discussion avec les dragons"
+   ]
+  },
+  {
+   "id": "so-2573",
+   "nom": "La mémoire de l'eau",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2572",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler à Aguabrial",
+    "Récupérer le cœur du golem turquoise",
+    "Fusionner le cœur turquoise et l'énergie des sœurs pour ouvrir l'accès aux Profondeurs",
+    "Plonger dans les Profondeurs Turquoise",
+    "Explorer le premier palier du temple",
+    "Vaincre les créatures de Tiama",
+    "Explorer le deuxième palier du temple",
+    "Explorer le troisième palier du temple",
+    "Survivre aux assauts des thalasshydres",
+    "Se rendre dans les échos hiératiques",
+    "Vaincre Tiama",
+    "Être témoin des conséquences de la défaite de Tiama"
+   ]
+  },
+  {
+   "id": "so-2574",
+   "nom": "Le nouveau gardien",
+   "dofus": "source",
+   "niveauConseille": 10,
+   "prerequis": [
+    {
+     "type": "quete",
+     "queteId": "so-2573",
+     "verifie": true
+    }
+   ],
+   "contenu": [],
+   "deroule": [
+    "Parler à Aguabrial et aux autres dragons",
+    "Créer le Dofus de la Source",
+    "Récupérer le Dofus de la Source"
    ]
   }
  ],

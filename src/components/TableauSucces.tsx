@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { donjonDeLEtape } from "../data/donjons";
 import { CATEGORIES } from "../data/series";
 import { cleDonjon, donjonDuBoss, DONJONS_SUCCES, normaliser, TRANCHES, trancheDe, type Tranche } from "../data/succesDonjons";
@@ -73,7 +74,9 @@ export function TableauSucces({ perso, modifiable, succes, persos, membres, onBa
       if (fiche) void rafraichir();
     }, () => chargerQuetesFaites(pid, TOUS_IDS_LIEES).then(setLiees));
   }
-  const [recherche, setRecherche] = useState("");
+  // ?recherche=… : lien venu d'ailleurs (la carte Kaliptus de la page Quêtes ouvre le donjon du Skeunk).
+  const [params] = useSearchParams();
+  const [recherche, setRecherche] = useState(() => params.get("recherche") ?? "");
   const [mode, setMode] = useState<"moi" | "guilde">("moi");
   const [masquerFinis, setMasquerFinis] = useState(false);
   const [seulementDispos, setSeulementDispos] = useState(false);
