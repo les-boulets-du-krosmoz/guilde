@@ -5,6 +5,7 @@ import { CATEGORIES, ouEstLaQuete } from "../data/series";
 import { useSession } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import { cibleBoss, cibleStrat, CIBLE_OUTIL_MEMOIRE } from "../lib/visites";
+import { Squelette } from "../components/Chargements";
 
 type Total = { cible: string; vues: number; jours: number };
 type Ligne = { cle: string; libelle: string; vues: number; jours: number; details?: Ligne[] };
@@ -141,7 +142,7 @@ export function Statistiques() {
       </div>
 
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
-      {!erreur && !totaux && <p className="discret" role="status">Chargement…</p>}
+      {!erreur && !totaux && <Squelette lignes={5} />}
       {totaux && totaux.length === 0 && <p className="discret">Rien de compté sur cette période : les compteurs démarrent avec la version 1.7.0.</p>}
       {totaux && totaux.length > 0 && (
         <>

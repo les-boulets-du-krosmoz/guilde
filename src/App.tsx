@@ -7,6 +7,7 @@ import { FournisseurStatuts } from "./lib/statuts";
 import { reglerComptage, useComptageDesPages } from "./lib/visites";
 import { Chargement, Connexion, NonMembre } from "./pages/Acces";
 import { NotificationEnregistrement, NotificationFiche } from "./components/Enregistrement";
+import { ADRESSE_PREPA, ADRESSE_SITE, estVersionDeTest } from "./lib/environnement";
 
 // Chaque page est un morceau à part, téléchargé seulement quand on l'ouvre (puis gardé par le navigateur).
 // Celui de la page demandée part dès l'ouverture du site, en même temps que la connexion, au lieu d'attendre après elle.
@@ -62,6 +63,11 @@ export function App() {
   return (
     <FournisseurStatuts actif>
       <ComptageDesPages />
+      {estVersionDeTest && (
+        <p className="bandeau-test" role="note">
+          Version de test : ce que vous cochez ici est enregistré pour de vrai. <a href={ADRESSE_SITE}>Revenir au site</a>
+        </p>
+      )}
       <Nav />
       <NotificationFiche />
       <NotificationEnregistrement />
@@ -96,6 +102,9 @@ export function App() {
       <footer className="pied">
         {NOM_GUILDE} — {SLOGAN.charAt(0).toLowerCase() + SLOGAN.slice(1)}
         <span className="pied__version">Version {__VERSION_SITE__}</span>
+        {estVersionDeTest
+          ? <a className="pied__prepa" href={ADRESSE_SITE}>Revenir au site</a>
+          : <a className="pied__prepa" href={ADRESSE_PREPA}>Voir la prochaine version (en test)</a>}
       </footer>
     </FournisseurStatuts>
   );

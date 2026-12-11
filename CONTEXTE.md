@@ -89,6 +89,13 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   à dézoomer). Vérifier la largeur de page à 360 px après tout ajout d'étiquette.
 
 ## Déploiement
+- Branche de préparation permanente « prepa » (décembre 2026, remplace prepa-X.Y.Z) : son adresse Vercel ne change plus,
+  https://guilde-git-prepa-les-boulets-du-krosmoz.vercel.app (src/lib/environnement.ts). Lien en pied de page de la prod ;
+  sur une version de test (VERCEL_ENV = preview, lu à la construction : __ENV_VERCEL__), bandeau « Version de test » et lien
+  de retour. Créer la branche prepa AVANT de fusionner la 1.9.0 dans main (sinon le lien du pied de page de la prod mène
+  nulle part). Après chaque mise en prod : remettre prepa au niveau de main. À régler une fois côté Kevin : adresse de la prépa
+  dans Supabase > Authentication > Redirect URLs (connexion Discord), et protection des versions de test Vercel désactivée
+  pour que les membres sans compte Vercel puissent l'ouvrir. Base commune avec la prod : migrations compatibles avec les deux.
 - Version en préparation : 1.8.0 (changelog « À publier » à jour ; la 1.7.0 est déjà annoncée et étiquetée). Migrations 021 à 028 passées en production le 9 décembre (vérification toute à « oui »). Reste : relancer la 028 juste après la fusion dans main (elle ne fait que monter les fiches), puis la vérification.
 - Fonctions Supabase : metamob, brocante-interet (noms exacts, sans extension), annoncer-sortie, synchro-membres, verifier-guilde.
 - Sauvegarde : trois fichiers (public, comptes, droits). public.sql garde --no-privileges : un projet Supabase neuf
@@ -257,13 +264,22 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
     une autre série ; des prérequis « externes » de Vulbis et Sylvestre pointent désormais vers des quêtes du Cauchemar.
     Kaliptus : pas de quête (finir le donjon du Skeunk, 6 à 30 PP) → carte du catalogue vers /donjons?onglet=succes&recherche=Skeunk,
     « Obtenu » si le succès ach:69 (Vaincre Skeunk) est coché. Dofawa écarté (inutile). Cacao, Dolmanax : pas suivis.
+- Chargements (components/Chargements.tsx) : page entière → logo de la guilde qui reprend ses couleurs sous une vague, en
+  boucle, invisible les 300 premières ms ; un bloc (carte, liste, section) → Squelette, sa forme en gris qui scintille ;
+  une petite valeur (compteur, ligne d'état) → Tourniquet. Texte « Chargement… » gardé pour les lecteurs d'écran,
+  animations ralenties ou coupées si le système demande moins de mouvement. Le champ de recherche de la Brocante garde son
+  texte « Chargement du catalogue… » (c'est un texte d'exemple dans le champ).
+- Page Quêtes, titre « Quêtes de <perso> » et choix du perso à regarder (les siens, puis toute la guilde une fois l'annuaire
+  chargé) ; plus de lien « Retour à … » (ni dans l'onglet Succès des Donjons). Œufs seulement pour les Dofus.
 - Page Quêtes, navigation (décembre 2026) : catalogue des séries (components/CatalogueSeries.tsx) pour les catégories à
   plusieurs séries, groupes « En cours » (commencée, pas finie ; on en suit souvent plusieurs quand une étape bloque),
   puis Primordiaux / Autres Dofus (ou les groupes de la catégorie). En-tête de série sur une ligne : ← catalogue (?vue=catalogue),
   œuf, titre avec une liste déroulante du système en transparence (changer de série sans revenir). Dernière série ouverte
   gardée par catégorie dans localStorage (quetes:derniere-serie:<cat>), sauf l'alignement (toujours le camp du perso).
-  Avancée des cartes = quêtes du perso, déjà lues en arrière-plan après l'ouverture : indicateur de chargement en attendant,
-  aucune requête de plus. Pas de compteur stocké en base (deux sources de vérité, et la base ne connaît pas les séries).
+  Le catalogue s'affiche sans attendre le chargement de la page (la liste des séries est fixe) ; ouvert en catalogue, la
+  page lit d'emblée toutes les quêtes du perso et les intègre dès leur arrivée, sans attendre la guilde ni les succès
+  (300 ms de latence simulée : cartes à 0,74 s au lieu de 1,10 s, avancées à 1,06 s au lieu de 1,40 s). Chaque carte
+  affiche un indicateur de chargement en attendant. Aucune requête de plus. Pas de compteur stocké en base (deux sources de vérité, et la base ne connaît pas les séries).
   Pas d'avancée de la guilde sur les cartes (elle demanderait de tout charger à l'ouverture) : elle reste dans la vue série.
   Mobile : barre des catégories sur une ligne qui défile. La page Progression garde ses onglets de séries (à revoir).
   Depuis le 19 novembre : caractéristiques au grade 1 = combat à 4 personnages (grade 5 = 8 ; vérifié sur le Maître

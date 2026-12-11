@@ -2,6 +2,7 @@ import { Kamas } from "./Kamas";
 import { useEffect, useState } from "react";
 import { chargerAlmanax, dateParis, SITE_ALMANAX, type JourAlmanax } from "../lib/almanax";
 import { Rebours } from "./Rebours";
+import { Squelette } from "./Chargements";
 
 const jourLisible = (date: string) =>
   new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
@@ -26,7 +27,7 @@ export function CarteAlmanax() {
       {erreur ? (
         <p className="discret">L'Almanax ne répond pas pour l'instant. <a href={SITE_ALMANAX} target="_blank" rel="noreferrer">Voir sur notre site Almanax</a></p>
       ) : !jours ? (
-        <p className="discret">Chargement de l'Almanax…</p>
+        <Squelette lignes={3} texte="Chargement de l'Almanax…" />
       ) : (
         <>
           <div className="almanax__jour">

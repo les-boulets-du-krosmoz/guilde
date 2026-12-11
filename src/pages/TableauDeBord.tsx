@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { CarteAlmanax } from "../components/CarteAlmanax";
 import { chargerAides, chargerAnnonces, chargerAbsences, chargerAvis, chargerDispos, chargerGuilde, chargerMetiers, chargerSouhaits, chargerSucces, toutesLesQuetes, type DonneesAnnonces } from "../lib/donnees";
 import type { DonneesAccueil } from "./accueil/SectionsAccueil";
+import { Squelette } from "../components/Chargements";
 
 // Les parties qui ont besoin des quêtes et des succès (données lourdes) arrivent dans un second temps :
 // l'en-tête et l'Almanax s'affichent tout de suite, le reste dès que son morceau est téléchargé.
@@ -11,7 +12,7 @@ const BlocAnnoncesAccueil = lazy(() => sections().then((m) => ({ default: m.Bloc
 const GuildeAccueil = lazy(() => sections().then((m) => ({ default: m.GuildeAccueil })));
 
 function Attente({ titre }: { titre: string }) {
-  return <section className="carte carte--attente" aria-busy="true"><h2>{titre}</h2><p className="discret">Chargement…</p></section>;
+  return <section className="carte carte--attente" aria-busy="true"><h2>{titre}</h2><Squelette lignes={3} /></section>;
 }
 
 export function TableauDeBord() {

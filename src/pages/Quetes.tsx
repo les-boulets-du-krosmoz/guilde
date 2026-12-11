@@ -1,6 +1,6 @@
 import type React from "react";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { TexteEtats } from "../components/Etat";
 import { NomAvecPastille, Pastille } from "../components/Pastille";
 import { DOFUS, type Contenu, type Dofus, type Prerequis, type Quete } from "../data/dofus";
@@ -31,7 +31,9 @@ import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage, type QueteTerminee, type SuccesDonjon } from "../lib/types";
 import { Chargement } from "./Acces";
 import { NavigationFlottante } from "../components/NavigationFlottante";
+import { ChoixPersonnage } from "../components/ChoixPersonnage";
 import { CarteSerie, CatalogueSeries, ChoixSerie, Oeuf, type Progres } from "../components/CatalogueSeries";
+import { Squelette } from "../components/Chargements";
 
 type AuMemeStade = { perso: Personnage; dispo: boolean }[];
 
@@ -59,6 +61,7 @@ export function Quetes({ categorieImposee }: { categorieImposee?: string } = {})
 function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorieImposee?: string }) {
   const { membre: moi, mesPersos, rafraichir } = useSession();
   const [params, setParams] = useSearchParams();
+  const naviguer = useNavigate();
   const categorie = (categorieImposee ? CATEGORIES.find((c) => c.id === categorieImposee) : undefined)
     ?? CATEGORIES.find((c) => c.id === params.get("cat") && c.id !== "succes" && aDesQuetes(c)) ?? CATEGORIES[0];
   // Les succès de donjons ont déménagé dans la page Donjons : les anciens liens (?cat=succes) y mènent.
@@ -178,16 +181,22 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   }, []);
   const prefixeAffiche = useRef(prefixe);
   prefixeAffiche.current = prefixe;
+  const catalogueAffiche = useRef(vueCatalogue);
+  catalogueAffiche.current = vueCatalogue;
   const generation = useRef(0);
   const chargerBase = useCallback(async () => {
     const ici = ++generation.current;
-    const cle = prefixeAffiche.current ?? "";
+    // Catalogue : il montre l'avancée de toutes les séries, on lit donc toutes les quêtes du perso d'emblée.
+    const cle = catalogueAffiche.current ? "" : prefixeAffiche.current ?? "";
     setFaites(new Set()); setLiees(new Set()); setLignesPerso([]); setLus(new Set()); touchees.current = new Set();
     try {
+      // Les quêtes du perso dès qu'elles arrivent : l'avancée des cartes n'attend pas la guilde ni les succès.
+      const quetesPerso = toutesLesQuetes(cle || undefined, persoId);
+      quetesPerso.then((l) => { if (ici === generation.current) integrer(cle || "*", l); }).catch(() => {});
       // Tout part en même temps. Les métiers, qui demandent le membre du perso, suivent sans retarder l'affichage.
-      const [{ data, error }, lignes, guilde, tousSouhaits, tousSucces] = await Promise.all([
+      const [{ data, error }, , guilde, tousSouhaits, tousSucces] = await Promise.all([
         supabase.from("personnages").select("*").eq("id", persoId).single(),
-        toutesLesQuetes(cle || undefined, persoId),
+        quetesPerso,
         chargerGuilde(),
         chargerSouhaits(),
         chargerSucces(),
@@ -200,11 +209,10 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       setAnnuaire({ persos: new Map(guilde.personnages.map((x) => [x.id, x])), membres: guilde.membres as Map<string, Membre> });
       setSouhaits(tousSouhaits.get(p.id) ?? new Set());
       setPerso(p);
-      integrer(cle || "*", lignes);
       setBase({ guilde, souhaits: tousSouhaits });
       // Les autres séries seulement une fois la page affichée : la lecture ne partage pas la connexion avec celle
-      // qui sert à l'affichage (sur téléphone, elle la ralentirait).
-      toutesLesQuetes(undefined, persoId).then((l) => { if (ici === generation.current) integrer("*", l); }).catch(() => {});
+      // qui sert à l'affichage (sur téléphone, elle la ralentirait). Déjà lues si on a ouvert le catalogue.
+      if (cle) toutesLesQuetes(undefined, persoId).then((l) => { if (ici === generation.current) integrer("*", l); }).catch(() => {});
     } catch (e) {
       setErreur((e as Error).message);
     }
@@ -331,6 +339,65 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (ancienLienSucces) return <Navigate to="/donjons?onglet=succes" replace />;
   if (erreur) return <main className="page"><p className="erreur" role="alert">{erreur}</p></main>;
 
+  // Avancée du perso dans une série (catalogue, liste déroulante du titre) : null tant que ses quêtes ne sont pas lues.
+  // Le perso lui-même peut manquer encore (catalogue affiché tout de suite) : seul l'alignement en a besoin (son camp).
+  const persoConnu = perso ?? mesPersos.find((p) => p.id === persoId) ?? null;
+  // Titre de la page : « Quêtes de <perso> », puis le choix du perso à regarder (les siens d'abord, puis la guilde ;
+  // la liste complète arrive avec l'annuaire). On garde la catégorie et la série ouvertes en changeant de perso.
+  const titrePage = (
+    <div className="titre-page">
+      <h1>{persoConnu ? `Quêtes de ${persoConnu.nom}` : "Quêtes"}</h1>
+      {persoConnu && (
+        <ChoixPersonnage persos={annuaire ? [...annuaire.persos.values()] : mesPersos} membres={annuaire?.membres ?? new Map()}
+          valeur={persoConnu} moiId={moi?.id}
+          onChoix={(p) => naviguer(`/quetes/${p.id}${params.toString() ? `?${params}` : ""}`)} />
+      )}
+    </div>
+  );
+  const progresDe = (d: Dofus): Progres => {
+    const camp = campDeLaSerie(d.id);
+    if (!lus.has("*") && !lus.has((camp ? PREFIXE_ALIGNEMENT : prefixeDofus(d.quetes.map((q) => q.id))) ?? "")) return null;
+    if (camp && !perso) return null;
+    const campDuPerso = perso ? campDe(perso) : undefined;
+    if (camp && campDuPerso && camp !== campDuPerso) return "autre-camp";
+    const [fait, total] = avancement(camp ? serieDuCamp(d, ordreVu) : d, faites);
+    return { fait, total };
+  };
+  const choisirSerie = (d: Dofus) => { setDofus(d); setAideMasse(false); window.scrollTo({ top: 0 }); };
+
+  // Catalogue : affiché tout de suite (la liste des séries ne dépend de rien), chaque carte attend ses quêtes.
+  if (vueCatalogue) {
+    const avancees = disponibles.map(progresDe);
+    const finies = avancees.filter((p) => p && p !== "autre-camp" && p.total > 0 && p.fait === p.total).length;
+    // Kaliptus : pas de quête, il suffit de finir le donjon du Skeunk (succès « Vaincre » coché = obtenu).
+    const kaliptusObtenu = succes.some((x) => x.personnage_id === persoId && x.succes_id === "ach:69" && x.statut === "fait");
+    return (
+      <main className="page">
+        {titrePage}
+        {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
+        <div className="entete">
+          <div>
+            <h2 className="titre-section">{categorie.estDofus ? "Dofus" : categorie.nom}</h2>
+            <p className="discret">
+              {disponibles.length} {categorie.estDofus ? "Dofus" : "séries"}
+              {avancees.every((p) => p !== null) && ` · ${finies} ${categorie.estDofus ? `obtenu${finies > 1 ? "s" : ""}` : `terminée${finies > 1 ? "s" : ""}`}`}
+            </p>
+          </div>
+        </div>
+        <CatalogueSeries
+          series={disponibles}
+          progres={progresDe}
+          estDofus={categorie.estDofus}
+          onChoix={choisirSerie}
+          fin={categorie.estDofus && (
+            <CarteSerie serie={{ nom: "Kaliptus", couleur: "#94bc7c", accent: "#f6f6ac" }} estDofus lien="/donjons?onglet=succes&recherche=Skeunk"
+              detail="Finir le donjon du Skeunk · 6 à 30 PP" progres={kaliptusObtenu ? { fait: 1, total: 1 } : undefined} />
+          )}
+        />
+      </main>
+    );
+  }
+
   if (!perso) return <Chargement />;
 
   const modifiable = perso.membre_id === moi?.id;
@@ -340,16 +407,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const autreCamp = !!campSerie && !!campPerso && campSerie !== campPerso;
   const etape = etapeActuelle(dofus, faites);
   const [terminees, total] = avancement(dofus, faites);
-  // Avancée du perso dans une autre série (catalogue, liste déroulante du titre) : ses quêtes de toutes les séries
-  // arrivent en arrière-plan juste après l'ouverture ; d'ici là, un indicateur de chargement.
-  const progresDe = (d: Dofus): Progres => {
-    const camp = campDeLaSerie(d.id);
-    if (!lus.has("*") && !lus.has((camp ? PREFIXE_ALIGNEMENT : prefixeDofus(d.quetes.map((q) => q.id))) ?? "")) return null;
-    if (camp && campPerso && camp !== campPerso) return "autre-camp";
-    const [fait, total] = avancement(camp ? serieDuCamp(d, ordreVu) : d, faites);
-    return { fait, total };
-  };
-  const choisirSerie = (d: Dofus) => { setDofus(d); setAideMasse(false); window.scrollTo({ top: 0 }); };
 
   async function validerAide() {
     if (!saisieAide || !perso) return;
@@ -473,7 +530,6 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <main className="page">
         <div className="entete">
           <div>
-            <Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link>
             {/* La page Donjons porte déjà le titre « Donjons » : on ne le répète pas. */}
             {!modifiable && <h2>Succès de {perso.nom}</h2>}
             <p className="discret">Une ligne par boss, une case par succès, d'après les données du jeu.</p>
@@ -502,11 +558,11 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (vueJournalieres) {
     return (
       <main className="page">
-        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+        {titrePage}
         <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <div className="entete">
           <div>
-            <h1>Quêtes journalières</h1>
+            <h2 className="titre-section">Quêtes journalières</h2>
           </div>
         </div>
         <QuetesRepetables niveau={perso.niveau} nomPerso={perso.nom} />
@@ -516,11 +572,11 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   if (vueTactiques) {
     return (
       <main className="page">
-        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+        {titrePage}
         <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />
         <div className="entete">
           <div>
-            <h1>Combats tactiques</h1>
+            <h2 className="titre-section">Combats tactiques</h2>
             <p className="discret">Les strats des combats tactiques des quêtes, par Dofus.</p>
           </div>
         </div>
@@ -536,43 +592,10 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
     setTimeout(() => document.getElementById(`etape-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   };
 
-  const dePerso = modifiable || !perso.nom ? "" : ` de ${perso.nom}`;
-  if (vueCatalogue) {
-    const avancees = disponibles.map(progresDe);
-    const finies = avancees.filter((p) => p && p !== "autre-camp" && p.total > 0 && p.fait === p.total).length;
-    // Kaliptus : pas de quête, il suffit de finir le donjon du Skeunk (succès « Vaincre » coché = obtenu).
-    const kaliptusObtenu = succes.some((x) => x.personnage_id === perso.id && x.succes_id === "ach:69" && x.statut === "fait");
-    return (
-      <main className="page">
-        <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
-        {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
-        <div className="entete">
-          <div>
-            <h1>{categorie.estDofus ? "Dofus" : categorie.nom}{dePerso}</h1>
-            <p className="discret">
-              {disponibles.length} {categorie.estDofus ? "Dofus" : "séries"}
-              {avancees.every((p) => p !== null) && ` · ${finies} ${categorie.estDofus ? `obtenu${finies > 1 ? "s" : ""}` : `terminée${finies > 1 ? "s" : ""}`}`}
-            </p>
-          </div>
-        </div>
-        <CatalogueSeries
-          series={disponibles}
-          progres={progresDe}
-          estDofus={categorie.estDofus}
-          onChoix={choisirSerie}
-          fin={categorie.estDofus && (
-            <CarteSerie serie={{ nom: "Kaliptus", couleur: "#94bc7c", accent: "#f6f6ac" }} estDofus lien="/donjons?onglet=succes&recherche=Skeunk"
-              detail="Finir le donjon du Skeunk · 6 à 30 PP" progres={kaliptusObtenu ? { fait: 1, total: 1 } : undefined} />
-          )}
-        />
-      </main>
-    );
-  }
-
   return (
     <main className="page">
       <span id="haut-des-quetes" />
-      <p className="retour-perso"><Link to={`/perso/${perso.id}`}>Retour à {nomEtClasse(perso)}</Link></p>
+      {titrePage}
       {!categorieImposee && <BarreCategories actif={categorie} onChoix={setCategorie} exclure={["succes"]} extras={extras} />}
       <div className="entete">
         <div>
@@ -582,8 +605,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 aria-label={categorie.estDofus ? "Tous les Dofus" : `Toutes les séries : ${categorie.nom}`} title={categorie.estDofus ? "Tous les Dofus" : "Toutes les séries"}>←</button>
             )}
             <span className="serie-entete__titre">
-              <Oeuf serie={dofusBrut} taille={22} />
-              <h1>{titreSerie(categorie, dofus)}{dePerso}</h1>
+              {categorie.estDofus && <Oeuf serie={dofusBrut} taille={22} />}
+              <h2 className="titre-section">{titreSerie(categorie, dofus)}</h2>
               {disponibles.length > 1 && (
                 <ChoixSerie series={disponibles} actif={dofusBrut} progres={progresDe} estDofus={categorie.estDofus} onChoix={choisirSerie}
                   libelle={categorie.estDofus ? "Changer de Dofus" : "Changer de série"} />
@@ -697,7 +720,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <NavigationFlottante
         etape={etapeCible && { libelle: etape < dofus.quetes.length ? "Étape en cours" : "Dernière étape", aller: () => allerA(etapeCible.id) }}
       />
-      {!serieChargee ? <Chargement /> : (
+      {!serieChargee ? <Squelette lignes={5} hauteur={58} texte="Chargement des quêtes…" /> : (
       <ol className="liste-quetes" id="liste-des-quetes">
         {dofus.quetes.map((q, i) => {
           // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est).
@@ -1077,11 +1100,6 @@ export function OngletsSeries({ series, actif, onChoix, libelle }: { series: Dof
 }
 
 /** Étiquette d'un contenu de quête. Avec `quete`, un combat tactique qui a une fiche devient un bouton « Strat ». */
-/** « Nom (Classe 200) », sans « undefined » si la fiche est incomplète. */
-const nomEtClasse = (p: Personnage) => {
-  const detail = [p.classe, p.niveau].filter((x) => x !== undefined && x !== null && x !== "").join(" ");
-  return `${p.nom || "la fiche"}${detail ? ` (${detail})` : ""}`;
-};
 
 /** Genre d'un combat : sur la carte (court) et dans le détail. */
 function genreCombat(c: Extract<Contenu, { type: "combat" }>, tactique = false): { court: string; detail: string; classe: string; precision?: string } {

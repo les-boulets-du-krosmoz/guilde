@@ -8,6 +8,7 @@ import { TexteGuide } from "../components/TeteDeMort";
 import { IconeInvulnerable, MemoCombat, aUnMemo } from "../components/MemoCombat";
 import { cibleBoss, compterVisite } from "../lib/visites";
 import { Quetes } from "./Quetes";
+import { Tourniquet } from "../components/Chargements";
 
 const ONGLETS = [
   { id: "succes", libelle: "Succès" },
@@ -164,7 +165,7 @@ export function FicheBoss({ guide }: { guide: GuideBoss }) {
       {guide.outil === "viseur-harebourg" && (
         <details className="fiche-boss__section fiche-boss__repli">
           <summary><h3>Viseur : où cliquer pour toucher</h3></summary>
-          <Suspense fallback={<p className="discret">Chargement du viseur…</p>}><ViseurHarebourg /></Suspense>
+          <Suspense fallback={<p className="discret"><Tourniquet visible texte="Chargement du viseur" /></p>}><ViseurHarebourg /></Suspense>
         </details>
       )}
       {section("Rendre vulnérable (délock)", guide.delock)}

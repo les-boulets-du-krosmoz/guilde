@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Dofus } from "../data/dofus";
+import { Tourniquet } from "./Chargements";
 
 /**
  * Avancée d'une série pour le perso affiché : null tant que ses quêtes ne sont pas lues (indicateur de chargement),
@@ -18,7 +19,7 @@ export function Oeuf({ serie, taille = 18 }: { serie: Pick<Dofus, "couleur" | "a
 }
 
 function Avancee({ progres, estDofus }: { progres: Progres; estDofus: boolean }) {
-  if (progres === null) return <span className="carte-serie__avancee"><span className="mini-chargement" role="status" aria-label="Chargement" /></span>;
+  if (progres === null) return <span className="carte-serie__avancee"><Tourniquet /></span>;
   if (progres === "autre-camp") return <span className="carte-serie__avancee">Autre camp</span>;
   const { fait, total } = progres;
   if (total > 0 && fait === total) return <span className="carte-serie__avancee vert">{estDofus ? "Obtenu" : "Terminée"} ✓</span>;
@@ -36,7 +37,8 @@ export function CarteSerie({ serie, progres, estDofus, onClick, lien, detail }: 
 }) {
   const contenu = (
     <>
-      <Oeuf serie={serie} />
+      {/* L'œuf seulement pour les Dofus : une série de Frigost ou un camp n'en est pas un. */}
+      {estDofus && <Oeuf serie={serie} />}
       <span className="carte-serie__texte">
         <span className="carte-serie__nom">{serie.nom}</span>
         {detail && <span className="carte-serie__detail">{detail}</span>}

@@ -19,5 +19,6 @@ export default defineConfig({
       },
     },
   },
-  define: { __VERSION_SITE__: JSON.stringify(version) },
+  // VERCEL_ENV (fourni par Vercel pendant la construction) : « production », « preview » (versions de test) ; « local » ailleurs.
+  define: { __VERSION_SITE__: JSON.stringify(version), __ENV_VERCEL__: JSON.stringify(process.env.VERCEL_ENV ?? "local") },
 });

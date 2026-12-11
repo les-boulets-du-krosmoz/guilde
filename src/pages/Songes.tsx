@@ -5,6 +5,7 @@ import { chargerGuilde, chargerSonges, declarerSonge, supprimerSonge, type Donne
 import { useSession } from "../lib/session";
 import type { Personnage } from "../lib/types";
 import { RANGS, TOP_DOMI, type Rang } from "../data/songes";
+import { Squelette } from "../components/Chargements";
 
 /** Les intensités d'un songe : butin et expérience de base, départ, combat final. */
 const INTENSITES = [
@@ -366,7 +367,7 @@ export function Classement({ songes, guilde, membreId, onChange }: { songes: Son
     for (const p of guilde?.personnages ?? []) if (!m.has(p.membre_id) || p.est_principal) m.set(p.membre_id, p);
     return m;
   }, [guilde]);
-  if (!songes) return <section className="carte songes__section"><p className="discret">Chargement…</p></section>;
+  if (!songes) return <section className="carte songes__section"><Squelette lignes={4} /></section>;
 
   const bribesParVague = BRIBES[TAUX_BASE.findIndex((t) => t.nom === intensite)] ?? 0;
   const entier = (t: string) => Math.max(0, Math.round(Number(t.replace(/\s/g, "")) || 0));

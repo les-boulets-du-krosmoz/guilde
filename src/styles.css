@@ -44,7 +44,7 @@ h2 { font-size: 24px; font-weight: 600; }
 .vert { color: var(--vert-clair); }
 .erreur { color: var(--orange); font-weight: 600; }
 .vide { color: var(--texte-2); padding: 12px 0; }
-.chargement { padding: 56px; color: var(--discret); }
+.chargement { display: flex; justify-content: center; padding: 56px 16px; min-height: 88px; }
 
 /* ---------- Contrôles ---------- */
 input, select {
@@ -1736,14 +1736,16 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 .cra__utile--premier { stroke-width: 3.4; stroke-dasharray: none; }
 
 /* ---------- Page Quêtes : catalogue des séries et en-tête compact ---------- */
-.retour-perso { margin: 0 0 -12px; }
+.titre-page { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: -10px; }
+.titre-section { font-size: 30px; }
+@media (max-width: 640px) { .titre-section { font-size: 26px; } }
 .serie-entete { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .serie-entete__retour { flex: none; min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--trait-fort); background: transparent; color: var(--texte-2); font: inherit; font-size: 20px; cursor: pointer; }
 .serie-entete__retour:hover { border-color: var(--or); color: var(--texte); }
 .serie-entete__titre { position: relative; display: inline-flex; align-items: center; gap: 10px; min-width: 0; border-radius: 8px; }
-.serie-entete__titre h1 { margin: 0; overflow-wrap: anywhere; }
+.serie-entete__titre h2 { margin: 0; overflow-wrap: anywhere; }
 .serie-entete__titre:focus-within { outline: 2px solid var(--or); outline-offset: 4px; }
-.serie-entete__titre:hover h1 { color: var(--or-clair); }
+.serie-entete__titre:hover h2 { color: var(--or-clair); }
 .choix-serie__fleche { color: var(--or); font-size: 18px; }
 /* La liste déroulante du système, transparente, couvre tout le titre : un appui dessus l'ouvre. */
 .choix-serie select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
@@ -1760,9 +1762,6 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 .carte-serie__detail { font-size: 12px; color: var(--discret); }
 .carte-serie__barre { display: block; height: 4px; border-radius: 2px; background: var(--trait); overflow: hidden; }
 .carte-serie__barre > span { display: block; height: 100%; background: var(--vert); }
-.mini-chargement { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--trait-fort); border-top-color: var(--or); animation: tourner 0.8s linear infinite; vertical-align: middle; }
-@keyframes tourner { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .mini-chargement { animation-duration: 2.4s; } }
 @media (max-width: 640px) {
   /* Les catégories sur une ligne qui défile, de bord à bord, au lieu de deux ou trois lignes de boutons. */
   .onglets--categories { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 2px; }
@@ -1771,3 +1770,37 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
   .catalogue__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .carte-serie { padding: 8px 10px; gap: 8px; }
 }
+
+/* Version de test (prépa) : bandeau en haut de toutes les pages, et lien entre les deux sites en pied de page. */
+.bandeau-test { margin: 0; padding: 8px 16px; text-align: center; font-size: 14px; background: var(--orange-fond); color: var(--orange); border-bottom: 1px solid var(--trait-fort); }
+.bandeau-test a { color: var(--or-clair); margin-left: 6px; }
+.pied__prepa { display: inline-block; margin-top: 6px; font-style: normal; font-size: 12px; color: var(--discret); }
+
+/* ---------- Chargements (components/Chargements.tsx) ---------- */
+/* Page entière : le logo en gris reprend ses couleurs sous une vague, en boucle (on ne connaît pas la durée).
+   Invisible les 300 premières millisecondes : un chargement rapide ne fait rien clignoter. */
+.chargement-logo { position: relative; display: block; width: 88px; height: 88px; opacity: 0; animation: apparaitre 0.25s ease-out 0.3s forwards; }
+.chargement-logo img { position: absolute; left: 0; bottom: 0; width: 88px; height: 88px; }
+.chargement-logo__fond { filter: grayscale(1) brightness(0.35); }
+.chargement-logo__eau { position: absolute; left: 0; right: 0; bottom: 0; height: 8%; overflow: hidden;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 V12 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 44px 9px, linear-gradient(#000, #000) no-repeat 0 8px / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 V12 H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 44px 9px, linear-gradient(#000, #000) no-repeat 0 8px / 100% 100%;
+  animation: remplir 2.6s ease-in-out infinite, houle 1.1s linear infinite; }
+@keyframes apparaitre { to { opacity: 1; } }
+@keyframes remplir { 0% { height: 8%; } 70% { height: 100%; } 85% { height: 100%; } 100% { height: 8%; } }
+@keyframes houle { to { -webkit-mask-position: 44px 0, 0 8px; mask-position: 44px 0, 0 8px; } }
+/* Un bloc : des lignes grises qui scintillent, à la place du contenu. */
+.squelette { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+.squelette__ligne { display: block; height: 14px; border-radius: 8px; background: linear-gradient(90deg, var(--trait) 0%, var(--trait-fort) 50%, var(--trait) 100%) 0 0 / 200% 100%; animation: scintiller 1.4s ease-in-out infinite; }
+@keyframes scintiller { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+/* Une petite valeur : un anneau qui tourne. */
+.tourniquet { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.tourniquet__anneau { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--trait-fort); border-top-color: var(--or); animation: tourner 0.8s linear infinite; }
+@keyframes tourner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .chargement-logo__eau { animation: remplir 6s ease-in-out infinite; }
+  .squelette__ligne { animation: none; }
+  .tourniquet__anneau { animation-duration: 2.4s; }
+}
+/* Onglet Succès des Donjons : plus de lien « Retour à » au-dessus, on resserre l'espace sous les onglets. */
+.donjons__tete + main.page { padding-top: 16px; }

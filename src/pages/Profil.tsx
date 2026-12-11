@@ -16,6 +16,7 @@ import { useSession } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import { estDispo, type AideEtape, type Membre, type MetierMembre, type Personnage } from "../lib/types";
 import { Chargement } from "./Acces";
+import { Tourniquet } from "../components/Chargements";
 
 type Donnees = {
   perso: Personnage;
@@ -362,7 +363,7 @@ function JaugeMetamob({ perso, proprietaire, estAMoi, onMaj }: { perso: Personna
   } else if (erreur) {
     etat = <>{erreur}{aide}</>;
   } else if (!resume) {
-    etat = "Chargement de Metamob…";
+    etat = <Tourniquet visible texte="Chargement de Metamob" />;
   } else if (resume.introuvable || !resume.pseudo) {
     etat = <>{resume.pseudo ? `Pas de profil Metamob « ${resume.pseudo} ».` : "Pas de profil Metamob."}{aide}</>;
   } else {

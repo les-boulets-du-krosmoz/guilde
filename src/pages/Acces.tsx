@@ -32,6 +32,5 @@ export function NonMembre() {
   );
 }
 
-export function Chargement() {
-  return <p className="chargement" role="status">Chargement…</p>;
-}
+/** Toute la page attend : le logo de la guilde sous une vague (components/Chargements.tsx). */
+export { ChargementLogo as Chargement } from "../components/Chargements";
