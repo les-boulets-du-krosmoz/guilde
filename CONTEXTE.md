@@ -240,6 +240,15 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
 - Fiche du jeu d'un boss (caractéristiques + portrait) : python3 scripts/generer-boss.py <version> slug=idMonstre
   (3.7.14.18 par défaut ; données 3.6 et 3.7 lues toutes les deux, cache par version dans /tmp/d3/<version>).
   Les 26 fiches existantes sont identiques en 3.7.
+  Données du jeu 3.8.4.8 (décembre 2026) : quêtes, quêtes liées, succès des donjons, quêtes répétables, recettes,
+  Brocante et avis régénérés ; caractéristiques des boss identiques à la 3.7. Points notables :
+  - les donjons de la Source existent aussi en « (Aventure) » niveau 30, avec les mêmes succès : le tableau des succès
+    garde la version normale (à égalité de succès, le donjon de plus haut niveau l'emporte) ; les quêtes de l'histoire
+    restent liées à la version Aventure (onglet Quêtes liées, icône et boss du donjon normal) ;
+  - Caverne de Nowel / Maison du Papa Nowel : le jeu a corrigé l'attribution (Papa Nowel à la Caverne, Père Fwetar à la
+    Maison, les succès portent enfin le nom de leur donjon). Les cases sont rangées par identifiant de succès : rien à migrer ;
+  - les 116 recettes d'alchimiste « Essence de <boss> » ont disparu du jeu ; aucun équipement retiré du catalogue ;
+  - items.json 3.8 : « effectId » renommé « actionId » dans les effets (generer-objets.py lit les deux).
   Depuis le 19 novembre : caractéristiques au grade 1 = combat à 4 personnages (grade 5 = 8 ; vérifié sur le Maître
   Corbac, 4 500 PV « butin 4 » / 6 600 « butin 8 »). Seuls les PV changent, sauf les résistances de XLII. Les Cavaliers
   de l'Éliocalypse ont 10 grades (deux barèmes de 5) : avant, la fiche montrait le grade 10, qui n'est pas celui à 8.

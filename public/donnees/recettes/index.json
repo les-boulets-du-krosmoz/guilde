@@ -1,17 +1,17 @@
 {
- "version": "3.6.12.16",
+ "version": "3.8.4.8",
  "metiers": {
   "Alchimiste": {
    "fichier": "alchimiste.json",
-   "recettes": 264
+   "recettes": 149
   },
   "Bijoutier": {
    "fichier": "bijoutier.json",
-   "recettes": 735
+   "recettes": 739
   },
   "Bricoleur": {
    "fichier": "bricoleur.json",
-   "recettes": 179
+   "recettes": 188
   },
   "Bûcheron": {
    "fichier": "bucheron.json",
@@ -23,19 +23,19 @@
   },
   "Cordonnier": {
    "fichier": "cordonnier.json",
-   "recettes": 720
+   "recettes": 723
   },
   "Façonneur": {
    "fichier": "faconneur.json",
-   "recettes": 439
+   "recettes": 446
   },
   "Forgeron": {
    "fichier": "forgeron.json",
-   "recettes": 484
+   "recettes": 490
   },
   "Mineur": {
    "fichier": "mineur.json",
-   "recettes": 42
+   "recettes": 46
   },
   "Paysan": {
    "fichier": "paysan.json",
@@ -51,7 +51,7 @@
   },
   "Tailleur": {
    "fichier": "tailleur.json",
-   "recettes": 714
+   "recettes": 717
   },
   "Éleveur": {
    "fichier": "eleveur.json",

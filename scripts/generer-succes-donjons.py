@@ -35,8 +35,10 @@ donjons_jeu = [d for d in refs("dungeons.json") if any(a in ach for a in d["achi
 # Un même succès peut être listé par plusieurs donjons : la Tempête de l'Eliocalypse reprend ceux des quatre Cavaliers,
 # déjà dans leur propre donjon. Chaque succès ne reste que dans le donjon qui en liste le moins (celui de son boss),
 # sinon il apparaissait en double dans le tableau et comptait deux fois dans le total.
+# À égalité, le donjon de plus haut niveau l'emporte : depuis la 3.8, les donjons de la Source existent aussi en version
+# « (Aventure) » niveau 30 avec les mêmes succès, et c'est la version normale qu'on fait en groupe.
 proprietaire = {}
-for d in sorted(donjons_jeu, key=lambda d: len(d["achievements"]["Array"])):
+for d in sorted(donjons_jeu, key=lambda d: (len(d["achievements"]["Array"]), -d.get("optimalPlayerLevel", 0))):
     for a in d["achievements"]["Array"]:
         proprietaire.setdefault(a, d["id"])
 

@@ -6,3 +6,4 @@ Un déploiement sans nouvelle ligne n'annonce rien.
 
 ## À publier
 
+- Données du jeu à jour de la version 3.8 : les 7 nouveaux donjons de la Source et leurs succès, les nouvelles quêtes, les recettes des métiers et les équipements de la Brocante. Caverne de Nowel et Maison du Papa Nowel : chaque boss et ses succès sont maintenant dans le bon donjon, vos cases cochées suivent.

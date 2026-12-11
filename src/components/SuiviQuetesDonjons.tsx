@@ -21,6 +21,13 @@ const HORS_SERIE = "Autres quêtes";
 const categorieDe = (id: string) => ouEstLaQuete(id)?.categorie.nom ?? HORS_SERIE;
 /** Ce qui identifie un donjon, comme dans l'onglet Succès : icône, niveau et boss (la fiche de boss à défaut). */
 function identite(nom: string, quetes: QueteLieeDonjon[]): { icone: string; niveau: number; boss: string } {
+  // Version « (Aventure) » d'un donjon de la Source (quêtes de l'histoire, niveau 10) : icône et boss du donjon normal,
+  // niveau de ses quêtes. Ses succès sont ceux du donjon normal, rangés sous celui-ci dans l'onglet Succès.
+  const normal = nom.replace(/ \(Aventure\)$/, "");
+  if (normal !== nom) {
+    const twin = DONJONS_SUCCES.find((d) => d.nom === normal);
+    if (twin) return { icone: twin.icone ? `/icones/donjons/${twin.icone}` : "", niveau: Math.min(...quetes.map((q) => q.niveau)), boss: twin.boss };
+  }
   const lignes = DONJONS_SUCCES.filter((d) => d.nom === nom);
   if (lignes.length) {
     return { icone: lignes[0].icone ? `/icones/donjons/${lignes[0].icone}` : "", niveau: Math.min(...lignes.map((d) => d.niveau)), boss: lignes.map((d) => d.boss).join(", ") };

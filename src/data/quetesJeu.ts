@@ -1,4 +1,4 @@
-// Généré par scripts/generer-quetes-dofus.py à partir des données du jeu (Dofus 3.6.12.16, dofusdude/dofus3-main).
+// Généré par scripts/generer-quetes-dofus.py à partir des données du jeu (Dofus 3.8.4.8, dofusdude/dofus3-main).
 // Ne pas modifier à la main : relancer le script après une mise à jour du jeu.
 import type { Quete } from "./dofus";
 
@@ -1744,7 +1744,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     },
     {
      "type": "texte",
-     "description": "Une quête différente selon la classe. Crâ : « C'est pour ta pomme » ; Ecaflip : « Au petit malheur la chance » ; Eliotrope : « Un rayon de soleil » ; Eniripsa : « Piques de solution » ; Enutrof : « La fête de la chocopépite » ; Forgelance : « La routine anodine du chevalier citadin » ; Féca : « Tournée d'inspection » ; Huppermage : « Les paroles s'envolent, les aigris restent » ; Iop : « Iop et hop » ; Osamodas : « Série animalière » ; Ouginak : « Une vie de milichien » ; Ouginak : « Ça sent le gaz » ; Pandawa : « Trempette dans un verre d'eau » ; Roublard : « Braquage à la Roublard » ; Sacrieur : « Souffre-douleur » ; Sadida : « C'est pourtant naturel » ; Sram : « Crime et châtiment » ; Steamer : « L'étrange créature de l'étang bleu » ; Xélor : « Tarot, t'es très fort » ; Zobal : « Zobal Hibaba et les 40 Roublards »",
+     "description": "Une quête différente selon la classe. Bellaphone : « Patt patrouille » ; Crâ : « C'est pour ta pomme » ; Ecaflip : « Au petit malheur la chance » ; Eliotrope : « Un rayon de soleil » ; Eniripsa : « Piques de solution » ; Enutrof : « La fête de la chocopépite » ; Forgelance : « La routine anodine du chevalier citadin » ; Féca : « Tournée d'inspection » ; Huppermage : « Les paroles s'envolent, les aigris restent » ; Iop : « Iop et hop » ; Osamodas : « Série animalière » ; Ouginak : « Une vie de milichien » ; Ouginak : « Ça sent le gaz » ; Pandawa : « Trempette dans un verre d'eau » ; Roublard : « Braquage à la Roublard » ; Sacrieur : « Souffre-douleur » ; Sadida : « C'est pourtant naturel » ; Sram : « Crime et châtiment » ; Steamer : « L'étrange créature de l'étang bleu » ; Xélor : « Tarot, t'es très fort » ; Zobal : « Zobal Hibaba et les 40 Roublards »",
      "verifie": true
     }
    ],
@@ -6913,8 +6913,8 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    ],
    "deroule": [
     "Interroger le personnel de la taverne",
-    "Chercher Grimpill aux alentours de la Tour de Bonta",
-    "Récupérer la clef par n'importe quel moyen",
+    "Chercher Grimpill à l'est de la Tour des Ordres",
+    "Récupérer la clef du repaire par n'importe quel moyen",
     "Fouiller le repaire de bandits à la recherche de documents"
    ],
    "aide": [
@@ -7214,7 +7214,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     },
     {
      "id": "alb-282-r3",
-     "texte": "1 × Philtre de Dragofesse",
+     "texte": "1 × Philtre d'Amour",
      "note": "à rapporter à Nara, craftable par un Éleveur niveau 75",
      "verifie": true
     }
@@ -11556,7 +11556,7 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "ressources": [
     {
      "id": "alk-277-r1",
-     "texte": "1 × Philtre de Dragofesse",
+     "texte": "1 × Philtre d'Amour",
      "note": "à rapporter à Nara, craftable par un Éleveur niveau 75",
      "verifie": true
     },
@@ -14592,18 +14592,12 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "ressources": [
     {
      "id": "frq-634-r1",
-     "texte": "1 × Kaniglou Apprivoisé",
-     "note": "à rapporter à Éric Azaraille",
-     "verifie": true
-    },
-    {
-     "id": "frq-634-r2",
      "texte": "2 × Perce-Neige",
      "note": "à rapporter à Éric Azaraille",
      "verifie": true
     },
     {
-     "id": "frq-634-r3",
+     "id": "frq-634-r2",
      "texte": "1 × Herbe à chacha",
      "note": "à rapporter à Éric Azaraille",
      "verifie": true

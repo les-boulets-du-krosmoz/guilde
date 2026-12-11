@@ -408,6 +408,12 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
  ],
  "Bibliothèque du Maître Corbac": [
   {
+   "id": "dql-2558",
+   "nom": "Les bois du couronnement",
+   "niveau": 1,
+   "objectif": "Chercher le sceptre en os dans la Bibliothèque du Maître Corbac"
+  },
+  {
    "id": "dql-156",
    "nom": "Des donjons, encore des donjons",
    "niveau": 110,
@@ -2709,6 +2715,14 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Belladone · salle du boss ; Parler à Belladone · sortie"
   }
  ],
+ "Caverne de Cire Momore": [
+  {
+   "id": "dql-2481",
+   "nom": "L'heure des adieux",
+   "niveau": 200,
+   "objectif": "Se rendre dans le donjon ; Vaincre Cire Momore · salle du boss"
+  }
+ ],
  "Repaire du Kharnozor": [
   {
    "id": "dql-2510",
@@ -2732,6 +2746,26 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Pousser le Vénérable à croquer dans la pomme bleue · sortie ; Parler à Déesse Crâ · sortie ; Assister à la discussion entre Crâ et l'esprit animal · sortie ; Parler à Kroketh · sortie ; Se soumettre à l'ordalie demandée par le dieu Kroketh · sortie"
   }
  ],
+ "Temple de Gargandyas": [
+  {
+   "id": "dql-2519",
+   "nom": "Destructeur de mondes",
+   "niveau": 200,
+   "objectif": "Aller jusqu'à cette salle · salle des offrandes ; Parler à Félindrama · salle des offrandes ; Vaincre ou affaiblir suffisamment Gargandyas · salle du Graogarm ; Se confronter au parasite d'Osavora · sortie"
+  },
+  {
+   "id": "dql-2533",
+   "nom": "L'union sacrée",
+   "niveau": 200,
+   "objectif": "Renouer le lien avec Gargandyas · salle du boss"
+  },
+  {
+   "id": "dql-2529",
+   "nom": "Une petite démangeaison",
+   "niveau": 200,
+   "objectif": "Inspecter la queue de Gargandyas · salle du boss"
+  }
+ ],
  "Poste de contrôle du Supervizœuf": [
   {
    "id": "dql-2522",
@@ -2746,6 +2780,124 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "nom": "Le roi balafré",
    "niveau": 200,
    "objectif": "Vaincre Déchireuse pour récupérer 1 × Pelage de la Déchireuse · salle du boss"
+  }
+ ],
+ "Échos Hiératiques (Aventure)": [
+  {
+   "id": "dql-2570",
+   "nom": "En quête de ses racines",
+   "niveau": 10,
+   "objectif": "Confronter le champion avec Tiama · salle du boss ; Parler à Tiama · salle du boss"
+  },
+  {
+   "id": "dql-2552",
+   "nom": "La Bellaphone endormie",
+   "niveau": 10,
+   "objectif": "Assister à l'affrontement entre Tiama et ses soeurs · salle du boss"
+  },
+  {
+   "id": "dql-2568",
+   "nom": "La fureur de la protectrice",
+   "niveau": 10,
+   "objectif": "Discuter avec Tiama, puis avec Joris · salle du boss ; Retourner voir Tiama et Joris · salle du boss ; Parler à Tiama · salle du boss"
+  },
+  {
+   "id": "dql-2573",
+   "nom": "La mémoire de l'eau",
+   "niveau": 10,
+   "objectif": "Vaincre les créatures de Tiama · salle du boss ; Vaincre Tiama · salle du boss ; Être témoin des conséquences de la défaite de Tiama · salle du boss"
+  },
+  {
+   "id": "dql-2571",
+   "nom": "Les fleurs du mal",
+   "niveau": 10,
+   "objectif": "Parler à Tiama · salle du boss"
+  },
+  {
+   "id": "dql-2569",
+   "nom": "Un vent de liberté",
+   "niveau": 10,
+   "objectif": "Parler à Tiama · salle du boss"
+  }
+ ],
+ "Arène Vitrifiée (Aventure)": [
+  {
+   "id": "dql-2568",
+   "nom": "La fureur de la protectrice",
+   "niveau": 10,
+   "objectif": "Vaincre la Colère de la Protectrice · lice de la Colère"
+  }
+ ],
+ "Pinacle du Temple (Aventure)": [
+  {
+   "id": "dql-2570",
+   "nom": "En quête de ses racines",
+   "niveau": 10,
+   "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul"
+  },
+  {
+   "id": "dql-2568",
+   "nom": "La fureur de la protectrice",
+   "niveau": 10,
+   "objectif": "Purifier Zuhul, le gardien de la Source, avec l'aide de Joris · terrasse de Zuhul"
+  },
+  {
+   "id": "dql-2572",
+   "nom": "La justice est aveugle",
+   "niveau": 10,
+   "objectif": "Affronter Zuhul · terrasse de Zuhul"
+  },
+  {
+   "id": "dql-2571",
+   "nom": "Les fleurs du mal",
+   "niveau": 10,
+   "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul ; Discuter avec Joris au sommet du temple bellaphone · terrasse de Zuhul"
+  },
+  {
+   "id": "dql-2569",
+   "nom": "Un vent de liberté",
+   "niveau": 10,
+   "objectif": "Poursuivre la purification de Zuhul avec l'aide de Joris · terrasse de Zuhul"
+  }
+ ],
+ "Cachette du Vent Voyageur (Aventure)": [
+  {
+   "id": "dql-2569",
+   "nom": "Un vent de liberté",
+   "niveau": 10,
+   "objectif": "Vaincre la Mélancolie de la Vagabonde · trésors de la Mélancolie"
+  }
+ ],
+ "Archives d'Écorce (Aventure)": [
+  {
+   "id": "dql-2570",
+   "nom": "En quête de ses racines",
+   "niveau": 10,
+   "objectif": "Vaincre le Fardeau de l'Historienne · arbre du Fardeau"
+  }
+ ],
+ "Puits des Ombrâmes (Aventure)": [
+  {
+   "id": "dql-2571",
+   "nom": "Les fleurs du mal",
+   "niveau": 10,
+   "objectif": "Vaincre l'Amertume de la Psychopompe · noirceur de l'Amertume"
+  }
+ ],
+ "Ordalie des Justes (Aventure)": [
+  {
+   "id": "dql-2572",
+   "nom": "La justice est aveugle",
+   "niveau": 10,
+   "objectif": "Vaincre le Déni de la Juge · cour du Déni"
+  }
+ ],
+ "Échos Hiératiques": [
+  {
+   "id": "dql-2573",
+   "nom": "La mémoire de l'eau",
+   "niveau": 10,
+   "objectif": "Se rendre dans les échos hiératiques"
   }
  ]
 };

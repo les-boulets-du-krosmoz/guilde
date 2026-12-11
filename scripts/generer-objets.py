@@ -67,7 +67,7 @@ for r in brut:
     for e in (x.get("possibleEffects") or {}).get("Array", []):
         ef = par_rid.get(e["rid"])
         if not ef: continue
-        def_effet = effets.get(ef.get("effectId"), {})
+        def_effet = effets.get(ef.get("effectId", ef.get("actionId")), {})  # « actionId » depuis la 3.8
         modele = T(def_effet.get("descriptionId"))
         if "#1" not in modele: continue
         lib, malus = libelle(modele)
