@@ -43,6 +43,9 @@ export type Quete = {
   ressources?: Ressource[];
   /** Ne compte ni pour l'étape en cours ni pour l'obtention du Dofus. */
   facultative?: boolean;
+  /** Fins au choix : la quête se termine par l'une de ces quêtes du jeu, selon ce que fait le joueur (une seule se lance).
+   *  Elles font partie de l'étape et ne se cochent pas à part (alignement de Brâkmar, n° 55 et 66). */
+  fins?: { nom: string; detail?: string }[];
   /** Déroulé de la quête (objectifs écrits du jeu), dans l'ordre. */
   deroule?: string[];
   /** Pourquoi l'aide d'un membre est utile (combat, objet à crafter par un métier…). */
@@ -671,7 +674,13 @@ export const DOFUS: Dofus[] = [
   { id: "dofoozbz", nom: "Dofoozbz", succes: "Question d'équilibre", couleur: "#db6d35", accent: "#f0ac71", quetes: QUETES_JEU.dofoozbz ?? [] },
   { id: "dokille", nom: "Dokille", succes: "Trophée de chasse", couleur: "#588fc4", accent: "#92c7f0", quetes: QUETES_JEU.dokille ?? [] },
   // Aucun succès du jeu ne regroupe ces quêtes : « Le nouveau gardien » fait créer le Dofus (liste dans le script d'import).
-  { id: "source", nom: "Source", succes: "", couleur: "#6fc2a8", accent: "#e8d97e", quetes: QUETES_JEU.source ?? [] },
+  // Condition de départ « PZ=1 » dans les données du jeu : être abonné.
+  { id: "source", nom: "Source", succes: "", couleur: "#6fc2a8", accent: "#e8d97e", quetes: QUETES_JEU.source ?? [],
+    notes: ["un abonnement, sans lequel les quêtes de la Source ne se lancent pas"] },
 ];
+
+// Image de chaque Dofus : son icône dans le jeu (public/icones/dofus, tirée des données du jeu, 96 px rognés sur l'œuf),
+// comme les icônes des donjons et des objets ailleurs sur le site. Sert au catalogue, au titre d'une série et aux badges.
+for (const d of DOFUS) d.image ??= `/icones/dofus/${d.id}.webp`;
 
 // La liste de toutes les quêtes (Dofus et autres séries) est dans series.ts.

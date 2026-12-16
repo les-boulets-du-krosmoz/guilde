@@ -139,6 +139,8 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
   const [erreur, setErreur] = useState<string | null>(null);
   // Étapes repliées par défaut : seule l'étape en cours est dépliée.
   const [ouvertes, setOuvertes] = useState<Set<string>>(new Set());
+  // Quêtes masquées par le filtre « aide utile » qu'on a dépliées d'un appui (par identifiant de quête).
+  const [depliees, setDepliees] = useState<Set<string>>(new Set());
   // Séries du site demandées en prérequis (succès ou Dofus à avoir) : une série terminée vaut son succès et son Dofus,
   // affichés en vert. `faites` contient les quêtes du perso de toutes les séries.
   const acquis: Acquis = (genre, nom) => {
@@ -390,7 +392,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           estDofus={categorie.estDofus}
           onChoix={choisirSerie}
           fin={categorie.estDofus && (
-            <CarteSerie serie={{ nom: "Kaliptus", couleur: "#94bc7c", accent: "#f6f6ac" }} estDofus lien="/donjons?onglet=succes&recherche=Skeunk"
+            <CarteSerie serie={{ nom: "Kaliptus", couleur: "#94bc7c", accent: "#f6f6ac", image: "/icones/dofus/kaliptus.webp" }} estDofus lien="/donjons?onglet=succes&recherche=Skeunk"
               detail="Finir le donjon du Skeunk · 6 à 30 PP" progres={kaliptusObtenu ? { fait: 1, total: 1 } : undefined} />
           )}
         />
@@ -605,7 +607,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 aria-label={categorie.estDofus ? "Tous les Dofus" : `Toutes les séries : ${categorie.nom}`} title={categorie.estDofus ? "Tous les Dofus" : "Toutes les séries"}>←</button>
             )}
             <span className="serie-entete__titre">
-              {categorie.estDofus && <Oeuf serie={dofusBrut} taille={22} />}
+              {categorie.estDofus && <Oeuf serie={dofusBrut} taille={32} />}
               <h2 className="titre-section">{titreSerie(categorie, dofus)}</h2>
               {disponibles.length > 1 && (
                 <ChoixSerie series={disponibles} actif={dofusBrut} progres={progresDe} estDofus={categorie.estDofus} onChoix={choisirSerie}
@@ -639,7 +641,7 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
 
       {filtrable && (
         <label className="case filtre-aide">
-          <input type="checkbox" checked={seulementAide} onChange={() => setSeulementAide(!seulementAide)} />
+          <input type="checkbox" checked={seulementAide} onChange={() => { if (!seulementAide) setDepliees(new Set()); setSeulementAide(!seulementAide); }} />
           Seulement les quêtes où l'aide d'un membre est utile ({dofus.quetes.filter((q) => q.aide).length} sur {dofus.quetes.length})
         </label>
       )}
@@ -723,8 +725,61 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       {!serieChargee ? <Squelette lignes={5} hauteur={58} texte="Chargement des quêtes…" /> : (
       <ol className="liste-quetes" id="liste-des-quetes">
         {dofus.quetes.map((q, i) => {
-          // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est).
-          if (filtreAide && !q.aide && i !== etape && !q.rangOrdre) return null; // apprentissages d'ordre toujours visibles
+          const masqueeBrute = (k: number) => {
+            const x = dofus.quetes[k];
+            return !!x && filtreAide && !x.aide && k !== etape && !x.rangOrdre;
+          };
+          const masquee = (k: number) => masqueeBrute(k) && !depliees.has(dofus.quetes[k].id);
+          const depliee = (k: number) => masqueeBrute(k) && depliees.has(dofus.quetes[k].id);
+          // « 3 quêtes en solo (66 à 68) et 2 facultatives » : les facultatives sans numéro (alignement) comptées à part.
+          const decrire = (debut: number, fin: number) => {
+            const suite = dofus.quetes.slice(debut, fin + 1);
+            const avecNumero = dofus.quetes.some((x) => x.numero !== undefined);
+            const numerotees = suite.map((x, k) => (avecNumero ? x.numero : debut + k + 1)).filter((n) => n !== undefined);
+            const sansNumero = suite.length - numerotees.length;
+            const nbNum = numerotees.length, premier = numerotees[0], dernier = numerotees[nbNum - 1];
+            const lesquelles = nbNum === 0 ? "" : nbNum === 1 ? ` (${premier})` : nbNum === 2 ? ` (${premier} et ${dernier})` : ` (${premier} à ${dernier})`;
+            const libelle = nbNum === 0
+              ? `${sansNumero} quête${sansNumero > 1 ? "s" : ""} facultative${sansNumero > 1 ? "s" : ""} en solo`
+              : `${nbNum} quête${nbNum > 1 ? "s" : ""} en solo${lesquelles}${sansNumero ? ` et ${sansNumero} facultative${sansNumero > 1 ? "s" : ""}` : ""}`;
+            const finies = suite.filter((x) => faites.has(x.id)).length;
+            const etat = finies === 0 ? "" : finies === suite.length ? (suite.length > 1 ? "toutes faites" : "faite") : `${finies} faite${finies > 1 ? "s" : ""}`;
+            return { suite, libelle, etat };
+          };
+          // Quête sans aide utile masquée (sauf l'étape en cours, pour savoir où on en est ; apprentissages d'ordre toujours
+          // visibles). Chaque suite de quêtes masquées laisse une ligne fine (▸) qui dit combien et lesquelles et les déplie ;
+          // dépliées, une ligne (▾) au-dessus les replie. Avant, elles disparaissaient sans trace (la 77 restait introuvable
+          // tant que la 76 n'était pas faite).
+          if (masquee(i)) {
+            if (masquee(i - 1)) return null;
+            let fin = i;
+            while (masquee(fin + 1)) fin++;
+            const { suite, libelle, etat } = decrire(i, fin);
+            return (
+              <li key={`masquees-${q.id}`} className="quetes-masquees">
+                <button type="button" aria-expanded="false" onClick={() => setDepliees((d) => new Set([...d, ...suite.map((x) => x.id)]))}
+                  aria-label={`Afficher : ${libelle}, où l'aide d'un membre n'est pas utile`}>
+                  <span aria-hidden="true">▸</span> {libelle}
+                  {etat && <span className="quetes-masquees__faites"> · {etat}</span>}
+                </button>
+              </li>
+            );
+          }
+          let repli: React.ReactNode = null;
+          if (depliee(i) && !depliee(i - 1)) {
+            let fin = i;
+            while (depliee(fin + 1)) fin++;
+            const { suite, libelle, etat } = decrire(i, fin);
+            repli = (
+              <li className="quetes-masquees quetes-masquees--ouvertes">
+                <button type="button" aria-expanded="true" onClick={() => setDepliees((d) => { const n = new Set(d); for (const x of suite) n.delete(x.id); return n; })}
+                  aria-label={`Masquer : ${libelle}`}>
+                  <span aria-hidden="true">▾</span> {libelle}
+                  {etat && <span className="quetes-masquees__faites"> · {etat}</span>}
+                </button>
+              </li>
+            );
+          }
           const groupe = groupesLibres.get(i);
           const fait = faites.has(q.id);
           const actuelle = i === etape && !autreCamp;
@@ -736,12 +791,13 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
           const ici = positions.get(q.id) ?? [];
           const jAide = aidesEtape.some((a) => a.personnage_id === perso.id);
           const donjon = donjonDeLEtape(q.id);
-          const aDuDetail = q.contenu.length > 0 || prerequis.length > 0 || (q.deroule ?? []).length === 1 || ici.length > 0 || aidesEtape.length > 0 || modifiable;
+          const aDuDetail = q.contenu.length > 0 || prerequis.length > 0 || (q.deroule ?? []).length === 1 || (q.fins ?? []).length > 0 || ici.length > 0 || aidesEtape.length > 0 || modifiable;
           // Étape indépendante : aucune étape suivante n'en dépend, donc cocher une étape plus loin ne la coche pas.
           const independante = !q.rangOrdre && i < dofus.quetes.length - 1 && !dofus.quetes.slice(i + 1).some((s) => ancetres(s.id).has(q.id));
           const manque = prerequis.some((p) => p.etat === "manque");
           return (
             <Fragment key={q.id}>
+            {repli}
             {groupe?.debut && (
               <li className="quete-groupe" aria-hidden="false">
                 ⇄ {groupe.libelle} : dans n'importe quel ordre
@@ -820,6 +876,12 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
                 </div>
                 {/* Objectif écrit du jeu, seulement quand il n'y en a qu'un (le déroulé complet a été retiré). */}
                 {(q.deroule ?? []).length === 1 && <p className="quete__objectif discret-taille">Objectif : {q.deroule![0]}</p>}
+                {(q.fins ?? []).length > 0 && (
+                  <div className="quete__fins">
+                    <p className="discret-taille">La quête se termine par l'une de ces quêtes, selon ce que vous faites (une seule se lance) :</p>
+                    <ul>{q.fins!.map((f) => <li key={f.nom}><strong>{f.nom}</strong>{f.detail && <span className="discret-taille"> : {f.detail}</span>}</li>)}</ul>
+                  </div>
+                )}
                 {donjon && (() => {
                   const dj = donjonDuBoss(q.nom);
                   if (!dj) return null;
@@ -960,7 +1022,9 @@ function QuetesPerso({ persoId, categorieImposee }: { persoId: string; categorie
       <div className={`recompense ${terminees === total ? "recompense--obtenue" : ""}`}
         style={{ "--dofus": dofus.couleur, "--dofus-accent": dofus.accent ?? dofus.couleur } as React.CSSProperties}>
         {categorie.estDofus
-          ? <span className="dofus__oeuf recompense__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />
+          ? (dofus.image
+            ? <img className="dofus__oeuf dofus__oeuf--image recompense__oeuf" src={dofus.image} alt="" width={44} height={44} loading="lazy" decoding="async" />
+            : <span className="dofus__oeuf recompense__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />)
           : <span className="recompense__trophee" aria-hidden="true">🏆</span>}
         <div>
           <strong>{categorie.estDofus ? `Dofus ${dofus.nom}` : `${dofus.nom} : série terminée`}</strong>
@@ -1021,8 +1085,8 @@ function noterDerniereSerie(categorie: string, serie: string) {
 }
 
 function titreSerie(c: Categorie, s: Dofus): string {
-  if (c.estDofus) return `Dofus ${s.nom}`;
-  return c.series.length > 1 ? `${c.nom} : ${s.nom}` : s.nom;
+  // Pas de « Frigost : » devant : l'onglet de la catégorie est juste au-dessus (le titre tenait sur 3 lignes sur mobile).
+  return c.estDofus ? `Dofus ${s.nom}` : s.nom;
 }
 
 export function OngletsDofus({ actif, onChoix }: { actif: Dofus; onChoix: (d: Dofus) => void }) {

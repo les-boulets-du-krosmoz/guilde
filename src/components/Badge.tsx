@@ -2,7 +2,7 @@ import type { Dofus } from "../data/dofus";
 
 type Props = { dofus: Dofus; date?: string; taille?: number };
 
-/** Badge maison (aucune illustration Ankama) : un œuf aux couleurs du Dofus. */
+/** Badge d'un Dofus obtenu : son icône du jeu (`image`), sinon un œuf dessiné à ses couleurs. */
 export function Badge({ dofus, date, taille = 56 }: Props) {
   const quand = date ? new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : null;
   const titre = `Dofus ${dofus.nom} obtenu${quand ? ` le ${quand}` : ""}`;

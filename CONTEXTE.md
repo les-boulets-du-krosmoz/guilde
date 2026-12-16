@@ -269,6 +269,26 @@ dépôt les-boulets-du-krosmoz/guilde. Site public, connexion réservée aux mem
   une petite valeur (compteur, ligne d'état) → Tourniquet. Texte « Chargement… » gardé pour les lecteurs d'écran,
   animations ralenties ou coupées si le système demande moins de mouvement. Le champ de recherche de la Brocante garde son
   texte « Chargement du catalogue… » (c'est un texte d'exemple dans le champ).
+- Fins au choix (alignement, générateur) : une quête de la chaîne peut se terminer par l'une de plusieurs quêtes du jeu
+  selon le joueur (Brâkmar n° 55 « Un maître ès pion » → 272/273/274, reconnues par « (Qf=272|Qf=273|Qf=274) » au départ
+  de la n° 56 ; n° 66 « Les documents avant tout » → 311/312, même niveau d'alignement sans Qf, lancées par le dialogue :
+  310 ne rapporte pas d'XP, 311 et 312 oui). Rangées dans le champ `fins` de la quête (nom + première phrase de la
+  description du jeu), plus d'entrées facultatives : Brâkmar passe de 105 à 100 étapes, comme Bonta. Les cases déjà
+  cochées sur alk-311, 312, 272, 273, 274 restent en base, sans être affichées (elles ne comptaient pas).
+- Filtre « aide utile » (alignement, Frigost) : chaque suite de quêtes masquées laisse une ligne « N quêtes en solo (a à b) »
+  qui les déplie (état `depliees`, remis à zéro quand on recoche le filtre). Avant, elles disparaissaient sans trace et
+  ne revenaient qu'en devenant l'étape en cours (signalé sur les quêtes 76-77 de l'alignement).
+- Profil : images des Dofus aussi dans la liste des Dofus et la récompense de fin de série (le rond « Tous les Dofus »
+  garde ses couleurs mélangées). Mobile : icône au-dessus du texte dans les cartes, .deux-colonnes en minmax(0, 1fr)
+  (en 1fr, le profil débordait de l'écran en 360 px). chargerMetamob refuse une réponse sans `quetes` (sinon page blanche).
+- Malédiction de Crâ : personne ne peut refaire le combat pour l'instant (déplacement de l'Œil et carte Feu/Terre non
+  confirmés) ; l'outil reste tel quel, avec « Corriger la carte ».
+- Images des Dofus (décembre 2026, à la demande) : icônes du jeu dans public/icones/dofus/<id>.webp (items_images_128 de
+  dofusdude 3.8.4.8, rognées sur l'œuf, 96 px, 131 Ko pour 25), posées dans `image` de chaque Dofus ; remplace le « badge
+  maison sans illustration Ankama » d'avant, comme les icônes des donjons et des objets ailleurs. Titre d'une série hors
+  Dofus sans le nom de la catégorie (« Quêtes de Frigost », plus « Frigost : Quêtes de Frigost »). Tour du monde : plus
+  de notes au-dessus de la série. Source : note « un abonnement » (condition PZ=1 des données du jeu). Mobile : jauge
+  d'avancée sur toute la largeur, titre de série en 21 px sur deux lignes au plus.
 - Page Quêtes, titre « Quêtes de <perso> » et choix du perso à regarder (les siens, puis toute la guilde une fois l'annuaire
   chargé) ; plus de lien « Retour à … » (ni dans l'onglet Succès des Donjons). Œufs seulement pour les Dofus.
 - Page Quêtes, navigation (décembre 2026) : catalogue des séries (components/CatalogueSeries.tsx) pour les catégories à

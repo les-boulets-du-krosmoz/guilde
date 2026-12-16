@@ -17884,7 +17884,21 @@ export const QUETES_JEU: Record<string, Quete[]> = {
    "deroule": [
     "S'occuper du tacticien"
    ],
-   "numero": 55
+   "numero": 55,
+   "fins": [
+    {
+     "nom": "Assassinat effectué",
+     "detail": "Vous avez décidé de recourir à la solution la plus extrême."
+    },
+    {
+     "nom": "Le magnanime",
+     "detail": "Le tacticien ayant quitté la ville, vous pouvez raisonnablement laisser penser à Oto Mustam que vous l'avez tué."
+    },
+    {
+     "nom": "Les kamas résolvent tout",
+     "detail": "Le tacticien a accepté de vous suivre jusqu'à Brâkmar."
+    }
+   ]
   },
   {
    "id": "alk-275",
@@ -18300,50 +18314,17 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     }
    ],
    "contenu": [],
-   "numero": 66
-  },
-  {
-   "id": "alk-312",
-   "nom": "On m'appelle l'Escargot",
-   "dofus": "align-brakmar",
-   "niveauConseille": 156,
-   "prerequis": [
+   "numero": 66,
+   "fins": [
     {
-     "type": "quete",
-     "queteId": "alk-310",
-     "verifie": true
+     "nom": "Les ordres sont-ils les ordres ?",
+     "detail": "Vous avez trouvé l'espion à temps."
     },
     {
-     "type": "texte",
-     "description": "Être Brâkmarien",
-     "verifie": true
+     "nom": "On m'appelle l'Escargot",
+     "detail": "Des traces de combat, deux armes laissées au sol, un Sram décédé : tout porte à croire que vous n'êtes pas arrivé à temps."
     }
-   ],
-   "contenu": [],
-   "facultative": true
-  },
-  {
-   "id": "alk-311",
-   "nom": "Les ordres sont-ils les ordres ?",
-   "dofus": "align-brakmar",
-   "niveauConseille": 156,
-   "prerequis": [
-    {
-     "type": "quete",
-     "queteId": "alk-310",
-     "verifie": true
-    },
-    {
-     "type": "texte",
-     "description": "Être Brâkmarien",
-     "verifie": true
-    }
-   ],
-   "contenu": [],
-   "deroule": [
-    "Parler à l'espion"
-   ],
-   "facultative": true
+   ]
   },
   {
    "id": "alk-313",
@@ -19806,89 +19787,6 @@ export const QUETES_JEU: Record<string, Quete[]> = {
     "Récupérer des documents"
    ],
    "numero": 100
-  },
-  {
-   "id": "alk-274",
-   "nom": "Les kamas résolvent tout",
-   "dofus": "align-brakmar",
-   "niveauConseille": 135,
-   "prerequis": [
-    {
-     "type": "quete",
-     "queteId": "alk-1904",
-     "verifie": true
-    },
-    {
-     "type": "texte",
-     "description": "Être Brâkmarien",
-     "verifie": true
-    }
-   ],
-   "contenu": [],
-   "deroule": [
-    "Chercher des indices dans la bibliothèque de Bonta",
-    "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
-   ],
-   "facultative": true
-  },
-  {
-   "id": "alk-273",
-   "nom": "Le magnanime",
-   "dofus": "align-brakmar",
-   "niveauConseille": 135,
-   "prerequis": [
-    {
-     "type": "quete",
-     "queteId": "alk-1904",
-     "verifie": true
-    },
-    {
-     "type": "texte",
-     "description": "Être Brâkmarien",
-     "verifie": true
-    }
-   ],
-   "contenu": [],
-   "deroule": [
-    "Chercher des indices dans la bibliothèque de Bonta",
-    "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
-   ],
-   "facultative": true
-  },
-  {
-   "id": "alk-272",
-   "nom": "Assassinat effectué",
-   "dofus": "align-brakmar",
-   "niveauConseille": 135,
-   "prerequis": [
-    {
-     "type": "quete",
-     "queteId": "alk-1904",
-     "verifie": true
-    },
-    {
-     "type": "texte",
-     "description": "Être Brâkmarien",
-     "verifie": true
-    }
-   ],
-   "contenu": [
-    {
-     "type": "combat",
-     "adversaires": [
-      "Tacticien de Bonta"
-     ],
-     "origine": "quete"
-    }
-   ],
-   "deroule": [
-    "Chercher des indices dans la bibliothèque de Bonta",
-    "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
-   ],
-   "aide": [
-    "combat"
-   ],
-   "facultative": true
   }
  ],
  "align-coeur-saignant": [

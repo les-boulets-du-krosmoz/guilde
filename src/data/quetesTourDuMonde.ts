@@ -31,11 +31,6 @@ export const TOUR_DU_MONDE: Dofus = {
   succes: "Le tour du monde en 27 donjons",
   unite: "boss",
   couleur: "#d9a441",
-  notes: [
-    "À partir des « Sbires du maître », le PNJ qui donne la quête remet la clef de chaque donjon : rien à acheter",
-    "Garde-manger du Rat Blanc et Sousouricière du Rat Noir sont les donjons des Rats de Bonta et de Brâkmar",
-    "Pour finir le succès, retournez voir le Maître des clefs après le Bworker (quête « Le tracas du guerrier », sans combat)",
-  ],
   sources: [
     DPLN("le-tour-du-monde-en-27-donjons.html"),
     GAMOSAURUS("jeux/dofus/solution-des-quetes-du-succes-le-tour-du-monde-en-27-donjons-dofus"),

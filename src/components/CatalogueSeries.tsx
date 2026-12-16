@@ -9,8 +9,9 @@ import { Tourniquet } from "./Chargements";
  */
 export type Progres = { fait: number; total: number } | "autre-camp" | null;
 
-/** Petit œuf aux couleurs de la série (même forme que le badge des Dofus obtenus). */
-export function Oeuf({ serie, taille = 18 }: { serie: Pick<Dofus, "couleur" | "accent">; taille?: number }) {
+/** Le Dofus de la série : son icône du jeu, sinon un œuf dessiné à ses couleurs. */
+export function Oeuf({ serie, taille = 18 }: { serie: Pick<Dofus, "couleur" | "accent" | "image">; taille?: number }) {
+  if (serie.image) return <img className="oeuf" src={serie.image} alt="" width={taille} height={taille} loading="lazy" decoding="async" />;
   return (
     <svg className="oeuf" width={taille} height={taille * 1.2} viewBox="0 0 50 60" aria-hidden="true">
       <path d="M25 3C13 3 5 22 5 36c0 12 9 21 20 21s20-9 20-21C45 22 37 3 25 3z" fill={serie.couleur} stroke={serie.accent ?? "var(--trait-fort)"} strokeWidth="3" />
@@ -33,12 +34,12 @@ function Avancee({ progres, estDofus }: { progres: Progres; estDofus: boolean })
 
 /** Une carte du catalogue : œuf, nom, avancée. Un bouton (`onClick`), ou un lien vers une autre page (`lien`). */
 export function CarteSerie({ serie, progres, estDofus, onClick, lien, detail }: {
-  serie: Pick<Dofus, "nom" | "couleur" | "accent">; progres?: Progres; estDofus: boolean; onClick?: () => void; lien?: string; detail?: string;
+  serie: Pick<Dofus, "nom" | "couleur" | "accent" | "image">; progres?: Progres; estDofus: boolean; onClick?: () => void; lien?: string; detail?: string;
 }) {
   const contenu = (
     <>
       {/* L'œuf seulement pour les Dofus : une série de Frigost ou un camp n'en est pas un. */}
-      {estDofus && <Oeuf serie={serie} />}
+      {estDofus && <Oeuf serie={serie} taille={30} />}
       <span className="carte-serie__texte">
         <span className="carte-serie__nom">{serie.nom}</span>
         {detail && <span className="carte-serie__detail">{detail}</span>}

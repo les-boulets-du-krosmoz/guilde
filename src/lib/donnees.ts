@@ -162,6 +162,9 @@ export async function chargerMetamob(membreId: string, forcer = false): Promise<
     const corps = await (error as { context?: Response }).context?.json?.().catch(() => null);
     throw new Error(corps?.erreur ?? "Metamob est injoignable pour le moment.");
   }
+  // Réponse sans la liste des quêtes (fonction modifiée, erreur renvoyée en 200…) : une erreur lisible plutôt qu'une page
+  // de profil blanche (la jauge lisait resume.quetes sans vérifier).
+  if (!data || !Array.isArray((data as Partial<ResumeMetamob>).quetes)) throw new Error("Metamob a renvoyé une réponse inattendue.");
   return data as ResumeMetamob;
 }
 

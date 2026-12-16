@@ -621,19 +621,19 @@ export const QUETES_DONJONS: Record<string, QueteLieeDonjon[]> = {
    "objectif": "Vaincre Haute Truche pour récupérer 1 × Œuf Fécondé de Haute Truche · salle du boss"
   },
   {
-   "id": "alk-272",
+   "id": "dql-272",
    "nom": "Assassinat effectué",
    "niveau": 135,
    "objectif": "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
   },
   {
-   "id": "alk-273",
+   "id": "dql-273",
    "nom": "Le magnanime",
    "niveau": 135,
    "objectif": "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"
   },
   {
-   "id": "alk-274",
+   "id": "dql-274",
    "nom": "Les kamas résolvent tout",
    "niveau": 135,
    "objectif": "Chercher la méthode d'élevage aviaire dans la Volière de la Haute Truche"

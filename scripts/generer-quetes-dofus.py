@@ -380,6 +380,36 @@ for dofus_id, pref, aid in DOFUS + [(d, p, None) for d, (p, _) in LISTES.items()
             if k > 0: r["prerequis"].insert(0, prereq_quete(principale[k - 1]["id"]))
             n = niveau_align(r)
             if n is not None: r["numero"] = n + 1  # la quête demandant l'alignement 0 est la quête d'alignement n° 1
+        # Fins au choix : certaines quêtes de la chaîne se terminent par l'une de plusieurs quêtes, selon ce que fait le joueur
+        # (« Les documents avant tout » → « Les ordres sont-ils les ordres ? » si on arrive à temps, « On m'appelle l'Escargot »
+        # sinon ; « Un maître ès pion » → assassinat, fuite ou pot-de-vin). Une seule se lance : ce ne sont pas des quêtes
+        # facultatives à faire en plus, mais la fin de l'étape. On les range dans la quête de la chaîne (champ « fins »).
+        # Reconnues de deux façons : la quête suivante en demande une au choix (« (Qf=272|Qf=273|Qf=274) ») ; ou elles
+        # demandent le même niveau d'alignement que la quête de la chaîne, sans la demander finie (lancées par le dialogue).
+        def description(qid):
+            sid = quetes[qid]["stepIds"]["Array"][0]
+            texte = T(etapes[sid].get("descriptionId")) or T(etapes[sid]["nameId"])
+            phrase = re.split(r"(?<=[.!?])\s", texte, maxsplit=1)[0]
+            return phrase
+        annexe_par_jeu = {jeu[r["id"]]: (r, apres) for r, apres in annexes if jeu[r["id"]]}
+        fins = {}
+        for k, r in enumerate(principale):
+            depart = quetes[jeu[r["id"]]]["startCriterion"] or "" if jeu[r["id"]] else ""
+            for groupe in re.findall(r"\((Qf=\d+(?:\|Qf=\d+)+)\)", depart):
+                choix = [int(x) for x in re.findall(r"Qf=(\d+)", groupe)]
+                if k > 0 and all(c in annexe_par_jeu for c in choix):
+                    fins[principale[k - 1]["id"]] = choix
+        for r in principale:
+            n = niveau_align(r)
+            meme_niveau = [g for g, (a, _) in annexe_par_jeu.items() if niveau_align(a) == n and n is not None
+                           and not re.search(r"Qf=", quetes[g]["startCriterion"] or "")]
+            if len(meme_niveau) >= 2 and r["id"] not in fins: fins[r["id"]] = sorted(meme_niveau)
+        ids_fins = set()
+        for r in principale:
+            if r["id"] in fins:
+                r["fins"] = [{"nom": T(quetes[g]["nameId"]), "detail": description(g)} for g in fins[r["id"]]]
+                ids_fins |= {annexe_par_jeu[g][0]["id"] for g in fins[r["id"]]}
+        annexes = [(r, apres) for r, apres in annexes if r["id"] not in ids_fins]
         ordre_final = list(principale)
         for r, apres in annexes:
             r["prerequis"] = [p for p in r["prerequis"] if not (p.get("type") == "quete" and p.get("queteId") in ids_serie)]

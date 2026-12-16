@@ -137,6 +137,7 @@ input, select {
 .dofus { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; background: var(--carte-haute); border: 1px solid var(--trait-fort); }
 .dofus > div { display: flex; flex-direction: column; }
 .dofus__oeuf { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.dofus__oeuf--image { border-radius: 0; object-fit: contain; }
 .dofus__statut { font-size: 13px; color: var(--discret); }
 .dofus--cours .dofus__statut { color: var(--or); }
 .dofus--ok .dofus__statut { color: var(--vert-clair); }
@@ -257,7 +258,7 @@ input, select {
 /* ---------- Petits écrans ---------- */
 @media (max-width: 900px) {
   .nav, .page { padding-left: 20px; padding-right: 20px; }
-  .deux-colonnes, .page--metiers { grid-template-columns: 1fr; }
+  .deux-colonnes, .page--metiers { grid-template-columns: minmax(0, 1fr); } /* 1fr seul laissait le contenu élargir la colonne : profil plus large que l’écran en 360 px */
   .profil { flex-direction: column; }
   .formulaire__grille, .grille-saisie-metiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .etape { flex-direction: column; align-items: flex-start; }
@@ -1804,3 +1805,36 @@ details[open] > .suivi-donjons__tete::before { transform: rotate(90deg); }
 }
 /* Onglet Succès des Donjons : plus de lien « Retour à » au-dessus, on resserre l'espace sous les onglets. */
 .donjons__tete + main.page { padding-top: 16px; }
+
+/* Mobile : la jauge d'avancée prend toute la largeur (elle s'arrêtait à 260 px, aux trois quarts de l'écran). */
+@media (max-width: 640px) {
+  .entete > .progression-globale { flex: 1 1 100%; align-items: stretch; }
+  .entete > .progression-globale .barre--large { width: 100%; }
+  /* Titre d'une série : une ligne si possible, deux au plus. */
+  .serie-entete { gap: 8px; }
+  .serie-entete__retour { min-width: 40px; min-height: 40px; }
+  .serie-entete__titre { gap: 8px; }
+  .serie-entete .titre-section { font-size: 21px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: normal; }
+}
+
+/* Quêtes cachées par « Seulement les quêtes où l'aide d'un membre est utile » : une ligne fine à leur place, qui les déplie. */
+.quetes-masquees { list-style: none; }
+.quetes-masquees button { width: 100%; min-height: 40px; padding: 8px 14px; border: 1px dashed var(--trait-fort); border-radius: 10px; background: transparent; color: var(--texte-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.quetes-masquees button:hover { border-color: var(--or); color: var(--texte); }
+.quetes-masquees__faites { color: var(--vert); }
+/* Profil sur mobile : deux colonnes étroites, les noms et statuts passaient en « Émerau… », « Pas com… ».
+   L'icône passe au-dessus du texte, qui a toute la largeur de la carte et va à la ligne entre deux mots. */
+@media (max-width: 640px) {
+  .grille-dofus .dofus { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
+  .grille-dofus .dofus--lien { padding-bottom: 30px; } /* place pour « Voir les étapes », affiché en bas sur écran tactile */
+  .dofus--tous { flex-wrap: wrap; }
+  .dofus--tous .dofus__barre { flex: 1 1 100%; } /* la jauge passe sous le texte au lieu de l'écraser */
+  .grille-dofus .dofus__oeuf { width: 32px; height: 32px; }
+  .grille-dofus .dofus__texte { width: 100%; }
+  .grille-dofus .dofus__texte strong, .grille-dofus .dofus__statut { white-space: normal; overflow: visible; }
+}
+
+/* Fins au choix d'une quête d'alignement (une seule se lance selon ce que fait le joueur). */
+.quete__fins { margin: 8px 0; }
+.quete__fins p { margin: 0 0 4px; }
+.quete__fins ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }

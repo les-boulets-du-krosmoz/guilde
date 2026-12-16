@@ -206,7 +206,9 @@ export function Profil() {
                       style={{ "--dofus": dofus.couleur, "--dofus-accent": dofus.accent ?? dofus.couleur } as React.CSSProperties}
                       aria-label={`Dofus ${dofus.nom}, ${statut}. Voir les étapes`}
                     >
-                      <span className="dofus__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />
+                      {dofus.image
+                        ? <img className="dofus__oeuf dofus__oeuf--image" src={dofus.image} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                        : <span className="dofus__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />}
                       <div className="dofus__texte">
                         <strong>{dofus.nom}</strong>
                         <span className="dofus__statut">{statut}</span>
@@ -215,7 +217,9 @@ export function Profil() {
                     </Link>
                   ) : (
                     <div className={`dofus ${classe}`}>
-                      <span className="dofus__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />
+                      {dofus.image
+                        ? <img className="dofus__oeuf dofus__oeuf--image" src={dofus.image} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                        : <span className="dofus__oeuf" style={{ background: dofus.couleur }} aria-hidden="true" />}
                       <div className="dofus__texte">
                         <strong>{dofus.nom}</strong>
                         <span className="dofus__statut">{statut}</span>
